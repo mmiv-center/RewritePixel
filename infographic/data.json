@@ -1,0 +1,3428 @@
+{
+ "sets": [
+  {
+   "id": "midib",
+   "name": "MIDI-B synthetic validation set",
+   "short": "MIDI-B (synthetic PHI)",
+   "description": "Validation data of the TCIA Medical Image De-Identification Benchmark (MIDI-B) with synthetic patient data burned into the pixels: names, birth dates and technologist initials. Not used for training.",
+   "source": "TCIA, DOI 10.7937/cf2p-aw56",
+   "old": {
+    "text_boxes": 45,
+    "found": 30,
+    "removed": 8,
+    "found_pct": 66.67,
+    "removed_pct": 17.78,
+    "images": 23899,
+    "images_with_text": 35,
+    "images_clean": 5,
+    "clean_pct": 14.29,
+    "images_false_mask": 8740,
+    "false_mask_pct": 36.57,
+    "images_without_text": 23864,
+    "notext_false_mask": 8709,
+    "notext_false_mask_pct": 36.49,
+    "area_outside_pct": 10.61
+   },
+   "new": {
+    "text_boxes": 45,
+    "found": 45,
+    "removed": 45,
+    "found_pct": 100.0,
+    "removed_pct": 100.0,
+    "images": 23899,
+    "images_with_text": 35,
+    "images_clean": 35,
+    "clean_pct": 100.0,
+    "images_false_mask": 741,
+    "false_mask_pct": 3.1,
+    "images_without_text": 23864,
+    "notext_false_mask": 713,
+    "notext_false_mask_pct": 2.99,
+    "area_outside_pct": 0.09,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 45,
+    "found": 41,
+    "removed": 41,
+    "found_pct": 91.11,
+    "removed_pct": 91.11,
+    "images": 23899,
+    "images_with_text": 35,
+    "images_clean": 31,
+    "clean_pct": 88.57,
+    "images_false_mask": 22955,
+    "false_mask_pct": 96.05,
+    "images_without_text": 23864,
+    "notext_false_mask": 22929,
+    "notext_false_mask_pct": 96.08,
+    "area_outside_pct": 84.44,
+    "images_half_black": 21021
+   },
+   "modalities": {
+    "CR": {
+     "images": 26,
+     "frames": 26,
+     "derived": 8,
+     "multiframe": 0,
+     "scored_images": 26,
+     "text_boxes": 18,
+     "images_with_text": 14
+    },
+    "CT": {
+     "images": 4406,
+     "frames": 4406,
+     "derived": 175,
+     "multiframe": 0,
+     "scored_images": 4406,
+     "text_boxes": 0,
+     "images_with_text": 0
+    },
+    "DX": {
+     "images": 34,
+     "frames": 34,
+     "derived": 18,
+     "multiframe": 0,
+     "scored_images": 34,
+     "text_boxes": 22,
+     "images_with_text": 18
+    },
+    "MG": {
+     "images": 31,
+     "frames": 1293,
+     "derived": 29,
+     "multiframe": 20,
+     "scored_images": 31,
+     "text_boxes": 5,
+     "images_with_text": 3
+    },
+    "MR": {
+     "images": 3511,
+     "frames": 3511,
+     "derived": 1435,
+     "multiframe": 0,
+     "scored_images": 3511,
+     "text_boxes": 0,
+     "images_with_text": 0
+    },
+    "PT": {
+     "images": 15724,
+     "frames": 15724,
+     "derived": 598,
+     "multiframe": 0,
+     "scored_images": 15724,
+     "text_boxes": 0,
+     "images_with_text": 0
+    },
+    "US": {
+     "images": 167,
+     "frames": 6072,
+     "derived": 167,
+     "multiframe": 24,
+     "scored_images": 167,
+     "text_boxes": 0,
+     "images_with_text": 0
+    }
+   },
+   "by_modality": {
+    "CR": {
+     "old": {
+      "text_boxes": 18,
+      "found": 10,
+      "removed": 2,
+      "found_pct": 55.56,
+      "removed_pct": 11.11,
+      "images": 26,
+      "images_with_text": 14,
+      "images_clean": 1,
+      "clean_pct": 7.14,
+      "images_false_mask": 19,
+      "false_mask_pct": 73.08,
+      "images_without_text": 12,
+      "notext_false_mask": 9,
+      "notext_false_mask_pct": 75.0,
+      "area_outside_pct": 6.98
+     },
+     "new": {
+      "text_boxes": 18,
+      "found": 18,
+      "removed": 18,
+      "found_pct": 100.0,
+      "removed_pct": 100.0,
+      "images": 26,
+      "images_with_text": 14,
+      "images_clean": 14,
+      "clean_pct": 100.0,
+      "images_false_mask": 19,
+      "false_mask_pct": 73.08,
+      "images_without_text": 12,
+      "notext_false_mask": 8,
+      "notext_false_mask_pct": 66.67,
+      "area_outside_pct": 1.37
+     }
+    },
+    "CT": {
+     "old": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 4406,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 2913,
+      "false_mask_pct": 66.11,
+      "images_without_text": 4406,
+      "notext_false_mask": 2913,
+      "notext_false_mask_pct": 66.11,
+      "area_outside_pct": 30.79
+     },
+     "new": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 4406,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 159,
+      "false_mask_pct": 3.61,
+      "images_without_text": 4406,
+      "notext_false_mask": 159,
+      "notext_false_mask_pct": 3.61,
+      "area_outside_pct": 0.01
+     }
+    },
+    "DX": {
+     "old": {
+      "text_boxes": 22,
+      "found": 16,
+      "removed": 5,
+      "found_pct": 72.73,
+      "removed_pct": 22.73,
+      "images": 34,
+      "images_with_text": 18,
+      "images_clean": 4,
+      "clean_pct": 22.22,
+      "images_false_mask": 34,
+      "false_mask_pct": 100.0,
+      "images_without_text": 16,
+      "notext_false_mask": 16,
+      "notext_false_mask_pct": 100.0,
+      "area_outside_pct": 14.05
+     },
+     "new": {
+      "text_boxes": 22,
+      "found": 22,
+      "removed": 22,
+      "found_pct": 100.0,
+      "removed_pct": 100.0,
+      "images": 34,
+      "images_with_text": 18,
+      "images_clean": 18,
+      "clean_pct": 100.0,
+      "images_false_mask": 29,
+      "false_mask_pct": 85.29,
+      "images_without_text": 16,
+      "notext_false_mask": 14,
+      "notext_false_mask_pct": 87.5,
+      "area_outside_pct": 1.88
+     }
+    },
+    "MG": {
+     "old": {
+      "text_boxes": 5,
+      "found": 4,
+      "removed": 1,
+      "found_pct": 80.0,
+      "removed_pct": 20.0,
+      "images": 31,
+      "images_with_text": 3,
+      "images_clean": 0,
+      "clean_pct": 0.0,
+      "images_false_mask": 11,
+      "false_mask_pct": 35.48,
+      "images_without_text": 28,
+      "notext_false_mask": 8,
+      "notext_false_mask_pct": 28.57,
+      "area_outside_pct": 1.89
+     },
+     "new": {
+      "text_boxes": 5,
+      "found": 5,
+      "removed": 5,
+      "found_pct": 100.0,
+      "removed_pct": 100.0,
+      "images": 31,
+      "images_with_text": 3,
+      "images_clean": 3,
+      "clean_pct": 100.0,
+      "images_false_mask": 5,
+      "false_mask_pct": 16.13,
+      "images_without_text": 28,
+      "notext_false_mask": 3,
+      "notext_false_mask_pct": 10.71,
+      "area_outside_pct": 0.13
+     }
+    },
+    "MR": {
+     "old": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 3511,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 1839,
+      "false_mask_pct": 52.38,
+      "images_without_text": 3511,
+      "notext_false_mask": 1839,
+      "notext_false_mask_pct": 52.38,
+      "area_outside_pct": 9.49
+     },
+     "new": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 3511,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 319,
+      "false_mask_pct": 9.09,
+      "images_without_text": 3511,
+      "notext_false_mask": 319,
+      "notext_false_mask_pct": 9.09,
+      "area_outside_pct": 0.23
+     }
+    },
+    "PT": {
+     "old": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 15724,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 3764,
+      "false_mask_pct": 23.94,
+      "images_without_text": 15724,
+      "notext_false_mask": 3764,
+      "notext_false_mask_pct": 23.94,
+      "area_outside_pct": 5.15
+     },
+     "new": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 15724,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 53,
+      "false_mask_pct": 0.34,
+      "images_without_text": 15724,
+      "notext_false_mask": 53,
+      "notext_false_mask_pct": 0.34,
+      "area_outside_pct": 0.01
+     }
+    },
+    "US": {
+     "old": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 167,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 160,
+      "false_mask_pct": 95.81,
+      "images_without_text": 167,
+      "notext_false_mask": 160,
+      "notext_false_mask_pct": 95.81,
+      "area_outside_pct": 16.86
+     },
+     "new": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 167,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 157,
+      "false_mask_pct": 94.01,
+      "images_without_text": 167,
+      "notext_false_mask": 157,
+      "notext_false_mask_pct": 94.01,
+      "area_outside_pct": 6.32
+     }
+    }
+   }
+  },
+  {
+   "id": "markers",
+   "name": "X-ray lead markers and initials",
+   "short": "X-ray markers",
+   "description": "Computed and digital radiographs (CR/DX) with lead markers, technologist initials and positioning text, labelled by hand. Held-out series.",
+   "source": "IDC: 11 collections, e.g. LIDC-IDRI, COVID-19-NY-SBU, MIDRC-RICORD-1C, COVID-19-AR, VAREPOP-APOLLO (CC BY 3.0 / CC BY 4.0 / CC BY-NC 4.0)",
+   "old": {
+    "text_boxes": 181,
+    "found": 66,
+    "removed": 19,
+    "found_pct": 36.46,
+    "removed_pct": 10.5,
+    "images": 103,
+    "images_with_text": 103,
+    "images_clean": 10,
+    "clean_pct": 9.71,
+    "images_false_mask": 87,
+    "false_mask_pct": 84.47,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 8.76
+   },
+   "new": {
+    "text_boxes": 181,
+    "found": 181,
+    "removed": 180,
+    "found_pct": 100.0,
+    "removed_pct": 99.45,
+    "images": 103,
+    "images_with_text": 103,
+    "images_clean": 102,
+    "clean_pct": 99.03,
+    "images_false_mask": 10,
+    "false_mask_pct": 9.71,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 0.77,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 181,
+    "found": 166,
+    "removed": 129,
+    "found_pct": 91.71,
+    "removed_pct": 71.27,
+    "images": 103,
+    "images_with_text": 103,
+    "images_clean": 60,
+    "clean_pct": 58.25,
+    "images_false_mask": 44,
+    "false_mask_pct": 42.72,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 4.34,
+    "images_half_black": 3
+   },
+   "modalities": {
+    "CR": {
+     "images": 26,
+     "frames": 26,
+     "derived": 24,
+     "multiframe": 0,
+     "scored_images": 26,
+     "text_boxes": 61,
+     "images_with_text": 26
+    },
+    "DX": {
+     "images": 75,
+     "frames": 75,
+     "derived": 13,
+     "multiframe": 0,
+     "scored_images": 75,
+     "text_boxes": 117,
+     "images_with_text": 75
+    },
+    "MG": {
+     "images": 1,
+     "frames": 1,
+     "derived": 1,
+     "multiframe": 0,
+     "scored_images": 1,
+     "text_boxes": 1,
+     "images_with_text": 1
+    },
+    "XA": {
+     "images": 1,
+     "frames": 1,
+     "derived": 1,
+     "multiframe": 0,
+     "scored_images": 1,
+     "text_boxes": 2,
+     "images_with_text": 1
+    }
+   },
+   "by_modality": {
+    "CR": {
+     "old": {
+      "text_boxes": 61,
+      "found": 18,
+      "removed": 4,
+      "found_pct": 29.51,
+      "removed_pct": 6.56,
+      "images": 26,
+      "images_with_text": 26,
+      "images_clean": 2,
+      "clean_pct": 7.69,
+      "images_false_mask": 17,
+      "false_mask_pct": 65.38,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 9.61
+     },
+     "new": {
+      "text_boxes": 61,
+      "found": 61,
+      "removed": 61,
+      "found_pct": 100.0,
+      "removed_pct": 100.0,
+      "images": 26,
+      "images_with_text": 26,
+      "images_clean": 26,
+      "clean_pct": 100.0,
+      "images_false_mask": 3,
+      "false_mask_pct": 11.54,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 0.5
+     }
+    },
+    "DX": {
+     "old": {
+      "text_boxes": 117,
+      "found": 45,
+      "removed": 14,
+      "found_pct": 38.46,
+      "removed_pct": 11.97,
+      "images": 75,
+      "images_with_text": 75,
+      "images_clean": 8,
+      "clean_pct": 10.67,
+      "images_false_mask": 68,
+      "false_mask_pct": 90.67,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 8.59
+     },
+     "new": {
+      "text_boxes": 117,
+      "found": 117,
+      "removed": 116,
+      "found_pct": 100.0,
+      "removed_pct": 99.15,
+      "images": 75,
+      "images_with_text": 75,
+      "images_clean": 74,
+      "clean_pct": 98.67,
+      "images_false_mask": 7,
+      "false_mask_pct": 9.33,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 0.86
+     }
+    },
+    "MG": {
+     "old": {
+      "text_boxes": 1,
+      "found": 1,
+      "removed": 0,
+      "found_pct": 100.0,
+      "removed_pct": 0.0,
+      "images": 1,
+      "images_with_text": 1,
+      "images_clean": 0,
+      "clean_pct": 0.0,
+      "images_false_mask": 1,
+      "false_mask_pct": 100.0,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 7.99
+     },
+     "new": {
+      "text_boxes": 1,
+      "found": 1,
+      "removed": 1,
+      "found_pct": 100.0,
+      "removed_pct": 100.0,
+      "images": 1,
+      "images_with_text": 1,
+      "images_clean": 1,
+      "clean_pct": 100.0,
+      "images_false_mask": 0,
+      "false_mask_pct": 0.0,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 0.84
+     }
+    },
+    "XA": {
+     "old": {
+      "text_boxes": 2,
+      "found": 2,
+      "removed": 1,
+      "found_pct": 100.0,
+      "removed_pct": 50.0,
+      "images": 1,
+      "images_with_text": 1,
+      "images_clean": 0,
+      "clean_pct": 0.0,
+      "images_false_mask": 1,
+      "false_mask_pct": 100.0,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 0.18
+     },
+     "new": {
+      "text_boxes": 2,
+      "found": 2,
+      "removed": 2,
+      "found_pct": 100.0,
+      "removed_pct": 100.0,
+      "images": 1,
+      "images_with_text": 1,
+      "images_clean": 1,
+      "clean_pct": 100.0,
+      "images_false_mask": 0,
+      "false_mask_pct": 0.0,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 0.37
+     }
+    }
+   }
+  },
+  {
+   "id": "idc6",
+   "name": "Radiographs and liver ultrasound",
+   "short": "Radiographs and liver US",
+   "description": "CR/DX radiographs and liver ultrasound cine loops from IDC, labelled according to the common labelling rules. Held-out series.",
+   "source": "IDC: LIDC-IDRI, COVID-19-NY-SBU, COVID-19-AR, B-mode-and-CEUS-Liver (CC BY 3.0 / CC BY 4.0)",
+   "old": {
+    "text_boxes": 4000,
+    "found": 259,
+    "removed": 62,
+    "found_pct": 6.47,
+    "removed_pct": 1.55,
+    "images": 292,
+    "images_with_text": 277,
+    "images_clean": 29,
+    "clean_pct": 10.47,
+    "images_false_mask": 276,
+    "false_mask_pct": 94.52,
+    "images_without_text": 15,
+    "notext_false_mask": 15,
+    "notext_false_mask_pct": 100.0,
+    "area_outside_pct": 14.65
+   },
+   "new": {
+    "text_boxes": 4000,
+    "found": 4000,
+    "removed": 3839,
+    "found_pct": 100.0,
+    "removed_pct": 95.97,
+    "images": 292,
+    "images_with_text": 277,
+    "images_clean": 271,
+    "clean_pct": 97.83,
+    "images_false_mask": 29,
+    "false_mask_pct": 9.93,
+    "images_without_text": 15,
+    "notext_false_mask": 2,
+    "notext_false_mask_pct": 13.33,
+    "area_outside_pct": 0.9,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 4000,
+    "found": 3922,
+    "removed": 3349,
+    "found_pct": 98.05,
+    "removed_pct": 83.72,
+    "images": 292,
+    "images_with_text": 277,
+    "images_clean": 157,
+    "clean_pct": 56.68,
+    "images_false_mask": 102,
+    "false_mask_pct": 34.93,
+    "images_without_text": 15,
+    "notext_false_mask": 15,
+    "notext_false_mask_pct": 100.0,
+    "area_outside_pct": 4.31,
+    "images_half_black": 8
+   },
+   "modalities": {
+    "CR": {
+     "images": 100,
+     "frames": 100,
+     "derived": 100,
+     "multiframe": 0,
+     "scored_images": 100,
+     "text_boxes": 190,
+     "images_with_text": 99
+    },
+    "DX": {
+     "images": 184,
+     "frames": 184,
+     "derived": 52,
+     "multiframe": 0,
+     "scored_images": 184,
+     "text_boxes": 222,
+     "images_with_text": 170
+    },
+    "US": {
+     "images": 8,
+     "frames": 516,
+     "derived": 7,
+     "multiframe": 7,
+     "scored_images": 8,
+     "text_boxes": 3588,
+     "images_with_text": 8
+    }
+   },
+   "by_modality": {
+    "CR": {
+     "old": {
+      "text_boxes": 190,
+      "found": 118,
+      "removed": 31,
+      "found_pct": 62.11,
+      "removed_pct": 16.32,
+      "images": 100,
+      "images_with_text": 99,
+      "images_clean": 17,
+      "clean_pct": 17.17,
+      "images_false_mask": 97,
+      "false_mask_pct": 97.0,
+      "images_without_text": 1,
+      "notext_false_mask": 1,
+      "notext_false_mask_pct": 100.0,
+      "area_outside_pct": 23.06
+     },
+     "new": {
+      "text_boxes": 190,
+      "found": 190,
+      "removed": 188,
+      "found_pct": 100.0,
+      "removed_pct": 98.95,
+      "images": 100,
+      "images_with_text": 99,
+      "images_clean": 97,
+      "clean_pct": 97.98,
+      "images_false_mask": 12,
+      "false_mask_pct": 12.0,
+      "images_without_text": 1,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 1.15
+     }
+    },
+    "DX": {
+     "old": {
+      "text_boxes": 222,
+      "found": 118,
+      "removed": 23,
+      "found_pct": 53.15,
+      "removed_pct": 10.36,
+      "images": 184,
+      "images_with_text": 170,
+      "images_clean": 12,
+      "clean_pct": 7.06,
+      "images_false_mask": 177,
+      "false_mask_pct": 96.2,
+      "images_without_text": 14,
+      "notext_false_mask": 14,
+      "notext_false_mask_pct": 100.0,
+      "area_outside_pct": 10.59
+     },
+     "new": {
+      "text_boxes": 222,
+      "found": 222,
+      "removed": 221,
+      "found_pct": 100.0,
+      "removed_pct": 99.55,
+      "images": 184,
+      "images_with_text": 170,
+      "images_clean": 169,
+      "clean_pct": 99.41,
+      "images_false_mask": 16,
+      "false_mask_pct": 8.7,
+      "images_without_text": 14,
+      "notext_false_mask": 2,
+      "notext_false_mask_pct": 14.29,
+      "area_outside_pct": 0.76
+     }
+    },
+    "US": {
+     "old": {
+      "text_boxes": 3588,
+      "found": 23,
+      "removed": 8,
+      "found_pct": 0.64,
+      "removed_pct": 0.22,
+      "images": 8,
+      "images_with_text": 8,
+      "images_clean": 0,
+      "clean_pct": 0.0,
+      "images_false_mask": 2,
+      "false_mask_pct": 25.0,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 2.8
+     },
+     "new": {
+      "text_boxes": 3588,
+      "found": 3588,
+      "removed": 3430,
+      "found_pct": 100.0,
+      "removed_pct": 95.6,
+      "images": 8,
+      "images_with_text": 8,
+      "images_clean": 5,
+      "clean_pct": 62.5,
+      "images_false_mask": 1,
+      "false_mask_pct": 12.5,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 0.9
+     }
+    }
+   }
+  },
+  {
+   "id": "us",
+   "name": "Ultrasound, set 1",
+   "short": "Ultrasound, set 1",
+   "description": "Text overlays of five vendors (GE, Philips, Siemens, SonoSite, Acuson). Held-out series.",
+   "source": "IDC: VAREPOP-APOLLO, CMB-LCA, CMB-CRC, CMB-MEL, B-mode-and-CEUS-Liver (CC BY 4.0)",
+   "old": {
+    "text_boxes": 5893,
+    "found": 3915,
+    "removed": 2375,
+    "found_pct": 66.43,
+    "removed_pct": 40.3,
+    "images": 200,
+    "images_with_text": 196,
+    "images_clean": 22,
+    "clean_pct": 11.22,
+    "images_false_mask": 193,
+    "false_mask_pct": 96.5,
+    "images_without_text": 4,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 17.94
+   },
+   "new": {
+    "text_boxes": 5893,
+    "found": 5887,
+    "removed": 5821,
+    "found_pct": 99.9,
+    "removed_pct": 98.78,
+    "images": 200,
+    "images_with_text": 196,
+    "images_clean": 158,
+    "clean_pct": 80.61,
+    "images_false_mask": 49,
+    "false_mask_pct": 24.5,
+    "images_without_text": 4,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 4.24,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 5893,
+    "found": 5878,
+    "removed": 5496,
+    "found_pct": 99.75,
+    "removed_pct": 93.26,
+    "images": 200,
+    "images_with_text": 196,
+    "images_clean": 82,
+    "clean_pct": 41.84,
+    "images_false_mask": 154,
+    "false_mask_pct": 77.0,
+    "images_without_text": 4,
+    "notext_false_mask": 2,
+    "notext_false_mask_pct": 50.0,
+    "area_outside_pct": 6.39,
+    "images_half_black": 4
+   },
+   "modalities": {
+    "US": {
+     "images": 200,
+     "frames": 382,
+     "derived": 111,
+     "multiframe": 6,
+     "scored_images": 200,
+     "text_boxes": 5893,
+     "images_with_text": 196
+    }
+   },
+   "by_modality": {
+    "US": {
+     "old": {
+      "text_boxes": 5893,
+      "found": 3915,
+      "removed": 2375,
+      "found_pct": 66.43,
+      "removed_pct": 40.3,
+      "images": 200,
+      "images_with_text": 196,
+      "images_clean": 22,
+      "clean_pct": 11.22,
+      "images_false_mask": 193,
+      "false_mask_pct": 96.5,
+      "images_without_text": 4,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 17.94
+     },
+     "new": {
+      "text_boxes": 5893,
+      "found": 5887,
+      "removed": 5821,
+      "found_pct": 99.9,
+      "removed_pct": 98.78,
+      "images": 200,
+      "images_with_text": 196,
+      "images_clean": 158,
+      "clean_pct": 80.61,
+      "images_false_mask": 49,
+      "false_mask_pct": 24.5,
+      "images_without_text": 4,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 4.24
+     }
+    }
+   }
+  },
+  {
+   "id": "us2",
+   "name": "Ultrasound, set 2",
+   "short": "Ultrasound, set 2",
+   "description": "Echocardiography with Doppler, venous duplex and gynaecological cine loops; text on many frames of each loop. Held-out series.",
+   "source": "IDC: CPTAC-STAD, CMB-MEL, CMB-CRC (CC BY 4.0)",
+   "old": {
+    "text_boxes": 10073,
+    "found": 2608,
+    "removed": 1847,
+    "found_pct": 25.89,
+    "removed_pct": 18.34,
+    "images": 122,
+    "images_with_text": 122,
+    "images_clean": 11,
+    "clean_pct": 9.02,
+    "images_false_mask": 121,
+    "false_mask_pct": 99.18,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 15.17
+   },
+   "new": {
+    "text_boxes": 10073,
+    "found": 10065,
+    "removed": 10039,
+    "found_pct": 99.92,
+    "removed_pct": 99.66,
+    "images": 122,
+    "images_with_text": 122,
+    "images_clean": 107,
+    "clean_pct": 87.7,
+    "images_false_mask": 11,
+    "false_mask_pct": 9.02,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 3.12,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 10073,
+    "found": 10035,
+    "removed": 9653,
+    "found_pct": 99.62,
+    "removed_pct": 95.83,
+    "images": 122,
+    "images_with_text": 122,
+    "images_clean": 77,
+    "clean_pct": 63.11,
+    "images_false_mask": 100,
+    "false_mask_pct": 81.97,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 8.14,
+    "images_half_black": 4
+   },
+   "modalities": {
+    "US": {
+     "images": 122,
+     "frames": 1969,
+     "derived": 48,
+     "multiframe": 16,
+     "scored_images": 122,
+     "text_boxes": 10073,
+     "images_with_text": 122
+    }
+   },
+   "by_modality": {
+    "US": {
+     "old": {
+      "text_boxes": 10073,
+      "found": 2608,
+      "removed": 1847,
+      "found_pct": 25.89,
+      "removed_pct": 18.34,
+      "images": 122,
+      "images_with_text": 122,
+      "images_clean": 11,
+      "clean_pct": 9.02,
+      "images_false_mask": 121,
+      "false_mask_pct": 99.18,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 15.17
+     },
+     "new": {
+      "text_boxes": 10073,
+      "found": 10065,
+      "removed": 10039,
+      "found_pct": 99.92,
+      "removed_pct": 99.66,
+      "images": 122,
+      "images_with_text": 122,
+      "images_clean": 107,
+      "clean_pct": 87.7,
+      "images_false_mask": 11,
+      "false_mask_pct": 9.02,
+      "images_without_text": 0,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": null,
+      "area_outside_pct": 3.12
+     }
+    }
+   }
+  },
+  {
+   "id": "kaggle",
+   "name": "Endoscopy, dental and ultrasound images",
+   "short": "Endoscopy, dental, US",
+   "description": "Colonoscopy and capsule endoscopy overlays (date, time, device), left/right markers on dental panoramic radiographs, breast and fetal ultrasound, converted to DICOM Secondary Capture. Held-out images.",
+   "source": "Kaggle: Hyper-Kvasir, GastroVision, KAUHC, Kyucapsule, dental panoramic, BUSI, BUS-UCLM, fetal US",
+   "old": {
+    "text_boxes": 3961,
+    "found": 2344,
+    "removed": 1282,
+    "found_pct": 59.18,
+    "removed_pct": 32.37,
+    "images": 1508,
+    "images_with_text": 1080,
+    "images_clean": 173,
+    "clean_pct": 16.02,
+    "images_false_mask": 1340,
+    "false_mask_pct": 88.86,
+    "images_without_text": 428,
+    "notext_false_mask": 343,
+    "notext_false_mask_pct": 80.14,
+    "area_outside_pct": 16.27
+   },
+   "new": {
+    "text_boxes": 3961,
+    "found": 3946,
+    "removed": 3877,
+    "found_pct": 99.62,
+    "removed_pct": 97.88,
+    "images": 1508,
+    "images_with_text": 1080,
+    "images_clean": 1001,
+    "clean_pct": 92.69,
+    "images_false_mask": 193,
+    "false_mask_pct": 12.8,
+    "images_without_text": 428,
+    "notext_false_mask": 18,
+    "notext_false_mask_pct": 4.21,
+    "area_outside_pct": 1.12,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 3961,
+    "found": 3931,
+    "removed": 3715,
+    "found_pct": 99.24,
+    "removed_pct": 93.79,
+    "images": 1508,
+    "images_with_text": 1080,
+    "images_clean": 894,
+    "clean_pct": 82.78,
+    "images_false_mask": 720,
+    "false_mask_pct": 47.75,
+    "images_without_text": 428,
+    "notext_false_mask": 277,
+    "notext_false_mask_pct": 64.72,
+    "area_outside_pct": 17.79,
+    "images_half_black": 230
+   },
+   "modalities": {
+    "ES": {
+     "images": 871,
+     "frames": 871,
+     "derived": 871,
+     "multiframe": 0,
+     "scored_images": 871,
+     "text_boxes": 3244,
+     "images_with_text": 678
+    },
+    "PX": {
+     "images": 125,
+     "frames": 125,
+     "derived": 125,
+     "multiframe": 0,
+     "scored_images": 125,
+     "text_boxes": 117,
+     "images_with_text": 109
+    },
+    "US": {
+     "images": 512,
+     "frames": 512,
+     "derived": 512,
+     "multiframe": 0,
+     "scored_images": 512,
+     "text_boxes": 600,
+     "images_with_text": 293
+    }
+   },
+   "by_modality": {
+    "ES": {
+     "old": {
+      "text_boxes": 3244,
+      "found": 2109,
+      "removed": 1124,
+      "found_pct": 65.01,
+      "removed_pct": 34.65,
+      "images": 871,
+      "images_with_text": 678,
+      "images_clean": 122,
+      "clean_pct": 17.99,
+      "images_false_mask": 771,
+      "false_mask_pct": 88.52,
+      "images_without_text": 193,
+      "notext_false_mask": 170,
+      "notext_false_mask_pct": 88.08,
+      "area_outside_pct": 11.3
+     },
+     "new": {
+      "text_boxes": 3244,
+      "found": 3234,
+      "removed": 3192,
+      "found_pct": 99.69,
+      "removed_pct": 98.4,
+      "images": 871,
+      "images_with_text": 678,
+      "images_clean": 629,
+      "clean_pct": 92.77,
+      "images_false_mask": 162,
+      "false_mask_pct": 18.6,
+      "images_without_text": 193,
+      "notext_false_mask": 15,
+      "notext_false_mask_pct": 7.77,
+      "area_outside_pct": 1.68
+     }
+    },
+    "PX": {
+     "old": {
+      "text_boxes": 117,
+      "found": 21,
+      "removed": 13,
+      "found_pct": 17.95,
+      "removed_pct": 11.11,
+      "images": 125,
+      "images_with_text": 109,
+      "images_clean": 11,
+      "clean_pct": 10.09,
+      "images_false_mask": 122,
+      "false_mask_pct": 97.6,
+      "images_without_text": 16,
+      "notext_false_mask": 16,
+      "notext_false_mask_pct": 100.0,
+      "area_outside_pct": 16.91
+     },
+     "new": {
+      "text_boxes": 117,
+      "found": 117,
+      "removed": 108,
+      "found_pct": 100.0,
+      "removed_pct": 92.31,
+      "images": 125,
+      "images_with_text": 109,
+      "images_clean": 100,
+      "clean_pct": 91.74,
+      "images_false_mask": 12,
+      "false_mask_pct": 9.6,
+      "images_without_text": 16,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 0.51
+     }
+    },
+    "US": {
+     "old": {
+      "text_boxes": 600,
+      "found": 214,
+      "removed": 145,
+      "found_pct": 35.67,
+      "removed_pct": 24.17,
+      "images": 512,
+      "images_with_text": 293,
+      "images_clean": 40,
+      "clean_pct": 13.65,
+      "images_false_mask": 447,
+      "false_mask_pct": 87.3,
+      "images_without_text": 219,
+      "notext_false_mask": 157,
+      "notext_false_mask_pct": 71.69,
+      "area_outside_pct": 24.57
+     },
+     "new": {
+      "text_boxes": 600,
+      "found": 595,
+      "removed": 577,
+      "found_pct": 99.17,
+      "removed_pct": 96.17,
+      "images": 512,
+      "images_with_text": 293,
+      "images_clean": 272,
+      "clean_pct": 92.83,
+      "images_false_mask": 19,
+      "false_mask_pct": 3.71,
+      "images_without_text": 219,
+      "notext_false_mask": 3,
+      "notext_false_mask_pct": 1.37,
+      "area_outside_pct": 0.31
+     }
+    }
+   }
+  },
+  {
+   "id": "ctmr",
+   "name": "CT and MR secondary captures",
+   "short": "CT and MR captures",
+   "description": "Up to eight images per series from 116 CT and MR series of 29 IDC collections (46 series with text): dose reports, contrast-injector reports, measurement and ROI labels, viewer annotations, 3D renderings with orientation letters, breast-MR maximum-intensity projections, slice numbers on localizer images, colour maps, and text-free reformats and fusions. Labelled by reviewing every box of five detectors, plus a search of one complete image per series for text no detector found. Held-out series.",
+   "source": "IDC: 29 collections, e.g. Advanced-MRI-Breast-Lesions, UPENN-GBM, COVID-19-AR, CPTAC-UCEC, ACRIN-FLT-Breast (CC BY 3.0 / CC BY 4.0)",
+   "old": {
+    "text_boxes": 1710,
+    "found": 1116,
+    "removed": 920,
+    "found_pct": 65.26,
+    "removed_pct": 53.8,
+    "images": 585,
+    "images_with_text": 163,
+    "images_clean": 8,
+    "clean_pct": 4.91,
+    "images_false_mask": 302,
+    "false_mask_pct": 51.62,
+    "images_without_text": 422,
+    "notext_false_mask": 195,
+    "notext_false_mask_pct": 46.21,
+    "area_outside_pct": 9.76
+   },
+   "new": {
+    "text_boxes": 1710,
+    "found": 1634,
+    "removed": 1604,
+    "found_pct": 95.56,
+    "removed_pct": 93.8,
+    "images": 585,
+    "images_with_text": 163,
+    "images_clean": 102,
+    "clean_pct": 62.58,
+    "images_false_mask": 47,
+    "false_mask_pct": 8.03,
+    "images_without_text": 422,
+    "notext_false_mask": 34,
+    "notext_false_mask_pct": 8.06,
+    "area_outside_pct": 1.11,
+    "images_half_black": 0
+   },
+   "base": {
+    "text_boxes": 1710,
+    "found": 1705,
+    "removed": 1650,
+    "found_pct": 99.71,
+    "removed_pct": 96.49,
+    "images": 585,
+    "images_with_text": 163,
+    "images_clean": 128,
+    "clean_pct": 78.53,
+    "images_false_mask": 466,
+    "false_mask_pct": 79.66,
+    "images_without_text": 422,
+    "notext_false_mask": 395,
+    "notext_false_mask_pct": 93.6,
+    "area_outside_pct": 47.28,
+    "images_half_black": 268
+   },
+   "modalities": {
+    "CT": {
+     "images": 381,
+     "frames": 381,
+     "derived": 339,
+     "multiframe": 0,
+     "scored_images": 381,
+     "text_boxes": 1196,
+     "images_with_text": 119
+    },
+    "MR": {
+     "images": 204,
+     "frames": 204,
+     "derived": 116,
+     "multiframe": 0,
+     "scored_images": 204,
+     "text_boxes": 514,
+     "images_with_text": 44
+    }
+   },
+   "by_modality": {
+    "CT": {
+     "old": {
+      "text_boxes": 1196,
+      "found": 780,
+      "removed": 665,
+      "found_pct": 65.22,
+      "removed_pct": 55.6,
+      "images": 381,
+      "images_with_text": 119,
+      "images_clean": 5,
+      "clean_pct": 4.2,
+      "images_false_mask": 222,
+      "false_mask_pct": 58.27,
+      "images_without_text": 262,
+      "notext_false_mask": 154,
+      "notext_false_mask_pct": 58.78,
+      "area_outside_pct": 10.23
+     },
+     "new": {
+      "text_boxes": 1196,
+      "found": 1166,
+      "removed": 1157,
+      "found_pct": 97.49,
+      "removed_pct": 96.74,
+      "images": 381,
+      "images_with_text": 119,
+      "images_clean": 92,
+      "clean_pct": 77.31,
+      "images_false_mask": 23,
+      "false_mask_pct": 6.04,
+      "images_without_text": 262,
+      "notext_false_mask": 15,
+      "notext_false_mask_pct": 5.73,
+      "area_outside_pct": 0.77
+     }
+    },
+    "MR": {
+     "old": {
+      "text_boxes": 514,
+      "found": 336,
+      "removed": 255,
+      "found_pct": 65.37,
+      "removed_pct": 49.61,
+      "images": 204,
+      "images_with_text": 44,
+      "images_clean": 3,
+      "clean_pct": 6.82,
+      "images_false_mask": 80,
+      "false_mask_pct": 39.22,
+      "images_without_text": 160,
+      "notext_false_mask": 41,
+      "notext_false_mask_pct": 25.62,
+      "area_outside_pct": 8.87
+     },
+     "new": {
+      "text_boxes": 514,
+      "found": 468,
+      "removed": 447,
+      "found_pct": 91.05,
+      "removed_pct": 86.96,
+      "images": 204,
+      "images_with_text": 44,
+      "images_clean": 10,
+      "clean_pct": 22.73,
+      "images_false_mask": 24,
+      "false_mask_pct": 11.76,
+      "images_without_text": 160,
+      "notext_false_mask": 19,
+      "notext_false_mask_pct": 11.88,
+      "area_outside_pct": 1.74
+     }
+    }
+   }
+  }
+ ],
+ "by_modality": {
+  "PT": {
+   "name": "PET",
+   "old": {
+    "text_boxes": 0,
+    "found": 0,
+    "removed": 0,
+    "found_pct": null,
+    "removed_pct": null,
+    "images": 15724,
+    "images_with_text": 0,
+    "images_clean": 0,
+    "clean_pct": null,
+    "images_false_mask": 3764,
+    "false_mask_pct": 23.94,
+    "images_without_text": 15724,
+    "notext_false_mask": 3764,
+    "notext_false_mask_pct": 23.94,
+    "area_outside_pct": 5.15
+   },
+   "new": {
+    "text_boxes": 0,
+    "found": 0,
+    "removed": 0,
+    "found_pct": null,
+    "removed_pct": null,
+    "images": 15724,
+    "images_with_text": 0,
+    "images_clean": 0,
+    "clean_pct": null,
+    "images_false_mask": 53,
+    "false_mask_pct": 0.34,
+    "images_without_text": 15724,
+    "notext_false_mask": 53,
+    "notext_false_mask_pct": 0.34,
+    "area_outside_pct": 0.01
+   },
+   "composition": {
+    "images": 15724,
+    "frames": 15724,
+    "text_boxes": 0,
+    "images_with_text": 0,
+    "derived": 598,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "midib"
+   ]
+  },
+  "CT": {
+   "name": "CT",
+   "old": {
+    "text_boxes": 1196,
+    "found": 780,
+    "removed": 665,
+    "found_pct": 65.22,
+    "removed_pct": 55.6,
+    "images": 4787,
+    "images_with_text": 119,
+    "images_clean": 5,
+    "clean_pct": 4.2,
+    "images_false_mask": 3135,
+    "false_mask_pct": 65.49,
+    "images_without_text": 4668,
+    "notext_false_mask": 3067,
+    "notext_false_mask_pct": 65.7,
+    "area_outside_pct": 29.15
+   },
+   "new": {
+    "text_boxes": 1196,
+    "found": 1166,
+    "removed": 1157,
+    "found_pct": 97.49,
+    "removed_pct": 96.74,
+    "images": 4787,
+    "images_with_text": 119,
+    "images_clean": 92,
+    "clean_pct": 77.31,
+    "images_false_mask": 182,
+    "false_mask_pct": 3.8,
+    "images_without_text": 4668,
+    "notext_false_mask": 174,
+    "notext_false_mask_pct": 3.73,
+    "area_outside_pct": 0.07
+   },
+   "composition": {
+    "images": 4787,
+    "frames": 4787,
+    "text_boxes": 1196,
+    "images_with_text": 119,
+    "derived": 514,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "midib",
+    "ctmr"
+   ]
+  },
+  "MR": {
+   "name": "MR",
+   "old": {
+    "text_boxes": 514,
+    "found": 336,
+    "removed": 255,
+    "found_pct": 65.37,
+    "removed_pct": 49.61,
+    "images": 3715,
+    "images_with_text": 44,
+    "images_clean": 3,
+    "clean_pct": 6.82,
+    "images_false_mask": 1919,
+    "false_mask_pct": 51.66,
+    "images_without_text": 3671,
+    "notext_false_mask": 1880,
+    "notext_false_mask_pct": 51.21,
+    "area_outside_pct": 9.45
+   },
+   "new": {
+    "text_boxes": 514,
+    "found": 468,
+    "removed": 447,
+    "found_pct": 91.05,
+    "removed_pct": 86.96,
+    "images": 3715,
+    "images_with_text": 44,
+    "images_clean": 10,
+    "clean_pct": 22.73,
+    "images_false_mask": 343,
+    "false_mask_pct": 9.23,
+    "images_without_text": 3671,
+    "notext_false_mask": 338,
+    "notext_false_mask_pct": 9.21,
+    "area_outside_pct": 0.31
+   },
+   "composition": {
+    "images": 3715,
+    "frames": 3715,
+    "text_boxes": 514,
+    "images_with_text": 44,
+    "derived": 1551,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "midib",
+    "ctmr"
+   ]
+  },
+  "US": {
+   "name": "Ultrasound",
+   "old": {
+    "text_boxes": 20154,
+    "found": 6760,
+    "removed": 4375,
+    "found_pct": 33.54,
+    "removed_pct": 21.71,
+    "images": 1009,
+    "images_with_text": 619,
+    "images_clean": 73,
+    "clean_pct": 11.79,
+    "images_false_mask": 923,
+    "false_mask_pct": 91.48,
+    "images_without_text": 390,
+    "notext_false_mask": 317,
+    "notext_false_mask_pct": 81.28,
+    "area_outside_pct": 20.67
+   },
+   "new": {
+    "text_boxes": 20154,
+    "found": 20135,
+    "removed": 19867,
+    "found_pct": 99.91,
+    "removed_pct": 98.58,
+    "images": 1009,
+    "images_with_text": 619,
+    "images_clean": 542,
+    "clean_pct": 87.56,
+    "images_false_mask": 237,
+    "false_mask_pct": 23.49,
+    "images_without_text": 390,
+    "notext_false_mask": 160,
+    "notext_false_mask_pct": 41.03,
+    "area_outside_pct": 2.43
+   },
+   "composition": {
+    "images": 1009,
+    "frames": 9451,
+    "text_boxes": 20154,
+    "images_with_text": 619,
+    "derived": 845,
+    "multiframe": 53
+   },
+   "in_sets": [
+    "midib",
+    "idc6",
+    "us",
+    "us2",
+    "kaggle"
+   ]
+  },
+  "ES": {
+   "name": "Endoscopy",
+   "old": {
+    "text_boxes": 3244,
+    "found": 2109,
+    "removed": 1124,
+    "found_pct": 65.01,
+    "removed_pct": 34.65,
+    "images": 871,
+    "images_with_text": 678,
+    "images_clean": 122,
+    "clean_pct": 17.99,
+    "images_false_mask": 771,
+    "false_mask_pct": 88.52,
+    "images_without_text": 193,
+    "notext_false_mask": 170,
+    "notext_false_mask_pct": 88.08,
+    "area_outside_pct": 11.3
+   },
+   "new": {
+    "text_boxes": 3244,
+    "found": 3234,
+    "removed": 3192,
+    "found_pct": 99.69,
+    "removed_pct": 98.4,
+    "images": 871,
+    "images_with_text": 678,
+    "images_clean": 629,
+    "clean_pct": 92.77,
+    "images_false_mask": 162,
+    "false_mask_pct": 18.6,
+    "images_without_text": 193,
+    "notext_false_mask": 15,
+    "notext_false_mask_pct": 7.77,
+    "area_outside_pct": 1.68
+   },
+   "composition": {
+    "images": 871,
+    "frames": 871,
+    "text_boxes": 3244,
+    "images_with_text": 678,
+    "derived": 871,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "kaggle"
+   ]
+  },
+  "DX": {
+   "name": "Digital X-ray (DX)",
+   "old": {
+    "text_boxes": 361,
+    "found": 179,
+    "removed": 42,
+    "found_pct": 49.58,
+    "removed_pct": 11.63,
+    "images": 293,
+    "images_with_text": 263,
+    "images_clean": 24,
+    "clean_pct": 9.13,
+    "images_false_mask": 279,
+    "false_mask_pct": 95.22,
+    "images_without_text": 30,
+    "notext_false_mask": 30,
+    "notext_false_mask_pct": 100.0,
+    "area_outside_pct": 10.48
+   },
+   "new": {
+    "text_boxes": 361,
+    "found": 361,
+    "removed": 359,
+    "found_pct": 100.0,
+    "removed_pct": 99.45,
+    "images": 293,
+    "images_with_text": 263,
+    "images_clean": 261,
+    "clean_pct": 99.24,
+    "images_false_mask": 52,
+    "false_mask_pct": 17.75,
+    "images_without_text": 30,
+    "notext_false_mask": 16,
+    "notext_false_mask_pct": 53.33,
+    "area_outside_pct": 0.92
+   },
+   "composition": {
+    "images": 293,
+    "frames": 293,
+    "text_boxes": 361,
+    "images_with_text": 263,
+    "derived": 83,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "midib",
+    "markers",
+    "idc6"
+   ]
+  },
+  "CR": {
+   "name": "Computed radiography (CR)",
+   "old": {
+    "text_boxes": 269,
+    "found": 146,
+    "removed": 37,
+    "found_pct": 54.28,
+    "removed_pct": 13.75,
+    "images": 152,
+    "images_with_text": 139,
+    "images_clean": 20,
+    "clean_pct": 14.39,
+    "images_false_mask": 133,
+    "false_mask_pct": 87.5,
+    "images_without_text": 13,
+    "notext_false_mask": 10,
+    "notext_false_mask_pct": 76.92,
+    "area_outside_pct": 18.01
+   },
+   "new": {
+    "text_boxes": 269,
+    "found": 269,
+    "removed": 267,
+    "found_pct": 100.0,
+    "removed_pct": 99.26,
+    "images": 152,
+    "images_with_text": 139,
+    "images_clean": 137,
+    "clean_pct": 98.56,
+    "images_false_mask": 34,
+    "false_mask_pct": 22.37,
+    "images_without_text": 13,
+    "notext_false_mask": 8,
+    "notext_false_mask_pct": 61.54,
+    "area_outside_pct": 1.07
+   },
+   "composition": {
+    "images": 152,
+    "frames": 152,
+    "text_boxes": 269,
+    "images_with_text": 139,
+    "derived": 132,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "midib",
+    "markers",
+    "idc6"
+   ]
+  },
+  "PX": {
+   "name": "Dental panoramic",
+   "old": {
+    "text_boxes": 117,
+    "found": 21,
+    "removed": 13,
+    "found_pct": 17.95,
+    "removed_pct": 11.11,
+    "images": 125,
+    "images_with_text": 109,
+    "images_clean": 11,
+    "clean_pct": 10.09,
+    "images_false_mask": 122,
+    "false_mask_pct": 97.6,
+    "images_without_text": 16,
+    "notext_false_mask": 16,
+    "notext_false_mask_pct": 100.0,
+    "area_outside_pct": 16.91
+   },
+   "new": {
+    "text_boxes": 117,
+    "found": 117,
+    "removed": 108,
+    "found_pct": 100.0,
+    "removed_pct": 92.31,
+    "images": 125,
+    "images_with_text": 109,
+    "images_clean": 100,
+    "clean_pct": 91.74,
+    "images_false_mask": 12,
+    "false_mask_pct": 9.6,
+    "images_without_text": 16,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 0.51
+   },
+   "composition": {
+    "images": 125,
+    "frames": 125,
+    "text_boxes": 117,
+    "images_with_text": 109,
+    "derived": 125,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "kaggle"
+   ]
+  },
+  "MG": {
+   "name": "Mammography",
+   "old": {
+    "text_boxes": 6,
+    "found": 5,
+    "removed": 1,
+    "found_pct": 83.33,
+    "removed_pct": 16.67,
+    "images": 32,
+    "images_with_text": 4,
+    "images_clean": 0,
+    "clean_pct": 0.0,
+    "images_false_mask": 12,
+    "false_mask_pct": 37.5,
+    "images_without_text": 28,
+    "notext_false_mask": 8,
+    "notext_false_mask_pct": 28.57,
+    "area_outside_pct": 2.08
+   },
+   "new": {
+    "text_boxes": 6,
+    "found": 6,
+    "removed": 6,
+    "found_pct": 100.0,
+    "removed_pct": 100.0,
+    "images": 32,
+    "images_with_text": 4,
+    "images_clean": 4,
+    "clean_pct": 100.0,
+    "images_false_mask": 5,
+    "false_mask_pct": 15.62,
+    "images_without_text": 28,
+    "notext_false_mask": 3,
+    "notext_false_mask_pct": 10.71,
+    "area_outside_pct": 0.16
+   },
+   "composition": {
+    "images": 32,
+    "frames": 1294,
+    "text_boxes": 6,
+    "images_with_text": 4,
+    "derived": 30,
+    "multiframe": 20
+   },
+   "in_sets": [
+    "midib",
+    "markers"
+   ]
+  },
+  "XA": {
+   "name": "Angiography (XA)",
+   "old": {
+    "text_boxes": 2,
+    "found": 2,
+    "removed": 1,
+    "found_pct": 100.0,
+    "removed_pct": 50.0,
+    "images": 1,
+    "images_with_text": 1,
+    "images_clean": 0,
+    "clean_pct": 0.0,
+    "images_false_mask": 1,
+    "false_mask_pct": 100.0,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 0.18
+   },
+   "new": {
+    "text_boxes": 2,
+    "found": 2,
+    "removed": 2,
+    "found_pct": 100.0,
+    "removed_pct": 100.0,
+    "images": 1,
+    "images_with_text": 1,
+    "images_clean": 1,
+    "clean_pct": 100.0,
+    "images_false_mask": 0,
+    "false_mask_pct": 0.0,
+    "images_without_text": 0,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": null,
+    "area_outside_pct": 0.37
+   },
+   "composition": {
+    "images": 1,
+    "frames": 1,
+    "text_boxes": 2,
+    "images_with_text": 1,
+    "derived": 1,
+    "multiframe": 0
+   },
+   "in_sets": [
+    "markers"
+   ]
+  }
+ },
+ "totals": {
+  "old": {
+   "text_boxes": 25863,
+   "found": 10338,
+   "removed": 6513,
+   "found_pct": 39.97,
+   "removed_pct": 25.18,
+   "images": 26709,
+   "images_with_text": 1976,
+   "images_clean": 258,
+   "clean_pct": 13.06,
+   "images_false_mask": 11059,
+   "false_mask_pct": 41.41,
+   "images_without_text": 24733,
+   "notext_false_mask": 9262,
+   "notext_false_mask_pct": 37.45,
+   "area_outside_pct": 11.02
+  },
+  "new": {
+   "text_boxes": 25863,
+   "found": 25758,
+   "removed": 25405,
+   "found_pct": 99.59,
+   "removed_pct": 98.23,
+   "images": 26709,
+   "images_with_text": 1976,
+   "images_clean": 1776,
+   "clean_pct": 89.88,
+   "images_false_mask": 1080,
+   "false_mask_pct": 4.04,
+   "images_without_text": 24733,
+   "notext_false_mask": 767,
+   "notext_false_mask_pct": 3.1,
+   "area_outside_pct": 0.23
+  }
+ },
+ "robustness": {
+  "no_output": {
+   "MONOCHROME1": 19,
+   "YBR_FULL": 9,
+   "PALETTE COLOR": 64
+  },
+  "no_output_total": 92,
+  "boxes_later_frames": 11867,
+  "read_failures": 44,
+  "crashed_batches": 3,
+  "batches": 98,
+  "leak_run_files": 8603,
+  "leak_run_written": 5967,
+  "verified_match": 26567,
+  "verified_total": 26574
+ },
+ "totals_heldout": {
+  "old": {
+   "text_boxes": 25818,
+   "found": 10308,
+   "removed": 6505,
+   "found_pct": 39.93,
+   "removed_pct": 25.2,
+   "images": 2810,
+   "images_with_text": 1941,
+   "images_clean": 253,
+   "clean_pct": 13.03,
+   "images_false_mask": 2319,
+   "false_mask_pct": 82.53,
+   "images_without_text": 869,
+   "notext_false_mask": 553,
+   "notext_false_mask_pct": 63.64,
+   "area_outside_pct": 14.54
+  },
+  "new": {
+   "text_boxes": 25818,
+   "found": 25713,
+   "removed": 25360,
+   "found_pct": 99.59,
+   "removed_pct": 98.23,
+   "images": 2810,
+   "images_with_text": 1941,
+   "images_clean": 1741,
+   "clean_pct": 89.7,
+   "images_false_mask": 339,
+   "false_mask_pct": 12.06,
+   "images_without_text": 869,
+   "notext_false_mask": 54,
+   "notext_false_mask_pct": 6.21,
+   "area_outside_pct": 1.39
+  }
+ },
+ "totals_base": {
+  "sets": [
+   "midib",
+   "markers",
+   "idc6",
+   "us",
+   "us2",
+   "kaggle",
+   "ctmr"
+  ],
+  "old": {
+   "text_boxes": 25863,
+   "found": 10338,
+   "removed": 6513,
+   "found_pct": 39.97,
+   "removed_pct": 25.18,
+   "images": 26709,
+   "images_with_text": 1976,
+   "images_clean": 258,
+   "clean_pct": 13.06,
+   "images_false_mask": 11059,
+   "false_mask_pct": 41.41,
+   "images_without_text": 24733,
+   "notext_false_mask": 9262,
+   "notext_false_mask_pct": 37.45,
+   "area_outside_pct": 11.02
+  },
+  "new": {
+   "text_boxes": 25863,
+   "found": 25758,
+   "removed": 25405,
+   "found_pct": 99.59,
+   "removed_pct": 98.23,
+   "images": 26709,
+   "images_with_text": 1976,
+   "images_clean": 1776,
+   "clean_pct": 89.88,
+   "images_false_mask": 1080,
+   "false_mask_pct": 4.04,
+   "images_without_text": 24733,
+   "notext_false_mask": 767,
+   "notext_false_mask_pct": 3.1,
+   "area_outside_pct": 0.23
+  },
+  "base": {
+   "text_boxes": 25863,
+   "found": 25678,
+   "removed": 24033,
+   "found_pct": 99.28,
+   "removed_pct": 92.92,
+   "images": 26709,
+   "images_with_text": 1976,
+   "images_clean": 1429,
+   "clean_pct": 72.32,
+   "images_false_mask": 24541,
+   "false_mask_pct": 91.88,
+   "images_without_text": 24733,
+   "notext_false_mask": 23618,
+   "notext_false_mask_pct": 95.49,
+   "area_outside_pct": 77.74
+  }
+ },
+ "base_thresh06": {
+  "sets": {
+   "midib": {
+    "new": {
+     "text_boxes": 2,
+     "found": 2,
+     "removed": 2,
+     "found_pct": 100.0,
+     "removed_pct": 100.0,
+     "images": 1500,
+     "images_with_text": 2,
+     "images_clean": 2,
+     "clean_pct": 100.0,
+     "images_false_mask": 39,
+     "false_mask_pct": 2.6,
+     "images_without_text": 1498,
+     "notext_false_mask": 37,
+     "notext_false_mask_pct": 2.47,
+     "area_outside_pct": 0.1
+    },
+    "base": {
+     "text_boxes": 2,
+     "found": 1,
+     "removed": 1,
+     "found_pct": 50.0,
+     "removed_pct": 50.0,
+     "images": 1500,
+     "images_with_text": 2,
+     "images_clean": 1,
+     "clean_pct": 50.0,
+     "images_false_mask": 1123,
+     "false_mask_pct": 74.87,
+     "images_without_text": 1498,
+     "notext_false_mask": 1121,
+     "notext_false_mask_pct": 74.83,
+     "area_outside_pct": 65.73
+    }
+   },
+   "markers": {
+    "new": {
+     "text_boxes": 181,
+     "found": 181,
+     "removed": 180,
+     "found_pct": 100.0,
+     "removed_pct": 99.45,
+     "images": 103,
+     "images_with_text": 103,
+     "images_clean": 102,
+     "clean_pct": 99.03,
+     "images_false_mask": 10,
+     "false_mask_pct": 9.71,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 0.77
+    },
+    "base": {
+     "text_boxes": 181,
+     "found": 97,
+     "removed": 76,
+     "found_pct": 53.59,
+     "removed_pct": 41.99,
+     "images": 103,
+     "images_with_text": 103,
+     "images_clean": 19,
+     "clean_pct": 18.45,
+     "images_false_mask": 4,
+     "false_mask_pct": 3.88,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 0.31
+    }
+   },
+   "idc6": {
+    "new": {
+     "text_boxes": 4000,
+     "found": 4000,
+     "removed": 3839,
+     "found_pct": 100.0,
+     "removed_pct": 95.97,
+     "images": 292,
+     "images_with_text": 277,
+     "images_clean": 271,
+     "clean_pct": 97.83,
+     "images_false_mask": 29,
+     "false_mask_pct": 9.93,
+     "images_without_text": 15,
+     "notext_false_mask": 2,
+     "notext_false_mask_pct": 13.33,
+     "area_outside_pct": 0.9
+    },
+    "base": {
+     "text_boxes": 4000,
+     "found": 2249,
+     "removed": 1879,
+     "found_pct": 56.23,
+     "removed_pct": 46.98,
+     "images": 292,
+     "images_with_text": 277,
+     "images_clean": 63,
+     "clean_pct": 22.74,
+     "images_false_mask": 18,
+     "false_mask_pct": 6.16,
+     "images_without_text": 15,
+     "notext_false_mask": 2,
+     "notext_false_mask_pct": 13.33,
+     "area_outside_pct": 1.34
+    }
+   },
+   "us": {
+    "new": {
+     "text_boxes": 5893,
+     "found": 5887,
+     "removed": 5821,
+     "found_pct": 99.9,
+     "removed_pct": 98.78,
+     "images": 200,
+     "images_with_text": 196,
+     "images_clean": 158,
+     "clean_pct": 80.61,
+     "images_false_mask": 49,
+     "false_mask_pct": 24.5,
+     "images_without_text": 4,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": 0.0,
+     "area_outside_pct": 4.24
+    },
+    "base": {
+     "text_boxes": 5893,
+     "found": 5309,
+     "removed": 4894,
+     "found_pct": 90.09,
+     "removed_pct": 83.05,
+     "images": 200,
+     "images_with_text": 196,
+     "images_clean": 21,
+     "clean_pct": 10.71,
+     "images_false_mask": 111,
+     "false_mask_pct": 55.5,
+     "images_without_text": 4,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": 0.0,
+     "area_outside_pct": 3.54
+    }
+   },
+   "us2": {
+    "new": {
+     "text_boxes": 10073,
+     "found": 10065,
+     "removed": 10039,
+     "found_pct": 99.92,
+     "removed_pct": 99.66,
+     "images": 122,
+     "images_with_text": 122,
+     "images_clean": 107,
+     "clean_pct": 87.7,
+     "images_false_mask": 11,
+     "false_mask_pct": 9.02,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 3.12
+    },
+    "base": {
+     "text_boxes": 10073,
+     "found": 9093,
+     "removed": 8315,
+     "found_pct": 90.27,
+     "removed_pct": 82.55,
+     "images": 122,
+     "images_with_text": 122,
+     "images_clean": 1,
+     "clean_pct": 0.82,
+     "images_false_mask": 88,
+     "false_mask_pct": 72.13,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 4.74
+    }
+   },
+   "kaggle": {
+    "new": {
+     "text_boxes": 3961,
+     "found": 3946,
+     "removed": 3877,
+     "found_pct": 99.62,
+     "removed_pct": 97.88,
+     "images": 1508,
+     "images_with_text": 1080,
+     "images_clean": 1001,
+     "clean_pct": 92.69,
+     "images_false_mask": 193,
+     "false_mask_pct": 12.8,
+     "images_without_text": 428,
+     "notext_false_mask": 18,
+     "notext_false_mask_pct": 4.21,
+     "area_outside_pct": 1.12
+    },
+    "base": {
+     "text_boxes": 3961,
+     "found": 3531,
+     "removed": 3340,
+     "found_pct": 89.14,
+     "removed_pct": 84.32,
+     "images": 1508,
+     "images_with_text": 1080,
+     "images_clean": 637,
+     "clean_pct": 58.98,
+     "images_false_mask": 153,
+     "false_mask_pct": 10.15,
+     "images_without_text": 428,
+     "notext_false_mask": 19,
+     "notext_false_mask_pct": 4.44,
+     "area_outside_pct": 7.04
+    }
+   },
+   "ctmr": {
+    "new": {
+     "text_boxes": 1710,
+     "found": 1634,
+     "removed": 1604,
+     "found_pct": 95.56,
+     "removed_pct": 93.8,
+     "images": 585,
+     "images_with_text": 163,
+     "images_clean": 102,
+     "clean_pct": 62.58,
+     "images_false_mask": 47,
+     "false_mask_pct": 8.03,
+     "images_without_text": 422,
+     "notext_false_mask": 34,
+     "notext_false_mask_pct": 8.06,
+     "area_outside_pct": 1.11
+    },
+    "base": {
+     "text_boxes": 1710,
+     "found": 1554,
+     "removed": 1493,
+     "found_pct": 90.88,
+     "removed_pct": 87.31,
+     "images": 585,
+     "images_with_text": 163,
+     "images_clean": 84,
+     "clean_pct": 51.53,
+     "images_false_mask": 242,
+     "false_mask_pct": 41.37,
+     "images_without_text": 422,
+     "notext_false_mask": 225,
+     "notext_false_mask_pct": 53.32,
+     "area_outside_pct": 29.3
+    }
+   }
+  },
+  "pooled": {
+   "new": {
+    "text_boxes": 25820,
+    "found": 25715,
+    "removed": 25362,
+    "found_pct": 99.59,
+    "removed_pct": 98.23,
+    "images": 4310,
+    "images_with_text": 1943,
+    "images_clean": 1743,
+    "clean_pct": 89.71,
+    "images_false_mask": 378,
+    "false_mask_pct": 8.77,
+    "images_without_text": 2367,
+    "notext_false_mask": 91,
+    "notext_false_mask_pct": 3.84,
+    "area_outside_pct": 0.94
+   },
+   "base": {
+    "text_boxes": 25820,
+    "found": 21834,
+    "removed": 19998,
+    "found_pct": 84.56,
+    "removed_pct": 77.45,
+    "images": 4310,
+    "images_with_text": 1943,
+    "images_clean": 826,
+    "clean_pct": 42.51,
+    "images_false_mask": 1739,
+    "false_mask_pct": 40.35,
+    "images_without_text": 2367,
+    "notext_false_mask": 1367,
+    "notext_false_mask_pct": 57.75,
+    "area_outside_pct": 29.71
+   }
+  },
+  "midib_sample": 1500,
+  "midib_sample_pad_none": {
+   "text_boxes": 2,
+   "found": 2,
+   "removed": 2,
+   "found_pct": 100.0,
+   "removed_pct": 100.0,
+   "images": 1500,
+   "images_with_text": 2,
+   "images_clean": 2,
+   "clean_pct": 100.0,
+   "images_false_mask": 1415,
+   "false_mask_pct": 94.33,
+   "images_without_text": 1498,
+   "notext_false_mask": 1413,
+   "notext_false_mask_pct": 94.33,
+   "area_outside_pct": 77.62
+  }
+ },
+ "examples": [
+  {
+   "title": "Patient name and birth date on a chest radiograph",
+   "tag": "MIDI-B · DX · 16-bit",
+   "why": "The previous method masked rib and lung texture but left both lines legible. The new method masks both; its 3 additional masks cover the R marker, SEMI-UPRIGHT and PORTABLE, real text that the MIDI-B reference labels do not include.",
+   "input_note": "2 lines of synthetic PHI",
+   "old_note": null,
+   "panels": {
+    "orig": "midib_dx_orig.jpg",
+    "old": "midib_dx_old.jpg",
+    "new": "midib_dx_new.jpg"
+   },
+   "old": {
+    "masks": 268,
+    "text": 2,
+    "text_left": 2,
+    "masks_outside_text": 266
+   },
+   "new": {
+    "masks": 5,
+    "text": 2,
+    "text_left": 0,
+    "masks_outside_text": 3
+   }
+  },
+  {
+   "title": "Name and birth date on a MONOCHROME1 radiograph",
+   "tag": "MIDI-B · CR · MONOCHROME1",
+   "why": "In MONOCHROME1 images low pixel values are displayed as white. The previous method cannot process this format and writes no output file. The new method inverts the image for detection and fills the masks with the value displayed as black.",
+   "input_note": "2 lines of synthetic PHI",
+   "old_note": "No output file: image lost, text not removed",
+   "panels": {
+    "orig": "midib_cr_mono1_orig.jpg",
+    "old": "midib_cr_mono1_old.jpg",
+    "new": "midib_cr_mono1_new.jpg"
+   },
+   "old": {
+    "masks": 0,
+    "text": 2,
+    "text_left": 2,
+    "masks_outside_text": 0,
+    "no_output": true
+   },
+   "new": {
+    "masks": 3,
+    "text": 2,
+    "text_left": 0,
+    "masks_outside_text": 1
+   }
+  },
+  {
+   "title": "CT slice without any text",
+   "tag": "MIDI-B · CT · 16-bit signed",
+   "why": "The previous method recognised lung texture and noise as words and filled 63 masks with the stored value 0, which is displayed as grey (0 HU, water) on this CT image. The new method leaves the slice unchanged.",
+   "input_note": "no burned-in text",
+   "old_note": null,
+   "panels": {
+    "orig": "midib_ct_orig.jpg",
+    "old": "midib_ct_old.jpg",
+    "new": "midib_ct_new.jpg"
+   },
+   "old": {
+    "masks": 63,
+    "text": 0,
+    "text_left": 0,
+    "masks_outside_text": 63
+   },
+   "new": {
+    "masks": 0,
+    "text": 0,
+    "text_left": 0,
+    "masks_outside_text": 0
+   }
+  },
+  {
+   "title": "Region-of-interest measurement on a CT capture",
+   "tag": "CT/MR captures · CT · CPTAC-UCEC",
+   "why": "Viewer label with region-of-interest (ROI) name, mean and standard deviation in HU, and the orientation label \"F\". The previous method left \"HU\" legible, covered less than 95 % of the standard-deviation line, missed the \"F\" and masked an area below the patient. The new method removes all four regions.",
+   "input_note": "4 text regions (crop; the \"F\" is at the right edge)",
+   "old_note": null,
+   "panels": {
+    "orig": "ctmr_roi_orig.jpg",
+    "old": "ctmr_roi_old.jpg",
+    "new": "ctmr_roi_new.jpg"
+   },
+   "old": {
+    "masks": 7,
+    "text": 4,
+    "text_left": 3,
+    "masks_outside_text": 1
+   },
+   "new": {
+    "masks": 8,
+    "text": 4,
+    "text_left": 0,
+    "masks_outside_text": 0
+   }
+  },
+  {
+   "title": "Endoscopy image with patient fields",
+   "tag": "Hyper-Kvasir · endoscopy · RGB",
+   "why": "Name, age, sex, date, time and comment fields written by the endoscopy processor. The previous method removed 3 of the 10 regions and masked 93 areas of mucosa.",
+   "input_note": "10 text regions",
+   "old_note": null,
+   "panels": {
+    "orig": "es_kvasir_orig.jpg",
+    "old": "es_kvasir_old.jpg",
+    "new": "es_kvasir_new.jpg"
+   },
+   "old": {
+    "masks": 101,
+    "text": 10,
+    "text_left": 7,
+    "masks_outside_text": 93
+   },
+   "new": {
+    "masks": 10,
+    "text": 10,
+    "text_left": 0,
+    "masks_outside_text": 0
+   }
+  },
+  {
+   "title": "Echocardiography cine loop, frame 6 of 151",
+   "tag": "IDC · US · RGB multi-frame",
+   "why": "The text overlay is present on every frame. The previous method processes only the first frame, so all text on this frame remains. The new method masks every frame.",
+   "input_note": "18 text regions on this frame",
+   "old_note": null,
+   "panels": {
+    "orig": "us_echo_orig.jpg",
+    "old": "us_echo_old.jpg",
+    "new": "us_echo_new.jpg"
+   },
+   "old": {
+    "masks": 0,
+    "text": 18,
+    "text_left": 18,
+    "masks_outside_text": 0
+   },
+   "new": {
+    "masks": 27,
+    "text": 18,
+    "text_left": 0,
+    "masks_outside_text": 0
+   }
+  },
+  {
+   "title": "Ultrasound settings, measurements and labels",
+   "tag": "IDC · US · GE",
+   "why": "Settings column, measurement table, body-marker label and caliper numbers. The previous method removed 9 of 29 regions and masked tissue; the new method removes all 29.",
+   "input_note": "29 text regions",
+   "old_note": null,
+   "panels": {
+    "orig": "us_ge_orig.jpg",
+    "old": "us_ge_old.jpg",
+    "new": "us_ge_new.jpg"
+   },
+   "old": {
+    "masks": 40,
+    "text": 29,
+    "text_left": 20,
+    "masks_outside_text": 11
+   },
+   "new": {
+    "masks": 54,
+    "text": 29,
+    "text_left": 0,
+    "masks_outside_text": 1
+   }
+  },
+  {
+   "title": "Positioning text and lead marker on a radiograph",
+   "tag": "X-ray markers · DX · 16-bit",
+   "why": "UPRIGHT, PORTABLE and the AP label next to a lead marker. The previous method placed 111 masks on bone and lung and missed all four labels.",
+   "input_note": "4 text regions (crop)",
+   "old_note": null,
+   "panels": {
+    "orig": "xr_dx_orig.jpg",
+    "old": "xr_dx_old.jpg",
+    "new": "xr_dx_new.jpg"
+   },
+   "old": {
+    "masks": 113,
+    "text": 4,
+    "text_left": 4,
+    "masks_outside_text": 111
+   },
+   "new": {
+    "masks": 4,
+    "text": 4,
+    "text_left": 0,
+    "masks_outside_text": 0
+   }
+  },
+  {
+   "title": "Colour volume rendering without text",
+   "tag": "CBCT · DERIVED · RGB",
+   "why": "Volume renderings caused many of the previous method's false-positive masks: here 10 masks on teeth and bone. The new detector, trained with renderings as negative examples, produces none.",
+   "input_note": "no burned-in text",
+   "old_note": null,
+   "panels": {
+    "orig": "cbct_orig.jpg",
+    "old": "cbct_old.jpg",
+    "new": "cbct_new.jpg"
+   },
+   "old": {
+    "masks": 10,
+    "text": 0,
+    "text_left": 0,
+    "masks_outside_text": 10
+   },
+   "new": {
+    "masks": 0,
+    "text": 0,
+    "text_left": 0,
+    "masks_outside_text": 0
+   }
+  }
+ ],
+ "factors": [
+  {
+   "title": "Intensity conversion that preserves text contrast",
+   "text": "The previous method scaled 16-bit pixel data to 8 bit over the full range of the data type, so CT, MR and radiographic images reached the character recognition as almost uniform or almost black images. MONOCHROME1, YBR_FULL and planar RGB images were not converted at all. The new method scales each frame linearly from its minimum to its maximum value, inverts MONOCHROME1 images, and decodes YBR and palette-colour images, both planar configurations and compressed transfer syntaxes.",
+   "evidence": "The previous method produced no output for 92 test images in formats it cannot process (19 MONOCHROME1, 9 YBR_FULL, 64 PALETTE COLOR). On the CT and MR captures it removed 53.8&nbsp;% of the text regions; the new method removed 93.8&nbsp;%."
+  },
+  {
+   "title": "Processing of every frame of multi-frame images",
+   "text": "The previous method analysed only the first frame. Ultrasound cine loops and other multi-frame images carry text on every frame, and some text appears only in later frames. The new method detects and masks text in each frame separately.",
+   "evidence": "11,867 of the labelled text regions lie on frame 2 or later; the previous method could remove none of them."
+  },
+  {
+   "title": "Text detection instead of optical character recognition",
+   "text": "The previous method used Tesseract optical character recognition (OCR), which is designed to read words on document pages. Recognised words were then discarded if their confidence was below 20 (<code>-c 20</code>), if they consisted of a single character, or if they appeared on a list of words regarded as safe, such as \"Name\", \"Date\", \"L\" or \"R\". The new method uses a text detector, PP-OCRv6-small from the PaddleOCR project (Differentiable Binarization architecture, run with ONNX Runtime), fine-tuned on medical images for this work. A detector only localises text without reading it, and every detected region is masked.",
+   "evidence": "Labelled text regions overlapped by at least one mask: 40.0&nbsp;% with OCR, 99.6&nbsp;% with the detector."
+  },
+  {
+   "title": "Fine-tuning on burned-in text in medical images",
+   "text": "As published by PaddleOCR, PP-OCRv6-small is a general-purpose detector for printed, handwritten, rotated and stylised text in documents and natural scenes; it was not trained on medical images. For this work it was fine-tuned on (a) synthetic text with exact bounding boxes (about 60 fonts; rotated, mirrored and multi-line text on CT and MR images, analysis screens and report pages) and (b) real text reviewed by hand: ultrasound overlays from five vendors, lead markers and technologist initials on radiographs, and endoscopy and dental images. The same labelling rules were applied to all data. No test image was used for training.",
+   "evidence": "With identical software and settings and only the model weights exchanged, pooled over 7 test sets: the pre-trained model removes 92.9&nbsp;% of the text regions and produces false-positive masks on 91.9&nbsp;% of the images; the fine-tuned model 98.2&nbsp;% and 4.0&nbsp;%. See \"Effect of fine-tuning\" below."
+  },
+  {
+   "title": "Fewer false-positive masks through training rather than thresholds",
+   "text": "A higher confidence threshold would also suppress real text. Instead, the training data contain hard negatives, i.e. image content that resembles text but is not text: anatomy, colour volume renderings, viewer graphics such as arrows, rulers and colour bars, ultrasound icons and colour Doppler. The detector learns not to mark these structures.",
+   "evidence": "Text-free MIDI-B images with false-positive masks: 36.5&nbsp;% → 3.0&nbsp;%. Image area masked outside text: 11.02&nbsp;% → 0.23&nbsp;%."
+  },
+  {
+   "title": "Masks that fully cover the text",
+   "text": "Each detected box is enlarged by max(2&nbsp;px, 20&nbsp;% of its height) so that the edges of the letters are covered, and is filled with the value displayed as black: the frame minimum, or the frame maximum for MONOCHROME1 images. The previous method filled masks with the stored value 0, which is displayed as grey on CT images with signed pixel values (0 HU, water) and as white on MONOCHROME1 images.",
+   "evidence": "Images with all text regions removed: 13.1&nbsp;% → 89.9&nbsp;%."
+  },
+  {
+   "title": "Reliable batch processing with an unchanged interface",
+   "text": "The new method runs one detector instance per thread, does not leak memory, and skips and reports unreadable files. The command-line options (<code>-c</code>, <code>-m</code>), the output directory layout and the file permissions are unchanged, so the new version replaces the previous one without changes to existing workflows.",
+   "evidence": "In batch runs the previous method failed to read 44 valid images (each of which could be read individually), 3 of 98 batches terminated at start-up, and one run over 8,603 files stopped after 5,967 output files. The new method processed all 23,899 MIDI-B images in a single run."
+  }
+ ],
+ "notes": [
+  "<b>Previous method:</b> RewritePixel, upstream repository <code>mmiv-center/RewritePixel</code>, master branch (commit d791078), the version in routine use until December 2026. It was rebuilt in its original software environment (Ubuntu 18.04, Tesseract 4.0.0-beta, GDCM 3.0.4, languages English and Norwegian); only changes required for compilation were made (g++-8 instead of gcc-9 from a third-party repository; GDCM linked to the system zlib). It was run with the settings used in routine operation: <code>-c 20</code>, 4 threads, plus <code>-m</code> to record its detections.",
+  "<b>New method:</b> RewritePixel 2, Docker image <code>rewritepixel:latest</code> (version v13), with the same executable and detector model (v13_v6s, SHA-256 3423da5e…) as the release archives in <code>dist/</code>, run with <code>-c 20</code>.",
+  "<b>Masks of the previous method</b> were reconstructed from its <code>-m</code> output, applying its own filters (confidence &lt; 20, single characters, list of safe words) and masking rules (first frame only; RGB, MONOCHROME2 and YBR_FULL_422 images only). The reconstruction was compared with the pixel data the method wrote: 26,567 of 26,574 readable output files were identical. The other 7 are planar RGB images, in which the previous method writes its masks onto the wrong pixels; they are scored as not masked.",
+  "<b>Outcome measures:</b> a labelled text region counts as <i>removed</i> when at least 95&nbsp;% of its area is masked, and as <i>detected</i> when any mask overlaps it. An image counts as having <i>all text removed</i> when every labelled text region in it is removed. A <i>false-positive mask</i> is a mask that overlaps neither a labelled text region nor an ignore region (rows of white redaction squares, regions too blurred to classify). <i>Area masked outside text</i> is the fraction of image pixels masked outside labelled regions, averaged over images.",
+  "<b>MIDI-B</b> was scored with refined reference labels: two-line name and birth-date blocks were split into one box per line, giving 45 text regions in 35 images.",
+  "<b>Formats the previous method cannot process</b> (MONOCHROME1, YBR_FULL, PALETTE COLOR; 92 images) produce no output file. They are counted as not de-identified: the text is not removed and the image is lost.",
+  "<b>Batch failures of the previous method</b> were corrected before scoring, so that its results reflect its detection performance: 44 valid images it failed to read in a batch were processed again one per process, and the 3 batches that terminated at start-up were repeated. Batches contained at most 300 files; an earlier run over 8,603 files had stopped after 5,967 output files. In routine operation these failures leave images unprocessed.",
+  "<b>Held-out test sets</b> (series not used for training): only the labelled frames of each file are scored (all frames of short cine loops, sampled frames of long ones). Candidate text regions were taken from the detections of earlier detector versions, including the pre-trained PP-OCRv6-small, and each was reviewed by hand.",
+  "<b>CT and MR captures</b> (585 images, 116 series, 29 collections of the NCI Imaging Data Commons, IDC): series were selected from contact sheets of all 1,277 CT and MR secondary-capture and colour series in IDC so as to cover the types of burned-in text found there, together with text-free reformats, fusions and colour maps; up to eight images per series, spread over the series; 30 images that also occur in MIDI-B were excluded. Labelling: every box of five detectors (previous method, fine-tuned and pre-trained PP-OCRv6-small, PP-OCRv6-medium, PP-OCRv4) was reviewed with the same labelling rules, and one complete image per series was then searched for text that no detector had found. Orientation letters, measurement labels and slice numbers count as text. Because every detector's boxes were reviewed, false-positive masks are counted completely for each method.",
+  "<b>Pre-trained detector:</b> <code>PP-OCRv6_small_det</code> as released by PaddleOCR (Apache-2.0 licence), exported to ONNX and run with <code>--detector-model</code> in the new software with the same settings (box threshold 0.2, every frame, same padding and fill), on all seven test sets. The detector implementation follows PaddleOCR's own pre- and post-processing (ImageNet normalisation in BGR channel order, image sizes rounded to multiples of 32, probability threshold 0.3, DB unclip). Two control experiments: box threshold 0.6 (PaddleOCR's default) on all held-out sets and on a random sample of 1,500 MIDI-B images; and the same sample without padding of the detector input, where the pre-trained model still masks 78&nbsp;% of the image area outside text.",
+  "<b>Distribution of text:</b> all 25,863 labelled text regions are on ultrasound (20,154), endoscopy (3,244), CT (1,196), MR (514), digital X-ray (361), computed radiography (269), dental panoramic (117), mammography (6), angiography (2); 78&nbsp;% of them are on ultrasound images. The 15,724 PET images and 8,339 of the 8,502 CT and MR images contain no burned-in text and therefore measure only false-positive masks."
+ ],
+ "limitations": [
+  "<b>Reference labels of the held-out sets</b> were derived from detector output and reviewed by hand. Text that no detector found may be missing, and detectors whose output was used for labelling, including the pre-trained PP-OCRv6-small, are favoured on the detection rate. The MIDI-B reference labels were created independently.",
+  "<b>MIDI-B labels only patient data.</b> Lead markers and other text without patient information on its radiographs count as false-positive masks, so part of the new method's false-positive masks on CR, DX and MG images cover real text that it removes intentionally.",
+  "<b>CT and MR captures:</b> text that no detector found was searched for on one image per series only.",
+  "<b>Text missed by the new method on CT and MR:</b> 4.4&nbsp;% of the text regions are not overlapped by any mask. Most are single letters: S/I/L/F/H orientation letters on 3D renderings, grey letters of the orientation cube on breast-MR maximum-intensity projections, and small slice numbers on localizer images.",
+  "Each method was run once (after correction of the batch failures described above); run-to-run variability was not estimated."
+ ],
+ "sources": {
+  "idc_version": "v24",
+  "idc_index_version": "",
+  "collections": [
+   {
+    "id": "acrin_contralateral_breast_mr",
+    "name": "ACRIN-Contralateral-Breast-MR",
+    "doi": "10.7937/q1ee-j082",
+    "licence": "CC BY 4.0",
+    "reference": "Kinahan P, Muzi M, Bialecki B, et al. Magnetic Resonance Imaging in Women Recently Diagnosed With Unilateral Breast Cancer (ACRIN-6667). The Cancer Imaging Archive; 2021.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 2,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "acrin_flt_breast",
+    "name": "ACRIN-FLT-Breast",
+    "doi": "10.7937/k9/tcia.2017.ol20zmxg",
+    "licence": "CC BY 3.0",
+    "reference": "Kinahan P, Muzi M, Bialecki B, et al. PHASE II STUDY OF FLUORINE-18 3'-DEOXY-3'-FLUOROTHYMIDINE (F-18-FLT) IN INVASIVE BREAST CANCER (ACRIN 6688). The Cancer Imaging Archive; 2017.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 40,
+      "series": 6
+     }
+    }
+   },
+   {
+    "id": "acrin_nsclc_fdg_pet",
+    "name": "ACRIN-NSCLC-FDG-PET",
+    "doi": "10.7937/tcia.2019.30ilqfcl",
+    "licence": "CC BY 3.0",
+    "reference": "Kinahan P, Muzi M, Bialecki B, et al. Positron Emission Tomography Pre- and Post-treatment Assessment for Locally Advanced Nonsmall Cell Lung Carcinoma (ACRIN 6668). The Cancer Imaging Archive; 2019.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 1,
+      "series": 1
+     },
+     "ctmr": {
+      "images": 39,
+      "series": 7
+     }
+    }
+   },
+   {
+    "id": "advanced_mri_breast_lesions",
+    "name": "Advanced-MRI-Breast-Lesions",
+    "doi": "10.7937/c7x1-yn57",
+    "licence": "CC BY 4.0",
+    "reference": "Daniels D, Last D, Cohen K, et al. Standard and Delayed Contrast-Enhanced MRI of Malignant and Benign Breast Lesions with Histological and Clinical Supporting Data (Advanced-MRI-Breast-Lesions). The Cancer Imaging Archive; 2024.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 64,
+      "series": 8
+     }
+    }
+   },
+   {
+    "id": "anti_pd_1_lung",
+    "name": "Anti-PD-1_Lung",
+    "doi": "10.7937/tcia.2019.zjjwb9ip",
+    "licence": "CC BY 3.0",
+    "reference": "Patnana M, Patel S, Tsao AS. Data from Anti-PD-1 Immunotherapy Lung. The Cancer Imaging Archive; 2019.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 21,
+      "series": 3
+     }
+    }
+   },
+   {
+    "id": "b_mode_and_ceus_liver",
+    "name": "B-mode-and-CEUS-Liver",
+    "doi": "10.7937/tcia.2021.v4z7-tc39",
+    "licence": "CC BY 4.0",
+    "reference": "Eisenbrey J, Lyshchik A, Wessner C. Ultrasound data of a variety of liver masses. The Cancer Imaging Archive; 2021.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "idc6": {
+      "images": 8,
+      "series": 8
+     },
+     "us": {
+      "images": 3,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "cmb_crc",
+    "name": "CMB-CRC",
+    "doi": "10.7937/djg7-gz87",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Colorectal Cancer Collection (CMB-CRC). The Cancer Imaging Archive; 2022.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International",
+     "NIH Controlled Data Access Policy"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 3,
+      "series": 3
+     },
+     "us": {
+      "images": 36,
+      "series": 2
+     },
+     "us2": {
+      "images": 22,
+      "series": 1
+     },
+     "ctmr": {
+      "images": 22,
+      "series": 9
+     }
+    }
+   },
+   {
+    "id": "cmb_lca",
+    "name": "CMB-LCA",
+    "doi": "10.7937/3cx3-s132",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Lung Cancer Collection (CMB-LCA). The Cancer Imaging Archive; 2022.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International",
+     "NIH Controlled Data Access Policy"
+    ],
+    "local_images": 0,
+    "sets": {
+     "us": {
+      "images": 71,
+      "series": 8
+     },
+     "ctmr": {
+      "images": 9,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "cmb_mel",
+    "name": "CMB-MEL",
+    "doi": "10.7937/gwsp-wh72",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Melanoma Collection (CMB-MEL). The Cancer Imaging Archive; 2022.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International",
+     "NIH Controlled Data Access Policy"
+    ],
+    "local_images": 0,
+    "sets": {
+     "us": {
+      "images": 4,
+      "series": 1
+     },
+     "us2": {
+      "images": 26,
+      "series": 1
+     },
+     "ctmr": {
+      "images": 8,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "cmb_mml",
+    "name": "CMB-MML",
+    "doi": "10.7937/szkb-sw39",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Multiple Myeloma Collection (CMB-MML). The Cancer Imaging Archive; 2022.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International",
+     "NIH Controlled Data Access Policy"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 3,
+      "series": 3
+     },
+     "ctmr": {
+      "images": 2,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "cmb_pca",
+    "name": "CMB-PCA",
+    "doi": "10.7937/25t7-6y12",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Prostate Cancer Collection (CMB-PCA). The Cancer Imaging Archive; 2022.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International",
+     "NIH Controlled Data Access Policy"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 1,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "covid_19_ar",
+    "name": "COVID-19-AR",
+    "doi": "10.7937/tcia.2020.py71-5978",
+    "licence": "CC BY 4.0",
+    "reference": "Desai S, Baghal A, Wongsurawat T, et al. Chest Imaging with Clinical and Genomic Correlates Representing a Rural COVID-19 Positive Population. The Cancer Imaging Archive; 2020.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 6,
+      "series": 6
+     },
+     "idc6": {
+      "images": 23,
+      "series": 23
+     },
+     "ctmr": {
+      "images": 56,
+      "series": 7
+     }
+    }
+   },
+   {
+    "id": "covid_19_ny_sbu",
+    "name": "COVID-19-NY-SBU",
+    "doi": "10.7937/tcia.bbag-2923",
+    "licence": "CC BY 4.0",
+    "reference": "Saltz J, Saltz M, Prasanna P, et al. Stony Brook University COVID-19 Positive Cases. The Cancer Imaging Archive; 2021.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 9,
+      "series": 9
+     },
+     "idc6": {
+      "images": 122,
+      "series": 122
+     }
+    }
+   },
+   {
+    "id": "cptac_ccrcc",
+    "name": "CPTAC-CCRCC",
+    "doi": "10.7937/k9/tcia.2018.oblamn27",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Clear Cell Renal Cell Carcinoma Collection (CPTAC-CCRCC). The Cancer Imaging Archive; 2018.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 7,
+      "series": 3
+     }
+    }
+   },
+   {
+    "id": "cptac_cm",
+    "name": "CPTAC-CM",
+    "doi": "10.7937/k9/tcia.2018.odu24gze",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Cutaneous Melanoma Collection (CPTAC-CM). The Cancer Imaging Archive; 2018.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 25,
+      "series": 6
+     }
+    }
+   },
+   {
+    "id": "cptac_lscc",
+    "name": "CPTAC-LSCC",
+    "doi": "10.7937/k9/tcia.2018.6emub5l2",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Lung Squamous Cell Carcinoma Collection (CPTAC-LSCC). The Cancer Imaging Archive; 2018.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International",
+     "NIH Controlled Data Access Policy"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 1,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "cptac_luad",
+    "name": "CPTAC-LUAD",
+    "doi": "10.7937/k9/tcia.2018.pat12tbs",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Lung Adenocarcinoma Collection (CPTAC-LUAD). The Cancer Imaging Archive; 2018.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 9,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "cptac_pda",
+    "name": "CPTAC-PDA",
+    "doi": "10.7937/k9/tcia.2018.sc20fo18",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA). The Cancer Imaging Archive; 2018.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 14,
+      "series": 6
+     }
+    }
+   },
+   {
+    "id": "cptac_sar",
+    "name": "CPTAC-SAR",
+    "doi": "10.7937/tcia.2019.9bt23r95",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Sarcomas Collection (CPTAC-SAR). The Cancer Imaging Archive; 2019.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 2,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "cptac_stad",
+    "name": "CPTAC-STAD",
+    "doi": "10.7937/jw9a-8k71",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Stomach Adenocarcinoma Collection (CPTAC-STAD). The Cancer Imaging Archive; 2026.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "us2": {
+      "images": 74,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "cptac_ucec",
+    "name": "CPTAC-UCEC",
+    "doi": "10.7937/k9/tcia.2018.3r3juisw",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Uterine Corpus Endometrial Carcinoma Collection (CPTAC-UCEC). The Cancer Imaging Archive; 2019.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 42,
+      "series": 8
+     }
+    }
+   },
+   {
+    "id": "icdc_glioma",
+    "name": "ICDC-Glioma",
+    "doi": "10.7937/tcia.svqt-q016",
+    "licence": "CC BY 4.0",
+    "reference": "Amin SB, Anderson KJ, Boudreau CE, et al. Canine glioma characterization project for ICDC (ICDC-Glioma) 01. The Cancer Imaging Archive; 2020.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 11,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "ispy1",
+    "name": "ISPY1",
+    "doi": "10.7937/k9/tcia.2016.hdhpgjlk",
+    "licence": "CC BY 3.0",
+    "reference": "Newitt D, Hylton N. Multi-center breast DCE-MRI data and segmentations from patients in the I-SPY 1/ACRIN 6657 trials. The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 2,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "lidc_idri",
+    "name": "LIDC-IDRI",
+    "doi": "10.7937/k9/tcia.2015.lo9ql9sx",
+    "licence": "CC BY 3.0",
+    "reference": "Armato III SG, McLennan G, Bidaut L, et al. Data From LIDC-IDRI. The Cancer Imaging Archive; 2015.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 65,
+    "sets": {
+     "markers": {
+      "images": 65,
+      "series": 42
+     },
+     "idc6": {
+      "images": 139,
+      "series": 71
+     }
+    }
+   },
+   {
+    "id": "lung_pet_ct_dx",
+    "name": "Lung-PET-CT-Dx",
+    "doi": "10.7937/tcia.2020.nnc2-0461",
+    "licence": "CC BY 4.0",
+    "reference": "Li P, Wang S, Li T, et al. A Large-Scale CT and PET/CT Dataset for Lung Cancer Diagnosis. The Cancer Imaging Archive; 2020.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 23,
+      "series": 3
+     }
+    }
+   },
+   {
+    "id": "midrc_ricord_1c",
+    "name": "MIDRC-RICORD-1C",
+    "doi": "10.7937/91ah-v663",
+    "licence": "CC BY-NC 4.0",
+    "reference": "Tsai E, Simpson S, Lungren MP, et al. Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID Radiology Database (RICORD) Release 1c - Chest x-ray, Covid+ (MIDRC-RICORD-1C). The Cancer Imaging Archive; 2021.",
+    "datacite_rights": [
+     "Creative Commons Attribution Non Commercial 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 8,
+      "series": 8
+     }
+    }
+   },
+   {
+    "id": "nlst",
+    "name": "NLST",
+    "doi": "10.7937/tcia.hmq8-j677",
+    "licence": "CC BY 4.0",
+    "reference": "National Lung Screening Trial Research Team. National Lung Screening Trial (NLST). The Cancer Imaging Archive; 2013.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 16,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "qiba_ct_liver_phantom",
+    "name": "QIBA-CT-Liver-Phantom",
+    "doi": "10.7937/tcia.rmv0-9y95",
+    "licence": "CC BY 4.0",
+    "reference": "Zhao B, Li Q, Liang Y, et al. QIBA Anthropomorphic Abdominal Phantom CT Scans. The Cancer Imaging Archive; 2021.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 6,
+      "series": 3
+     }
+    }
+   },
+   {
+    "id": "tcga_blca",
+    "name": "TCGA-BLCA",
+    "doi": "10.7937/k9/tcia.2016.8lng8xdr",
+    "licence": "CC BY 3.0",
+    "reference": "Kirk S, Lee Y, Lucchesi FR, et al. The Cancer Genome Atlas Urothelial Bladder Carcinoma Collection (TCGA-BLCA). The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 2,
+      "series": 1
+     },
+     "ctmr": {
+      "images": 35,
+      "series": 7
+     }
+    }
+   },
+   {
+    "id": "tcga_brca",
+    "name": "TCGA-BRCA",
+    "doi": "10.7937/k9/tcia.2016.ab2nazrp",
+    "licence": "CC BY 3.0",
+    "reference": "Lingle W, Erickson BJ, Zuley ML, et al. The Cancer Genome Atlas Breast Invasive Carcinoma Collection (TCGA-BRCA). The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 1,
+      "series": 1
+     },
+     "ctmr": {
+      "images": 31,
+      "series": 7
+     }
+    }
+   },
+   {
+    "id": "tcga_kirc",
+    "name": "TCGA-KIRC",
+    "doi": "10.7937/k9/tcia.2016.v6pbvtdr",
+    "licence": "CC BY 3.0",
+    "reference": "Akin O, Elnajjar P, Heller M, et al. The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma Collection (TCGA-KIRC). The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 7,
+      "series": 4
+     }
+    }
+   },
+   {
+    "id": "tcga_lihc",
+    "name": "TCGA-LIHC",
+    "doi": "10.7937/k9/tcia.2016.immqw8uq",
+    "licence": "CC BY 3.0",
+    "reference": "Erickson BJ, Kirk S, Lee Y, et al. The Cancer Genome Atlas Liver Hepatocellular Carcinoma Collection (TCGA-LIHC). The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 4,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "tcga_luad",
+    "name": "TCGA-LUAD",
+    "doi": "10.7937/k9/tcia.2016.jgnihep5",
+    "licence": "CC BY 3.0",
+    "reference": "Albertina B, Watson M, Holback C, et al. The Cancer Genome Atlas Lung Adenocarcinoma Collection (TCGA-LUAD). The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 16,
+      "series": 2
+     }
+    }
+   },
+   {
+    "id": "tcga_lusc",
+    "name": "TCGA-LUSC",
+    "doi": "10.7937/k9/tcia.2016.tygkkfmq",
+    "licence": "CC BY 3.0",
+    "reference": "Kirk S, Lee Y, Kumar P, et al. The Cancer Genome Atlas Lung Squamous Cell Carcinoma Collection (TCGA-LUSC). The Cancer Imaging Archive; 2016.",
+    "datacite_rights": [
+     "Creative Commons Attribution 3.0 Unported"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 7,
+      "series": 1
+     }
+    }
+   },
+   {
+    "id": "upenn_gbm",
+    "name": "UPENN-GBM",
+    "doi": "10.7937/tcia.709x-dn49",
+    "licence": "CC BY 4.0",
+    "reference": "Bakas S, Sako C, Akbari H, et al. Multi-parametric magnetic resonance imaging (mpMRI) scans for de novo Glioblastoma (GBM) patients from the University of Pennsylvania Health System (UPENN-GBM). The Cancer Imaging Archive; 2021.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "ctmr": {
+      "images": 64,
+      "series": 8
+     }
+    }
+   },
+   {
+    "id": "varepop_apollo",
+    "name": "VAREPOP-APOLLO",
+    "doi": "10.7937/ghkn-md15",
+    "licence": "CC BY 4.0",
+    "reference": "The Research for Precision Oncology Program and the Applied Proteogenomics Organizational Learning and Outcomes (APOLLO) Research Network. VA Research Precision Oncology Program - APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive; 2024.",
+    "datacite_rights": [
+     "Creative Commons Attribution 4.0 International"
+    ],
+    "local_images": 0,
+    "sets": {
+     "markers": {
+      "images": 4,
+      "series": 4
+     },
+     "us": {
+      "images": 86,
+      "series": 2
+     }
+    }
+   }
+  ],
+  "unknown": {},
+  "midib": {
+   "name": "MIDI-B",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/cf2p-aw56",
+   "reference": "Rutherford MW, Nolan T, Pei L, et al. Data in Support of the MIDI-B Challenge (MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation, MIDI-B-Synthetic-Test, MIDI-B-Curated-Test), Version 1. The Cancer Imaging Archive; 2025."
+  },
+  "kaggle": [
+   {
+    "kaggle": "kelkalot/the-hyper-kvasir-dataset",
+    "name": "HyperKvasir",
+    "licence": "CC BY 4.0",
+    "reference": "Borgli H, Thambawita V, Smedsrud PH, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data. 2020;7:283.",
+    "doi": "10.1038/s41597-020-00622-y",
+    "note": "Terms of use: research and education; commercial use requires permission.",
+    "images": 371
+   },
+   {
+    "kaggle": "orvile/gastrovision-gastrointestinal-disease-detection",
+    "name": "GastroVision",
+    "licence": "CC BY 4.0",
+    "reference": "Jha D, Sharma V, Riegler M, Halvorsen P, Bagci U. GastroVision. Open Science Framework; 2023. osf.io/84e7f.",
+    "doi": null,
+    "note": "Re-upload of the OSF release.",
+    "images": 250
+   },
+   {
+    "kaggle": "nisarahmedrana/capsule-endoscopy-dataset-kauhc",
+    "name": "KAUHC capsule endoscopy",
+    "licence": "Apache-2.0",
+    "reference": "Ghandorh H, Bali HH, Yafooz WMS, Boulila W, Alsahafi M. King Abdulaziz University Hospital Capsule dataset: a novel small-bowel endoscopic image repository from Saudi Arabia. Data Brief. 2024;57:111093.",
+    "doi": "10.1016/j.dib.2024.111093",
+    "note": "",
+    "images": 150
+   },
+   {
+    "kaggle": "capsuleyolo/kyucapsule",
+    "name": "SEE-AI capsule endoscopy",
+    "licence": "CC BY 4.0",
+    "reference": "Yokote A, Umeno J, Kawasaki K, et al. Small bowel capsule endoscopy examination and open access database with artificial intelligence: the SEE-artificial intelligence project. DEN Open. 2024;4(1):e258.",
+    "doi": "10.1002/deo2.258",
+    "note": "",
+    "images": 100
+   },
+   {
+    "kaggle": "lokisilvres/dental-disease-panoramic-detection-dataset",
+    "name": "Dental panoramic radiographs",
+    "licence": "Apache-2.0",
+    "reference": "No publication listed; source given on Kaggle: Roboflow.",
+    "doi": null,
+    "note": "Origin and original licence not documented.",
+    "images": 125
+   },
+   {
+    "kaggle": "aryashah2k/breast-ultrasound-images-dataset",
+    "name": "BUSI",
+    "licence": "CC0-1.0",
+    "reference": "Al-Dhabyani W, Gomaa M, Khaled H, Fahmy A. Dataset of breast ultrasound images. Data Brief. 2020;28:104863.",
+    "doi": "10.1016/j.dib.2019.104863",
+    "note": "Re-upload; licence as listed on Kaggle.",
+    "images": 160
+   },
+   {
+    "kaggle": "orvile/bus-uclm-breast-ultrasound-dataset",
+    "name": "BUS-UCLM",
+    "licence": "CC BY 4.0",
+    "reference": "Vallez N, Bueno G, Deniz O, Rienda MA, Pastor C. BUS-UCLM: breast ultrasound lesion segmentation dataset. Mendeley Data, V1; 2024.",
+    "doi": "10.17632/7fvgj4jsp7.1",
+    "note": "Re-upload of the Mendeley Data release.",
+    "images": 175
+   },
+   {
+    "kaggle": "orvile/ultrasound-fetus-dataset",
+    "name": "Ultrasound Fetus Dataset",
+    "licence": "CC BY 4.0",
+    "reference": "Anitha A. Ultrasound Fetus Dataset. Mendeley Data, V1; 2024.",
+    "doi": "10.17632/yrzzw9m6kk.1",
+    "note": "Re-upload of the Mendeley Data release.",
+    "images": 177
+   }
+  ],
+  "general": [
+   {
+    "reference": "Clark K, Vendt B, Smith K, et al. The Cancer Imaging Archive (TCIA): maintaining and operating a public information repository. J Digit Imaging. 2013;26(6):1045–1057.",
+    "doi": "10.1007/s10278-013-9622-7"
+   },
+   {
+    "reference": "Fedorov A, Longabaugh WJR, Pot D, et al. National Cancer Institute Imaging Data Commons: toward transparency, reproducibility, and scalability in imaging artificial intelligence. RadioGraphics. 2023;43(12):e230180.",
+    "doi": "10.1148/rg.230180"
+   }
+  ],
+  "routes": [
+   "<b>NCI Imaging Data Commons (IDC):</b> DICOM files were downloaded from the public cloud buckets of IDC with the Python package <code>idc-index</code>, selected by SeriesInstanceUID (IDC data release v23 for ultrasound set 1, v24 for the other sets). Collection, DOI and licence of every series were taken from the IDC index (v24); the collections are curated and published by The Cancer Imaging Archive (TCIA).",
+   "<b>The Cancer Imaging Archive (TCIA):</b> MIDI-B is not available in IDC. The synthetic validation set was downloaded from TCIA's NBIA server with the public NBIA v1 API, using the series list of the official manifest (version 1, 2 May 2025); the reference labels (answer key) were downloaded from TCIA with IBM Aspera.",
+   "<b>Kaggle:</b> random samples of public Kaggle datasets were downloaded through Kaggle's MCP server (signed per-file links) and converted to DICOM Secondary Capture. Licences are those listed on Kaggle; several datasets are re-uploads, and the terms of the original release then apply.",
+   "<b>Local copy:</b> 65 LIDC-IDRI images of the X-ray markers set were taken from a local image collection; their SeriesInstanceUIDs are found in IDC. One further CR image from that collection, whose source could not be established, was excluded from the test set."
+  ],
+  "set_names": {
+   "midib": "MIDI-B synthetic validation set",
+   "markers": "X-ray lead markers and initials",
+   "idc6": "Radiographs and liver ultrasound",
+   "us": "Ultrasound, set 1",
+   "us2": "Ultrasound, set 2",
+   "kaggle": "Endoscopy, dental and ultrasound images",
+   "ctmr": "CT and MR secondary captures"
+  }
+ },
+ "meta": {
+  "line": "New method: RewritePixel 2 (rewritepixel v13; detector v13_v6s, box threshold 0.2). Previous method: RewritePixel upstream master (Tesseract 4.0). Measured on 5 December 2026.",
+  "scope_lede": "The text is on ultrasound images (78&nbsp;% of all text regions), endoscopy images, CT and MR captures, radiographs, dental panoramic radiographs and mammograms. The 15,724 PET images and most CT and MR images contain no burned-in text; they measure how often each method masks image content by mistake.",
+  "scope_chart": "CT and MR text comes from the set of CT and MR captures (dose reports, measurement labels, 3D renderings, breast-MR maximum-intensity projections, localizer images). MIDI-B images contain text only where synthetic patient data was burned in.",
+  "mod_note": "PET has no row in the left chart because none of its test images contains burned-in text.",
+  "ft_sub": "PP-OCRv6-small is the general-purpose text detector of the PaddleOCR project (Apache-2.0 licence), trained for printed, handwritten, rotated and stylised text in documents and natural scenes. The new method uses it after fine-tuning on burned-in text in medical images. To isolate the effect of fine-tuning, both models were run in the new software with identical settings; only the model weights differed. Without fine-tuning, the detector overlapped a similar share of the labelled text regions (99.3&nbsp;% vs 99.6&nbsp;%) but removed fewer of them (92.9&nbsp;% vs 98.2&nbsp;%), and it masked anatomy, colour maps and icons; on CT, MR and PET slices it frequently returned a single box covering the whole frame. <b>On MIDI-B, 21,021 of 23,899 images were more than half masked</b> (fine-tuned: 0). On the CT and MR captures the pre-trained model removed more text than the fine-tuned model (96.5&nbsp;% vs 93.8&nbsp;%), but 268 of 585 images were more than half masked. A stricter threshold does not resolve this: with PaddleOCR's default box threshold of 0.6 the pre-trained model removed only 77.5&nbsp;% of the text regions of the held-out sets and still masked 66&nbsp;% of the image area outside text in a sample of 1,500 MIDI-B images (29&nbsp;% on the CT and MR captures). Because the held-out labels were partly derived from this model's detections, its detection rate is probably overestimated.",
+  "data_note": "MIDI-B contributes the PET images and most CT and MR images, nearly all without burned-in text; the set of CT and MR captures adds 585 CT and MR images, 163 of them with text."
+ }
+}

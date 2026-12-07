@@ -1,0 +1,16 @@
+{
+ "no_output": {
+  "MONOCHROME1": 19,
+  "YBR_FULL": 9,
+  "PALETTE COLOR": 64
+ },
+ "no_output_total": 92,
+ "boxes_later_frames": 11867,
+ "read_failures": 44,
+ "crashed_batches": 3,
+ "batches": 98,
+ "leak_run_files": 8603,
+ "leak_run_written": 5967,
+ "verified_match": 26567,
+ "verified_total": 26574
+}

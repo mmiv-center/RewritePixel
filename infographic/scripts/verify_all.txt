@@ -1,0 +1,7 @@
+markers: match 85, differ 0, unreadable 7, no output 11
+us: match 197, differ 0, unreadable 0, no output 3
+us2: match 120, differ 0, unreadable 2, no output 0
+idc6: match 283, differ 0, unreadable 0, no output 9
+kaggle: match 1508, differ 0, unreadable 0, no output 0
+midib: match 23860, differ 0, unreadable 34, no output 5
+ctmr: match 514, differ 7, unreadable 0, no output 64   # the 7 differ: planar RGB (PlanarConfiguration 1), upstream writes its zeros onto other pixels; scored as not masked

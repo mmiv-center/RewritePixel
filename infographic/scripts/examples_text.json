@@ -1,0 +1,66 @@
+[
+ {
+  "id": "midib_dx",
+  "title": "Patient name and birth date on a chest radiograph",
+  "tag": "MIDI-B · DX · 16-bit",
+  "why": "The previous method masked rib and lung texture but left both lines legible. The new method masks both; its 3 additional masks cover the R marker, SEMI-UPRIGHT and PORTABLE, real text that the MIDI-B reference labels do not include.",
+  "input_note": "2 lines of synthetic PHI"
+ },
+ {
+  "id": "midib_cr_mono1",
+  "title": "Name and birth date on a MONOCHROME1 radiograph",
+  "tag": "MIDI-B · CR · MONOCHROME1",
+  "why": "In MONOCHROME1 images low pixel values are displayed as white. The previous method cannot process this format and writes no output file. The new method inverts the image for detection and fills the masks with the value displayed as black.",
+  "input_note": "2 lines of synthetic PHI",
+  "old_note": "No output file: image lost, text not removed"
+ },
+ {
+  "id": "midib_ct",
+  "title": "CT slice without any text",
+  "tag": "MIDI-B · CT · 16-bit signed",
+  "why": "The previous method recognised lung texture and noise as words and filled 63 masks with the stored value 0, which is displayed as grey (0 HU, water) on this CT image. The new method leaves the slice unchanged.",
+  "input_note": "no burned-in text"
+ },
+ {
+  "id": "ctmr_roi",
+  "title": "Region-of-interest measurement on a CT capture",
+  "tag": "CT/MR captures · CT · CPTAC-UCEC",
+  "why": "Viewer label with region-of-interest (ROI) name, mean and standard deviation in HU, and the orientation label \"F\". The previous method left \"HU\" legible, covered less than 95 % of the standard-deviation line, missed the \"F\" and masked an area below the patient. The new method removes all four regions.",
+  "input_note": "4 text regions (crop; the \"F\" is at the right edge)"
+ },
+ {
+  "id": "es_kvasir",
+  "title": "Endoscopy image with patient fields",
+  "tag": "Hyper-Kvasir · endoscopy · RGB",
+  "why": "Name, age, sex, date, time and comment fields written by the endoscopy processor. The previous method removed 3 of the 10 regions and masked 93 areas of mucosa.",
+  "input_note": "10 text regions"
+ },
+ {
+  "id": "us_echo",
+  "title": "Echocardiography cine loop, frame 6 of 151",
+  "tag": "IDC · US · RGB multi-frame",
+  "why": "The text overlay is present on every frame. The previous method processes only the first frame, so all text on this frame remains. The new method masks every frame.",
+  "input_note": "18 text regions on this frame"
+ },
+ {
+  "id": "us_ge",
+  "title": "Ultrasound settings, measurements and labels",
+  "tag": "IDC · US · GE",
+  "why": "Settings column, measurement table, body-marker label and caliper numbers. The previous method removed 9 of 29 regions and masked tissue; the new method removes all 29.",
+  "input_note": "29 text regions"
+ },
+ {
+  "id": "xr_dx",
+  "title": "Positioning text and lead marker on a radiograph",
+  "tag": "X-ray markers · DX · 16-bit",
+  "why": "UPRIGHT, PORTABLE and the AP label next to a lead marker. The previous method placed 111 masks on bone and lung and missed all four labels.",
+  "input_note": "4 text regions (crop)"
+ },
+ {
+  "id": "cbct",
+  "title": "Colour volume rendering without text",
+  "tag": "CBCT · DERIVED · RGB",
+  "why": "Volume renderings caused many of the previous method's false-positive masks: here 10 masks on teeth and bone. The new detector, trained with renderings as negative examples, produces none.",
+  "input_note": "no burned-in text"
+ }
+]

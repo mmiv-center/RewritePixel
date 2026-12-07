@@ -1,0 +1,113 @@
+[
+ {
+  "id": "midib_dx",
+  "set": "midib",
+  "path": "/Users/haukebartsch/src/RewritePixel2/testdata/midi-b/synthetic-validation/1.5.566.0.3.5921028.1.523.5821238071079767946/00000001.dcm",
+  "key": "1.5.566.0.3.5921028.1.523.6321575997177780656",
+  "rel": "1.5.566.0.3.5921028.1.523.5821238071079767946/00000001.dcm",
+  "frame": 0,
+  "crop": [
+   0,
+   0,
+   1300,
+   1100
+  ],
+  "width": 520
+ },
+ {
+  "id": "midib_cr_mono1",
+  "set": "midib",
+  "path": "/Users/haukebartsch/src/RewritePixel2/testdata/midi-b/synthetic-validation/3.3.608.1.1.2993058.8.105.1343059462659162280/00000001.dcm",
+  "key": "3.3.608.1.1.2993058.8.105.8918580835666073014",
+  "rel": "3.3.608.1.1.2993058.8.105.1343059462659162280/00000001.dcm",
+  "frame": 0,
+  "crop": [
+   0,
+   0,
+   1800,
+   1400
+  ],
+  "width": 520,
+  "old_no_output": "MONOCHROME1 is not supported"
+ },
+ {
+  "id": "midib_ct",
+  "set": "midib",
+  "path": "/Users/haukebartsch/src/RewritePixel2/testdata/midi-b/synthetic-validation/2.2.446.0.0.3840996.6.566.2316008646878856322/00000029.dcm",
+  "key": "2.2.446.0.0.3840996.6.566.1765765964427161860",
+  "rel": "2.2.446.0.0.3840996.6.566.2316008646878856322/00000029.dcm",
+  "frame": 0,
+  "crop": null,
+  "width": 520
+ },
+ {
+  "id": "es_kvasir",
+  "set": "kaggle",
+  "path": "/private/tmp/claude-501/s/695023462861/scratchpad/cmp/in/kaggle/kelkalot__the-hyper-kvasir-dataset/g1200/e15078fee3ad9131.dcm",
+  "key": "kelkalot__the-hyper-kvasir-dataset/g1200/e15078fee3ad9131.dcm",
+  "rel": "kelkalot__the-hyper-kvasir-dataset/g1200/e15078fee3ad9131.dcm",
+  "frame": 0,
+  "crop": null,
+  "width": 520
+ },
+ {
+  "id": "us_echo",
+  "set": "us2",
+  "path": "/private/tmp/claude-501/s/695023462861/scratchpad/cmp/in/us2/cmb_crc/1.3.6.1.4.1.14519.5.2.1.1.21513685050252941071160408492567154466/7bf02f01-5c36-4a4a-bd26-e797621943ba.dcm",
+  "key": "cmb_crc/1.3.6.1.4.1.14519.5.2.1.1.21513685050252941071160408492567154466/7bf02f01-5c36-4a4a-bd26-e797621943ba.dcm",
+  "rel": "cmb_crc/1.3.6.1.4.1.14519.5.2.1.1.21513685050252941071160408492567154466/7bf02f01-5c36-4a4a-bd26-e797621943ba.dcm",
+  "frame": 5,
+  "crop": null,
+  "width": 520
+ },
+ {
+  "id": "us_ge",
+  "set": "us",
+  "path": "/private/tmp/claude-501/s/695023462861/scratchpad/cmp/in/us/varepop_apollo/1.3.6.1.4.1.14519.5.2.1.332980135061482860008218507365757646711/d5b1fddb-9811-4cd8-9ed7-7e1cbdac4959.dcm",
+  "key": "varepop_apollo/1.3.6.1.4.1.14519.5.2.1.332980135061482860008218507365757646711/d5b1fddb-9811-4cd8-9ed7-7e1cbdac4959.dcm",
+  "rel": "varepop_apollo/1.3.6.1.4.1.14519.5.2.1.332980135061482860008218507365757646711/d5b1fddb-9811-4cd8-9ed7-7e1cbdac4959.dcm",
+  "frame": 0,
+  "crop": null,
+  "width": 520
+ },
+ {
+  "id": "xr_dx",
+  "set": "markers",
+  "path": "/private/tmp/claude-501/s/695023462861/scratchpad/cmp/in/markers/DX/neg_dx_00688.dcm",
+  "key": "DX/neg_dx_00688.dcm",
+  "rel": "DX/neg_dx_00688.dcm",
+  "frame": 0,
+  "crop": [
+   1300,
+   0,
+   2846,
+   1300
+  ],
+  "width": 520
+ },
+ {
+  "id": "cbct",
+  "set": "cbct",
+  "path": "/private/tmp/claude-501/s/695023462861/scratchpad/cmp/ex_cbct/in/CBCT_Rendering_s100.dcm",
+  "key": "CBCT_Rendering_s100.dcm",
+  "rel": "CBCT_Rendering_s100.dcm",
+  "frame": 0,
+  "crop": null,
+  "width": 520
+ },
+ {
+  "id": "ctmr_roi",
+  "set": "ctmr",
+  "path": "/Users/haukebartsch/src/RewritePixel2/testdata/idc-ctmr/use/cptac_ucec/CT_1.3.6.1.4.1.14519.5.2.1.3320.2626.383705361150509061270214213790/214669bb-296a-49be-927c-2c8e1a5b0699.dcm",
+  "key": "cptac_ucec/CT_1.3.6.1.4.1.14519.5.2.1.3320.2626.383705361150509061270214213790/214669bb-296a-49be-927c-2c8e1a5b0699.dcm",
+  "rel": "cptac_ucec/CT_1.3.6.1.4.1.14519.5.2.1.3320.2626.383705361150509061270214213790/214669bb-296a-49be-927c-2c8e1a5b0699.dcm",
+  "frame": 0,
+  "crop": [
+   0,
+   100,
+   520,
+   559
+  ],
+  "width": 520
+ }
+]

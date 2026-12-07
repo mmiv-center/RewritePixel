@@ -1,0 +1,19 @@
+# Upstream mmiv-center/RewritePixel master (production baseline), Ubuntu 18.04 environment
+# as in upstream's Dockerfile (tesseract 4.0.0-beta, GDCM 3.0.4, eng+nor). Build fixes only:
+# g++-8 (std::filesystem) instead of the PPA gcc-9, GDCM with system zlib, CMake via find_package.
+FROM ubuntu:18.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && apt-get install -yq --no-install-recommends \
+      build-essential g++-8 cmake pkg-config wget ca-certificates zlib1g-dev \
+      libtesseract-dev libleptonica-dev tesseract-ocr-eng tesseract-ocr-nor \
+ && rm -rf /var/lib/apt/lists/*
+ENV CXX=g++-8 CC=gcc-8
+RUN cd /tmp && wget -q https://github.com/malaterre/GDCM/archive/v3.0.4.tar.gz \
+ && tar xzf v3.0.4.tar.gz && mkdir gdcm-build && cd gdcm-build \
+ && cmake -DGDCM_BUILD_SHARED_LIBS=ON -DGDCM_USE_SYSTEM_ZLIB=ON -DCMAKE_BUILD_TYPE=Release ../GDCM-3.0.4 \
+ && make -j"$(nproc)" && make install && ldconfig && cd / && rm -rf /tmp/*
+WORKDIR /src
+COPY CMakeLists.txt rewritepixel.cxx json.hpp optionparser.h ./
+RUN mkdir build && cd build && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j"$(nproc)" && cp rewritepixel /usr/local/bin/
+RUN printf '#!/bin/bash\numask 0000\nexec /usr/local/bin/rewritepixel "$@"\n' > /startup.sh && chmod 755 /startup.sh
+ENTRYPOINT ["/startup.sh"]

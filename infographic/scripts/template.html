@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improvements in the removal of burned-in text from medical images</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #efefed; --line: #e2e2df;
+  --text: #191919; --text-2: #5c5c5c; --text-3: #8a8a8a;
+  --old: #f47230; --new: #257de0; --base: #ee7fac; --miss: #ec4647; --gt: #00b894;
+  --good-bg: #e7f1fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface: #1b1b1b; --surface-2: #262626; --line: #333;
+    --text: #efefef; --text-2: #b4b4b4; --text-3: #8c8c8c;
+    --old: #e76624; --new: #338ced; --base: #e24d8b; --miss: #eb6263; --gt: #00a888;
+    --good-bg: #16263a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin: 0 0 4px; }
+h3 { font-size: 16px; margin: 0 0 4px; }
+p { margin: 0 0 8px; }
+.lede { color: var(--text-2); font-size: 17px; max-width: 900px; }
+.meta { color: var(--text-3); font-size: 13px; margin-top: 8px; }
+section { margin-top: 40px; }
+.sub { color: var(--text-2); margin-bottom: 16px; max-width: 900px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin: 4px 0 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw.old { background: var(--old); } .sw.new { background: var(--new); } .sw.base { background: var(--base); }
+.sw.ring { background: transparent; border: 3px solid; border-radius: 2px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.tile .label { font-size: 13px; color: var(--text-2); min-height: 38px; }
+.tile .vals { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+.tile .from { font-size: 20px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.tile .from i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--old); margin-right: 5px; vertical-align: 2px; }
+.tile .arrow { color: var(--text-3); }
+.tile .to { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .to i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--new); margin-right: 6px; vertical-align: 5px; }
+.tile .note { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+
+/* charts */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 16px; }
+@media (max-width: 600px) { .charts { grid-template-columns: 1fr; } }
+svg text { fill: var(--text-2); font-size: 12px; }
+svg .val { fill: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+svg .rowlabel { fill: var(--text); font-size: 13px; }
+svg .rowsub { fill: var(--text-3); font-size: 11px; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+.tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; z-index: 10; max-width: 320px; }
+.tip b { font-weight: 600; }
+details { margin-top: 10px; font-size: 13px; }
+summary { cursor: pointer; color: var(--text-2); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+#tblData td:last-child, #tblData th:last-child { text-align: left; padding-left: 16px; }
+th { color: var(--text-2); font-weight: 600; }
+td.better { font-weight: 600; }
+
+/* examples */
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .examples { grid-template-columns: 1fr; } }
+.ex h3 { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.tag { font-size: 11px; font-weight: 600; color: var(--text-2); background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
+.ex .why { color: var(--text-2); font-size: 13px; margin-bottom: 10px; }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.panel figure { margin: 0; }
+.panel img { width: 100%; display: block; border-radius: 6px; background: #000; image-rendering: auto; }
+.panel figcaption { font-size: 12px; color: var(--text-2); margin-top: 4px; line-height: 1.35; }
+.panel figcaption b { color: var(--text); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.panel figcaption b i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.bad { color: var(--miss); font-weight: 600; }
+.ok { color: var(--text); font-weight: 600; }
+.exlegend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.exlegend span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* factors */
+.factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; counter-reset: f; }
+.factor { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; position: relative; }
+.factor h3::before { counter-increment: f; content: counter(f); display: inline-flex; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--new); color: #fff; font-size: 13px; align-items: center; justify-content: center; margin-right: 8px; }
+.factor p { color: var(--text-2); font-size: 14px; }
+.factor .ev { font-size: 13px; color: var(--text); background: var(--good-bg); border-radius: 8px; padding: 6px 10px; margin-top: 8px; }
+
+/* datasets */
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; margin-top: 12px; }
+.set h3 { margin-bottom: 2px; }
+.set .src { font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
+.set p { font-size: 13px; color: var(--text-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: 12px; background: var(--surface-2); border-radius: 6px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
+.comp { display: flex; height: 22px; border-radius: 6px; overflow: hidden; gap: 2px; margin: 8px 0 4px; }
+.comp div { height: 100%; }
+.notes { font-size: 13px; color: var(--text-2); }
+.notes li { margin-bottom: 6px; }
+table.ref td, table.ref th { text-align: left; vertical-align: top; }
+table.ref td.num, table.ref th.num { text-align: right; white-space: nowrap; }
+table.ref a { color: inherit; }
+table.ref td:nth-child(3) { white-space: nowrap; }
+.refs { font-size: 13px; color: var(--text-2); padding-left: 20px; }
+.refs li { margin-bottom: 4px; }
+code { white-space: nowrap; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="tip" id="tip"></div>
+<main>
+<header>
+  <h1>Improvements in the removal of burned-in text from medical images</h1>
+  <p class="lede" style="margin-bottom:12px">RewritePixel 2 compared with the previous method, RewritePixel with Tesseract OCR</p>
+  <p class="lede" id="lede"></p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<div class="hero" id="hero"></div>
+
+<section>
+  <h2>Results by test set</h2>
+  <p class="sub" id="removedSub"></p>
+  <div class="charts">
+    <div class="card"><h3>Text regions removed</h3><p class="sub" style="margin:0 0 4px;font-size:13px">Higher is better.</p><div class="legend"><span><i class="sw old"></i>Previous method</span><span><i class="sw new"></i>New method</span></div><div id="chRemoved"></div></div>
+    <div class="card"><h3>Images with false-positive masks</h3><p class="sub" style="margin:0 0 4px;font-size:13px">Share of images with at least one mask that overlaps no labelled text. Lower is better; such masks remove image content.</p><div class="legend"><span><i class="sw old"></i>Previous method</span><span><i class="sw new"></i>New method</span></div><div id="chFalse"></div></div>
+  </div>
+  <details class="card" style="margin-top:12px"><summary>Table of both charts</summary><div id="tblSets"></div></details>
+</section>
+
+<section>
+  <h2>Results by imaging modality</h2>
+  <p class="sub" id="modSub"></p>
+  <div class="charts">
+    <div class="card"><h3>Text regions removed</h3><div class="legend"><span><i class="sw old" style="border-radius:50%"></i>Previous method</span><span><i class="sw new" style="border-radius:50%"></i>New method</span></div><div id="chModRemoved"></div></div>
+    <div class="card"><h3>Images with false-positive masks</h3><div class="legend"><span><i class="sw old" style="border-radius:50%"></i>Previous method</span><span><i class="sw new" style="border-radius:50%"></i>New method</span></div><div id="chModFalse"></div></div>
+  </div>
+  <details class="card" style="margin-top:12px"><summary>Table by modality</summary><div id="tblMod"></div></details>
+</section>
+
+<section>
+  <h2>Examples</h2>
+  <p class="sub">Input image followed by the output of each method. Mask counts refer to the whole image; some panels show crops. Outputs were reconstructed from each method's detections and fill rule; for the previous method the reconstruction was verified pixel by pixel against the files it wrote.</p>
+  <div class="exlegend">
+    <span><i class="sw ring" style="border-color:var(--gt)"></i>Labelled text (reference)</span>
+    <span><i class="sw ring" style="border-color:var(--old)"></i>Masks, previous method</span>
+    <span><i class="sw ring" style="border-color:var(--new)"></i>Masks, new method</span>
+    <span><i class="sw ring" style="border-color:var(--miss)"></i>Text not removed</span>
+  </div>
+  <div class="examples" id="examples"></div>
+</section>
+
+<section>
+  <h2>Technical changes</h2>
+  <p class="sub">Differences between the previous method (RewritePixel upstream master, 2021) and the new method (RewritePixel 2) that account for the results above.</p>
+  <div class="factors" id="factors"></div>
+</section>
+
+<section>
+  <h2>Effect of fine-tuning</h2>
+  <p class="sub" id="ftSub"></p>
+  <div class="charts">
+    <div class="card"><h3>Text regions removed</h3><p class="sub" style="margin:0 0 4px;font-size:13px">Higher is better.</p><div class="legend"><span><i class="sw base"></i>Pre-trained detector</span><span><i class="sw new"></i>Fine-tuned detector (new method)</span></div><div id="chFtRemoved"></div></div>
+    <div class="card"><h3>Images with false-positive masks</h3><p class="sub" style="margin:0 0 4px;font-size:13px">Lower is better.</p><div class="legend"><span><i class="sw base"></i>Pre-trained detector</span><span><i class="sw new"></i>Fine-tuned detector (new method)</span></div><div id="chFtFalse"></div></div>
+  </div>
+  <details class="card" style="margin-top:12px"><summary>Table</summary><div id="tblFt"></div></details>
+</section>
+
+<section>
+  <h2>Test data</h2>
+  <p class="sub" id="dataSub"></p>
+  <div class="card">
+    <div class="comp" id="comp"></div>
+    <div class="legend" id="compLegend" style="margin-bottom:8px"></div>
+    <div id="tblData"></div>
+  </div>
+  <div class="sets" id="sets"></div>
+</section>
+
+<section>
+  <h2>Data sources and licences</h2>
+  <p class="sub">All test images come from publicly released data. The tables list each source collection with the test sets and number of images used, the licence under which it was released and its data citation. Results based on these images should cite the collections.</p>
+  <ul class="notes" id="srcRoutes"></ul>
+  <div class="card" style="margin-top:12px"><h3>Test images by licence</h3><div class="chips" id="licSummary"></div></div>
+  <div class="card" style="margin-top:12px"><h3>Collections published by TCIA (obtained from IDC or TCIA)</h3><div id="tblSrcTcia"></div></div>
+  <div class="card" style="margin-top:12px"><h3>Datasets obtained from Kaggle</h3><div id="tblSrcKaggle"></div></div>
+  <h3 style="margin-top:16px">Repositories</h3>
+  <ol class="refs" id="srcGeneral"></ol>
+</section>
+
+<section>
+  <h2>Methods</h2>
+  <ul class="notes" id="notes"></ul>
+</section>
+
+<section>
+  <h2>Limitations</h2>
+  <ul class="notes" id="limits"></ul>
+</section>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = (id) => document.getElementById(id);
+const pl = (k, w) => `${n(k)} ${w}${k === 1 ? "" : "s"}`;
+const fmt = (v, d = 1) => v == null ? "–" : (Math.abs(v) >= 99.95 && v < 100 ? v.toFixed(2) : v.toFixed(d));
+const n = (v) => v.toLocaleString("en-US");
+const tip = $("tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; moveTip(ev); }
+function moveTip(ev) { const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip() { tip.style.display = "none"; }
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+const T = DATA.totals, H = DATA.totals_heldout, sets = DATA.sets;
+const midib = sets.find(s => s.id === "midib");
+const totalImages = sets.reduce((a, s) => a + s.new.images, 0);
+const totalBoxes = sets.reduce((a, s) => a + s.new.text_boxes, 0);
+
+$("lede").innerHTML = `Burned-in text is text written into the pixel data of a medical image, such as patient names, dates,
+device settings or measurements. It can contain protected health information (PHI) and must be removed before images are shared
+for research. The new method was compared with the previous method on <b>${n(totalImages)} DICOM test images</b> containing
+<b>${n(totalBoxes)} labelled text regions</b>. ${DATA.meta.scope_lede}
+Both methods were run with the same command-line settings (<code>-c 20</code>) and evaluated with the same criteria.`;
+$("meta").textContent = DATA.meta.line;
+$("removedSub").innerHTML = `A text region counts as removed when at least 95&nbsp;% of its area is covered by a mask. Both methods were evaluated on every image with the same criteria. ${DATA.meta.scope_chart}`;
+
+// hero tiles
+const tiles = [
+  { label: "Text regions removed (all test sets)", from: T.old.removed_pct, to: T.new.removed_pct, unit: "%",
+    note: `${n(T.new.removed)} of ${n(T.new.text_boxes)} regions; previous method: ${n(T.old.removed)}` },
+  { label: "Synthetic PHI regions removed in MIDI-B (names, birth dates, initials)", from: midib.old.removed, to: midib.new.removed, unit: ` of ${midib.new.text_boxes}`, fromUnit: true,
+    note: `${midib.new.images_with_text} images with burned-in patient data`, int: true },
+  { label: "Images with all text removed", from: T.old.clean_pct, to: T.new.clean_pct, unit: "%",
+    note: `${n(T.new.images_clean)} of ${n(T.new.images_with_text)} images with text` },
+  { label: "Text-free MIDI-B images with false-positive masks", from: midib.old.notext_false_mask_pct, to: midib.new.notext_false_mask_pct, unit: "%",
+    note: `${n(midib.new.notext_false_mask)} instead of ${n(midib.old.notext_false_mask)} of ${n(midib.new.images_without_text)} images` },
+  { label: "Image area masked outside text (all test sets)", from: T.old.area_outside_pct, to: T.new.area_outside_pct, unit: "%",
+    note: "mean fraction of pixels per image", d: 2 },
+];
+$("hero").innerHTML = tiles.map(t => `<div class="tile"><div class="label">${t.label}</div>
+  <div class="vals"><span class="from"><i></i>${t.int ? t.from : fmt(t.from, t.d || 1)}${t.int && !t.fromUnit ? "" : t.unit}</span><span class="arrow">→</span>
+  <span class="to"><i></i>${t.int ? t.to : fmt(t.to, t.d || 1)}${t.unit}</span></div><div class="note">${t.note}</div></div>`).join("");
+
+// grouped horizontal bars
+function groupedBars(target, rows, key, opts = {}) {
+  const W = 560, rowH = 58, top = 6, left = 176, right = 56, H = top + rows.length * rowH + 26;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria || "" });
+  const x = (v) => left + (W - left - right) * v / 100;
+  for (const t of [0, 25, 50, 75, 100]) { el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 22, class: "grid" }, svg);
+    const tx = el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, svg); tx.textContent = t + "%"; }
+  rows.forEach((r, i) => {
+    const y0 = top + i * rowH;
+    const l = el("text", { x: 0, y: y0 + 22, class: "rowlabel" }, svg); l.textContent = r.short;
+    const s = el("text", { x: 0, y: y0 + 38, class: "rowsub" }, svg); s.textContent = r.sub;
+    const ser = opts.series || [["old", "--old", "Previous method"], ["new", "--new", "New method"]];
+    ser.forEach(([m, col, label], si) => { const dy = 10 + 20 * si;
+      const v = r[m][key]; if (v == null) return;
+      const w = Math.max(2, x(v) - left), y = y0 + dy, h = 16;
+      const p = el("path", { d: `M${left},${y} h${w - 4} a4,4 0 0 1 4,4 v${h - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z`, fill: css(col) }, svg);
+      const hit = el("rect", { x: left, y: y - 2, width: W - left, height: h + 4, fill: "transparent" }, svg);
+      const vt = el("text", { x: x(v) + 6, y: y + 12.5, class: "val" }, svg); vt.textContent = fmt(v) + "%";
+      const html = `<b>${r.name}</b><br>${label}: <b>${fmt(v)}%</b><br>${opts.detail(r, m)}`;
+      hit.addEventListener("mousemove", (ev) => showTip(ev, html)); hit.addEventListener("mouseleave", hideTip);
+    });
+  });
+  $(target).appendChild(svg);
+}
+const setRows = sets.map(s => ({ ...s, sub: `${n(s.new.images)} images · ${n(s.new.text_boxes)} text regions` }));
+groupedBars("chRemoved", setRows, "removed_pct", { aria: "Text removed by test set",
+  detail: (r, m) => `${n(r[m].removed)} of ${n(r[m].text_boxes)} text regions removed<br>detected (overlapped by a mask): ${fmt(r[m].found_pct)}%<br>images with all text removed: ${n(r[m].images_clean)} of ${n(r[m].images_with_text)}` });
+groupedBars("chFalse", setRows.map(r => ({ ...r, sub: `${n(r.new.images)} images` })), "false_mask_pct", { aria: "Images with false-positive masks",
+  detail: (r, m) => `${n(r[m].images_false_mask)} of ${n(r[m].images)} images<br>area masked outside text: ${fmt(r[m].area_outside_pct, 2)}%` });
+
+function table(target, head, rows) {
+  $(target).innerHTML = `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+table("tblSets", ["Test set", "Images", "Text regions", "Removed, previous", "Removed, new", "All text removed, previous", "All text removed, new", "False-positive images, previous", "False-positive images, new", "Area masked outside text, previous", "Area masked outside text, new"],
+  sets.map(s => [s.name, n(s.new.images), n(s.new.text_boxes), fmt(s.old.removed_pct) + "%", fmt(s.new.removed_pct) + "%",
+    `${n(s.old.images_clean)}/${n(s.old.images_with_text)}`, `${n(s.new.images_clean)}/${n(s.new.images_with_text)}`,
+    fmt(s.old.false_mask_pct) + "%", fmt(s.new.false_mask_pct) + "%", fmt(s.old.area_outside_pct, 2) + "%", fmt(s.new.area_outside_pct, 2) + "%"]));
+
+// dumbbell by modality
+const mods = Object.entries(DATA.by_modality).map(([k, v]) => ({ key: k, ...v }));
+function dumbbell(target, rows, key, opts) {
+  const W = 560, rowH = 34, top = 8, left = 176, right = 20, H = top + rows.length * rowH + 26;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria });
+  const x = (v) => left + (W - left - right) * v / 100;
+  for (const t of [0, 25, 50, 75, 100]) { el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 22, class: "grid" }, svg);
+    const tx = el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, svg); tx.textContent = t + "%"; }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + 14, a = r.old[key], b = r.new[key];
+    const l = el("text", { x: 0, y: y + 4, class: "rowlabel" }, svg); l.textContent = r.name;
+    if (a == null || b == null) return;
+    el("line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: css("--text-3"), "stroke-width": 2, "stroke-linecap": "round", opacity: .5 }, svg);
+    el("circle", { cx: x(a), cy: y, r: 6, fill: css("--old"), stroke: css("--surface"), "stroke-width": 2 }, svg);
+    el("circle", { cx: x(b), cy: y, r: 6, fill: css("--new"), stroke: css("--surface"), "stroke-width": 2 }, svg);
+    const lab = el("text", { x: b >= a ? x(b) + 10 : x(b) - 10, y: y + 4, class: "val", "text-anchor": b >= a ? "start" : "end" }, svg);
+    lab.textContent = fmt(b) + "%";
+    if (b >= a && x(b) + 50 > W) { lab.setAttribute("x", x(b) - 10); lab.setAttribute("text-anchor", "end"); lab.setAttribute("y", y - 9); }
+    const hit = el("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    const html = `<b>${r.name}</b><br>Previous: <b>${fmt(a)}%</b> · New: <b>${fmt(b)}%</b><br>${opts.detail(r)}`;
+    hit.addEventListener("mousemove", (ev) => showTip(ev, html)); hit.addEventListener("mouseleave", hideTip);
+  });
+  $(target).appendChild(svg);
+}
+$("modSub").innerHTML = `All test sets pooled by the DICOM modality of the image. Each row connects the previous method (orange) and the new method (blue). ${DATA.meta.mod_note}`;
+const modText = mods.filter(m => m.new.text_boxes > 0);
+dumbbell("chModRemoved", modText, "removed_pct", { aria: "Text removed by modality",
+  detail: (r) => `${n(r.new.text_boxes)} text regions in ${n(r.new.images_with_text)} images<br>removed: previous ${n(r.old.removed)}, new ${n(r.new.removed)}` });
+dumbbell("chModFalse", mods, "false_mask_pct", { aria: "Images with false-positive masks by modality",
+  detail: (r) => `${n(r.new.images)} images<br>images with false-positive masks: previous ${n(r.old.images_false_mask)}, new ${n(r.new.images_false_mask)}` });
+table("tblMod", ["Modality", "Images", "Text regions", "Removed, previous", "Removed, new", "False-positive images, previous", "False-positive images, new", "Area masked outside text, previous", "Area masked outside text, new"],
+  mods.map(m => [m.name, n(m.new.images), n(m.new.text_boxes), m.new.text_boxes ? fmt(m.old.removed_pct) + "%" : "–", m.new.text_boxes ? fmt(m.new.removed_pct) + "%" : "–",
+    fmt(m.old.false_mask_pct) + "%", fmt(m.new.false_mask_pct) + "%", fmt(m.old.area_outside_pct, 2) + "%", fmt(m.new.area_outside_pct, 2) + "%"]));
+
+// base model vs fine-tuned
+const ftSets = sets.filter(s => s.base);
+$("ftSub").innerHTML = DATA.meta.ft_sub;
+const ftSer = [["base", "--base", "Pre-trained detector"], ["new", "--new", "Fine-tuned detector"]];
+const ftRows = ftSets.map(s => ({ ...s, sub: `${n(s.new.images)} images · ${n(s.new.text_boxes)} text regions` }));
+groupedBars("chFtRemoved", ftRows, "removed_pct", { aria: "Text regions removed: pre-trained vs fine-tuned detector", series: ftSer,
+  detail: (r, m) => `${n(r[m].removed)} of ${n(r[m].text_boxes)} text regions removed<br>detected (overlapped by a mask): ${fmt(r[m].found_pct)}%` });
+groupedBars("chFtFalse", ftRows.map(r => ({ ...r, sub: `${n(r.new.images)} images` })), "false_mask_pct", { aria: "Images with false-positive masks: pre-trained vs fine-tuned detector", series: ftSer,
+  detail: (r, m) => `${n(r[m].images_false_mask)} of ${n(r[m].images)} images<br>area masked outside text: ${fmt(r[m].area_outside_pct, 2)}%` });
+table("tblFt", ["Test set", "Text regions", "Detected, pre-trained", "Detected, fine-tuned", "Removed, pre-trained", "Removed, fine-tuned", "False-positive images, pre-trained", "False-positive images, fine-tuned", "Area masked outside text, pre-trained", "Area masked outside text, fine-tuned"],
+  ftSets.map(s => [s.name, n(s.new.text_boxes), fmt(s.base.found_pct) + "%", fmt(s.new.found_pct) + "%", fmt(s.base.removed_pct) + "%", fmt(s.new.removed_pct) + "%",
+    `${n(s.base.images_false_mask)}/${n(s.base.images)}`, `${n(s.new.images_false_mask)}/${n(s.new.images)}`, fmt(s.base.area_outside_pct, 2) + "%", fmt(s.new.area_outside_pct, 2) + "%"]));
+
+// examples
+const capt = (x, m) => {
+  const i = x[m];
+  if (m === "old" && x.old_note) return `<span class="bad">${x.old_note}</span>`;
+  const parts = [];
+  if (i.text) parts.push(i.text_left ? `<span class="bad">${i.text_left} of ${i.text} text regions not removed</span>` : `<span class="ok">all ${i.text} text regions removed</span>`);
+  parts.push(i.masks_outside_text ? `${i.masks_outside_text} false-positive mask${i.masks_outside_text > 1 ? "s" : ""}` : "no false-positive masks");
+  return parts.join(" · ");
+};
+$("examples").innerHTML = DATA.examples.map(x => `<article class="card ex"><h3>${x.title} <span class="tag">${x.tag}</span></h3><p class="why">${x.why}</p>
+  <div class="panels">
+   <div class="panel"><figure><img src="img/${x.panels.orig}" alt="${x.title}: input" loading="lazy"><figcaption><b>Input</b>${x.input_note}</figcaption></figure></div>
+   <div class="panel"><figure><img src="img/${x.panels.old}" alt="${x.title}: output of the previous method" loading="lazy"><figcaption><b><i style="background:var(--old)"></i>Previous method</b>${capt(x, "old")}</figcaption></figure></div>
+   <div class="panel"><figure><img src="img/${x.panels.new}" alt="${x.title}: output of the new method" loading="lazy"><figcaption><b><i style="background:var(--new)"></i>New method</b>${capt(x, "new")}</figcaption></figure></div>
+  </div></article>`).join("");
+
+// factors
+$("factors").innerHTML = DATA.factors.map(f => `<div class="factor"><h3>${f.title}</h3><p>${f.text}</p>${f.evidence ? `<div class="ev">${f.evidence}</div>` : ""}</div>`).join("");
+
+// data composition
+const comp = mods.map(m => ({ name: m.name, key: m.key, ...m.composition })).sort((a, b) => b.images - a.images);
+const palette = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+const compTot = comp.reduce((a, c) => a + c.images, 0);
+const big = comp.slice(0, 7), rest = comp.slice(7);
+const segs = [...big.map((c, i) => ({ ...c, color: palette[i] })), ...(rest.length ? [{ name: "Other (" + rest.map(r => r.key).join(", ") + ")", images: rest.reduce((a, r) => a + r.images, 0), color: palette[7] }] : [])];
+$("comp").innerHTML = segs.map(s => `<div style="flex:${s.images};background:${s.color}" title="${s.name}: ${n(s.images)} images"></div>`).join("");
+$("compLegend").innerHTML = segs.map(s => `<span><i class="sw" style="background:${s.color}"></i>${s.name} ${fmt(100 * s.images / compTot)}%</span>`).join("");
+const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+$("dataSub").innerHTML = `${n(compTot)} DICOM images in ${words[sets.length] || sets.length} test sets. None of these images was used to train the detector. Images, frames and labelled text regions per modality are listed below. ${DATA.meta.data_note}`;
+table("tblData", ["Modality", "Images", "Frames", "Multi-frame images", "Derived images", "Images with text", "Text regions", "Test sets"],
+  comp.map(c => [c.name, n(c.images), n(c.frames), n(c.multiframe), n(c.derived), n(c.images_with_text), n(c.text_boxes),
+    DATA.by_modality[c.key].in_sets.map(id => sets.find(s => s.id === id).name).join(", ")]));
+$("sets").innerHTML = sets.map(s => `<div class="card set"><h3>${s.name}</h3><div class="src">${s.source}</div><p>${s.description}</p>
+  <div class="chips">${Object.entries(s.modalities).sort((a, b) => b[1].images - a[1].images).map(([k, v]) => `<span class="chip">${DATA.by_modality[k].name}: ${pl(v.images, "image")}${v.frames > v.images ? `, ${pl(v.frames, "frame")}` : ""}${v.text_boxes ? `, ${pl(v.text_boxes, "text region")}` : ""}</span>`).join("")}</div></div>`).join("");
+// data sources
+const SRC = DATA.sources;
+const doiLink = (d) => d ? ` doi:<a href="https://doi.org/${d}">${d}</a>` : "";
+const shortName = (id) => sets.find(s => s.id === id).short;
+$("srcRoutes").innerHTML = SRC.routes.map(t => `<li>${t}</li>`).join("");
+const lic = {};
+const addLic = (l, k) => { lic[l] = (lic[l] || 0) + k; };
+SRC.collections.forEach(c => Object.values(c.sets).forEach(v => addLic(c.licence, v.images)));
+addLic(SRC.midib.licence, midib.new.images);
+SRC.kaggle.forEach(k => addLic(k.licence, k.images));
+const unk = Object.values(SRC.unknown).reduce((a, b) => a + b, 0);
+if (unk) addLic("undocumented", unk);
+$("licSummary").innerHTML = Object.entries(lic).sort((a, b) => b[1] - a[1]).map(([l, k]) => `<span class="chip">${l}: ${pl(k, "image")}</span>`).join("");
+const tciaRows = [
+  [`${SRC.midib.name}`, `${shortName("midib")} (${n(midib.new.images)})`, SRC.midib.licence, SRC.midib.reference + doiLink(SRC.midib.doi), "TCIA (NBIA)"],
+  ...SRC.collections.map(c => [c.name,
+    Object.entries(c.sets).map(([s, v]) => `${shortName(s)} (${n(v.images)})`).join("; "),
+    c.licence, c.reference + doiLink(c.doi), c.local_images ? `IDC; local copy (${n(c.local_images)} images)` : "IDC"])];
+$("tblSrcTcia").innerHTML = `<table class="ref"><thead><tr><th>Collection</th><th>Test sets (images)</th><th>Licence</th><th>Data citation</th><th>Obtained via</th></tr></thead><tbody>${tciaRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+$("tblSrcKaggle").innerHTML = `<table class="ref"><thead><tr><th>Dataset (Kaggle ID)</th><th class="num">Images</th><th>Licence on Kaggle</th><th>Original publication or data citation</th><th>Note</th></tr></thead><tbody>${SRC.kaggle.map(k => `<tr><td>${k.name}<br><span style="color:var(--text-3)">${k.kaggle}</span></td><td class="num">${n(k.images)}</td><td>${k.licence}</td><td>${k.reference}${doiLink(k.doi)}</td><td>${k.note || ""}</td></tr>`).join("")}</tbody></table>
+<p class="sub" style="margin:8px 0 0;font-size:13px">All Kaggle images belong to the test set "${sets.find(s => s.id === "kaggle").name}".</p>`;
+$("srcGeneral").innerHTML = SRC.general.map(g => `<li>${g.reference}${doiLink(g.doi)}</li>`).join("");
+$("notes").innerHTML = DATA.notes.map(t => `<li>${t}</li>`).join("");
+$("limits").innerHTML = DATA.limitations.map(t => `<li>${t}</li>`).join("");
+</script>
+</body>
+</html>

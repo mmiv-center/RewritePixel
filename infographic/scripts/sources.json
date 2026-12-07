@@ -1,0 +1,779 @@
+{
+ "idc_version": "v24",
+ "idc_index_version": "",
+ "collections": [
+  {
+   "id": "acrin_contralateral_breast_mr",
+   "name": "ACRIN-Contralateral-Breast-MR",
+   "doi": "10.7937/q1ee-j082",
+   "licence": "CC BY 4.0",
+   "reference": "Kinahan P, Muzi M, Bialecki B, et al. Magnetic Resonance Imaging in Women Recently Diagnosed With Unilateral Breast Cancer (ACRIN-6667). The Cancer Imaging Archive; 2021.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 2,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "acrin_flt_breast",
+   "name": "ACRIN-FLT-Breast",
+   "doi": "10.7937/k9/tcia.2017.ol20zmxg",
+   "licence": "CC BY 3.0",
+   "reference": "Kinahan P, Muzi M, Bialecki B, et al. PHASE II STUDY OF FLUORINE-18 3'-DEOXY-3'-FLUOROTHYMIDINE (F-18-FLT) IN INVASIVE BREAST CANCER (ACRIN 6688). The Cancer Imaging Archive; 2017.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 40,
+     "series": 6
+    }
+   }
+  },
+  {
+   "id": "acrin_nsclc_fdg_pet",
+   "name": "ACRIN-NSCLC-FDG-PET",
+   "doi": "10.7937/tcia.2019.30ilqfcl",
+   "licence": "CC BY 3.0",
+   "reference": "Kinahan P, Muzi M, Bialecki B, et al. Positron Emission Tomography Pre- and Post-treatment Assessment for Locally Advanced Nonsmall Cell Lung Carcinoma (ACRIN 6668). The Cancer Imaging Archive; 2019.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 1,
+     "series": 1
+    },
+    "ctmr": {
+     "images": 39,
+     "series": 7
+    }
+   }
+  },
+  {
+   "id": "advanced_mri_breast_lesions",
+   "name": "Advanced-MRI-Breast-Lesions",
+   "doi": "10.7937/c7x1-yn57",
+   "licence": "CC BY 4.0",
+   "reference": "Daniels D, Last D, Cohen K, et al. Standard and Delayed Contrast-Enhanced MRI of Malignant and Benign Breast Lesions with Histological and Clinical Supporting Data (Advanced-MRI-Breast-Lesions). The Cancer Imaging Archive; 2024.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 64,
+     "series": 8
+    }
+   }
+  },
+  {
+   "id": "anti_pd_1_lung",
+   "name": "Anti-PD-1_Lung",
+   "doi": "10.7937/tcia.2019.zjjwb9ip",
+   "licence": "CC BY 3.0",
+   "reference": "Patnana M, Patel S, Tsao AS. Data from Anti-PD-1 Immunotherapy Lung. The Cancer Imaging Archive; 2019.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 21,
+     "series": 3
+    }
+   }
+  },
+  {
+   "id": "b_mode_and_ceus_liver",
+   "name": "B-mode-and-CEUS-Liver",
+   "doi": "10.7937/tcia.2021.v4z7-tc39",
+   "licence": "CC BY 4.0",
+   "reference": "Eisenbrey J, Lyshchik A, Wessner C. Ultrasound data of a variety of liver masses. The Cancer Imaging Archive; 2021.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "idc6": {
+     "images": 8,
+     "series": 8
+    },
+    "us": {
+     "images": 3,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "cmb_crc",
+   "name": "CMB-CRC",
+   "doi": "10.7937/djg7-gz87",
+   "licence": "CC BY 4.0",
+   "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Colorectal Cancer Collection (CMB-CRC). The Cancer Imaging Archive; 2022.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International",
+    "NIH Controlled Data Access Policy"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 3,
+     "series": 3
+    },
+    "us": {
+     "images": 36,
+     "series": 2
+    },
+    "us2": {
+     "images": 22,
+     "series": 1
+    },
+    "ctmr": {
+     "images": 22,
+     "series": 9
+    }
+   }
+  },
+  {
+   "id": "cmb_lca",
+   "name": "CMB-LCA",
+   "doi": "10.7937/3cx3-s132",
+   "licence": "CC BY 4.0",
+   "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Lung Cancer Collection (CMB-LCA). The Cancer Imaging Archive; 2022.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International",
+    "NIH Controlled Data Access Policy"
+   ],
+   "local_images": 0,
+   "sets": {
+    "us": {
+     "images": 71,
+     "series": 8
+    },
+    "ctmr": {
+     "images": 9,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "cmb_mel",
+   "name": "CMB-MEL",
+   "doi": "10.7937/gwsp-wh72",
+   "licence": "CC BY 4.0",
+   "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Melanoma Collection (CMB-MEL). The Cancer Imaging Archive; 2022.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International",
+    "NIH Controlled Data Access Policy"
+   ],
+   "local_images": 0,
+   "sets": {
+    "us": {
+     "images": 4,
+     "series": 1
+    },
+    "us2": {
+     "images": 26,
+     "series": 1
+    },
+    "ctmr": {
+     "images": 8,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "cmb_mml",
+   "name": "CMB-MML",
+   "doi": "10.7937/szkb-sw39",
+   "licence": "CC BY 4.0",
+   "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Multiple Myeloma Collection (CMB-MML). The Cancer Imaging Archive; 2022.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International",
+    "NIH Controlled Data Access Policy"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 3,
+     "series": 3
+    },
+    "ctmr": {
+     "images": 2,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "cmb_pca",
+   "name": "CMB-PCA",
+   "doi": "10.7937/25t7-6y12",
+   "licence": "CC BY 4.0",
+   "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Prostate Cancer Collection (CMB-PCA). The Cancer Imaging Archive; 2022.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International",
+    "NIH Controlled Data Access Policy"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 1,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "covid_19_ar",
+   "name": "COVID-19-AR",
+   "doi": "10.7937/tcia.2020.py71-5978",
+   "licence": "CC BY 4.0",
+   "reference": "Desai S, Baghal A, Wongsurawat T, et al. Chest Imaging with Clinical and Genomic Correlates Representing a Rural COVID-19 Positive Population. The Cancer Imaging Archive; 2020.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 6,
+     "series": 6
+    },
+    "idc6": {
+     "images": 23,
+     "series": 23
+    },
+    "ctmr": {
+     "images": 56,
+     "series": 7
+    }
+   }
+  },
+  {
+   "id": "covid_19_ny_sbu",
+   "name": "COVID-19-NY-SBU",
+   "doi": "10.7937/tcia.bbag-2923",
+   "licence": "CC BY 4.0",
+   "reference": "Saltz J, Saltz M, Prasanna P, et al. Stony Brook University COVID-19 Positive Cases. The Cancer Imaging Archive; 2021.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 9,
+     "series": 9
+    },
+    "idc6": {
+     "images": 122,
+     "series": 122
+    }
+   }
+  },
+  {
+   "id": "cptac_ccrcc",
+   "name": "CPTAC-CCRCC",
+   "doi": "10.7937/k9/tcia.2018.oblamn27",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Clear Cell Renal Cell Carcinoma Collection (CPTAC-CCRCC). The Cancer Imaging Archive; 2018.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 7,
+     "series": 3
+    }
+   }
+  },
+  {
+   "id": "cptac_cm",
+   "name": "CPTAC-CM",
+   "doi": "10.7937/k9/tcia.2018.odu24gze",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Cutaneous Melanoma Collection (CPTAC-CM). The Cancer Imaging Archive; 2018.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 25,
+     "series": 6
+    }
+   }
+  },
+  {
+   "id": "cptac_lscc",
+   "name": "CPTAC-LSCC",
+   "doi": "10.7937/k9/tcia.2018.6emub5l2",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Lung Squamous Cell Carcinoma Collection (CPTAC-LSCC). The Cancer Imaging Archive; 2018.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International",
+    "NIH Controlled Data Access Policy"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 1,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "cptac_luad",
+   "name": "CPTAC-LUAD",
+   "doi": "10.7937/k9/tcia.2018.pat12tbs",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Lung Adenocarcinoma Collection (CPTAC-LUAD). The Cancer Imaging Archive; 2018.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 9,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "cptac_pda",
+   "name": "CPTAC-PDA",
+   "doi": "10.7937/k9/tcia.2018.sc20fo18",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA). The Cancer Imaging Archive; 2018.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 14,
+     "series": 6
+    }
+   }
+  },
+  {
+   "id": "cptac_sar",
+   "name": "CPTAC-SAR",
+   "doi": "10.7937/tcia.2019.9bt23r95",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Sarcomas Collection (CPTAC-SAR). The Cancer Imaging Archive; 2019.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 2,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "cptac_stad",
+   "name": "CPTAC-STAD",
+   "doi": "10.7937/jw9a-8k71",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Stomach Adenocarcinoma Collection (CPTAC-STAD). The Cancer Imaging Archive; 2026.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "us2": {
+     "images": 74,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "cptac_ucec",
+   "name": "CPTAC-UCEC",
+   "doi": "10.7937/k9/tcia.2018.3r3juisw",
+   "licence": "CC BY 4.0",
+   "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Uterine Corpus Endometrial Carcinoma Collection (CPTAC-UCEC). The Cancer Imaging Archive; 2019.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 42,
+     "series": 8
+    }
+   }
+  },
+  {
+   "id": "icdc_glioma",
+   "name": "ICDC-Glioma",
+   "doi": "10.7937/tcia.svqt-q016",
+   "licence": "CC BY 4.0",
+   "reference": "Amin SB, Anderson KJ, Boudreau CE, et al. Canine glioma characterization project for ICDC (ICDC-Glioma) 01. The Cancer Imaging Archive; 2020.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 11,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "ispy1",
+   "name": "ISPY1",
+   "doi": "10.7937/k9/tcia.2016.hdhpgjlk",
+   "licence": "CC BY 3.0",
+   "reference": "Newitt D, Hylton N. Multi-center breast DCE-MRI data and segmentations from patients in the I-SPY 1/ACRIN 6657 trials. The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 2,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "lidc_idri",
+   "name": "LIDC-IDRI",
+   "doi": "10.7937/k9/tcia.2015.lo9ql9sx",
+   "licence": "CC BY 3.0",
+   "reference": "Armato III SG, McLennan G, Bidaut L, et al. Data From LIDC-IDRI. The Cancer Imaging Archive; 2015.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 65,
+   "sets": {
+    "markers": {
+     "images": 65,
+     "series": 42
+    },
+    "idc6": {
+     "images": 139,
+     "series": 71
+    }
+   }
+  },
+  {
+   "id": "lung_pet_ct_dx",
+   "name": "Lung-PET-CT-Dx",
+   "doi": "10.7937/tcia.2020.nnc2-0461",
+   "licence": "CC BY 4.0",
+   "reference": "Li P, Wang S, Li T, et al. A Large-Scale CT and PET/CT Dataset for Lung Cancer Diagnosis. The Cancer Imaging Archive; 2020.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 23,
+     "series": 3
+    }
+   }
+  },
+  {
+   "id": "midrc_ricord_1c",
+   "name": "MIDRC-RICORD-1C",
+   "doi": "10.7937/91ah-v663",
+   "licence": "CC BY-NC 4.0",
+   "reference": "Tsai E, Simpson S, Lungren MP, et al. Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID Radiology Database (RICORD) Release 1c - Chest x-ray, Covid+ (MIDRC-RICORD-1C). The Cancer Imaging Archive; 2021.",
+   "datacite_rights": [
+    "Creative Commons Attribution Non Commercial 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 8,
+     "series": 8
+    }
+   }
+  },
+  {
+   "id": "nlst",
+   "name": "NLST",
+   "doi": "10.7937/tcia.hmq8-j677",
+   "licence": "CC BY 4.0",
+   "reference": "National Lung Screening Trial Research Team. National Lung Screening Trial (NLST). The Cancer Imaging Archive; 2013.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 16,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "qiba_ct_liver_phantom",
+   "name": "QIBA-CT-Liver-Phantom",
+   "doi": "10.7937/tcia.rmv0-9y95",
+   "licence": "CC BY 4.0",
+   "reference": "Zhao B, Li Q, Liang Y, et al. QIBA Anthropomorphic Abdominal Phantom CT Scans. The Cancer Imaging Archive; 2021.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 6,
+     "series": 3
+    }
+   }
+  },
+  {
+   "id": "tcga_blca",
+   "name": "TCGA-BLCA",
+   "doi": "10.7937/k9/tcia.2016.8lng8xdr",
+   "licence": "CC BY 3.0",
+   "reference": "Kirk S, Lee Y, Lucchesi FR, et al. The Cancer Genome Atlas Urothelial Bladder Carcinoma Collection (TCGA-BLCA). The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 2,
+     "series": 1
+    },
+    "ctmr": {
+     "images": 35,
+     "series": 7
+    }
+   }
+  },
+  {
+   "id": "tcga_brca",
+   "name": "TCGA-BRCA",
+   "doi": "10.7937/k9/tcia.2016.ab2nazrp",
+   "licence": "CC BY 3.0",
+   "reference": "Lingle W, Erickson BJ, Zuley ML, et al. The Cancer Genome Atlas Breast Invasive Carcinoma Collection (TCGA-BRCA). The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 1,
+     "series": 1
+    },
+    "ctmr": {
+     "images": 31,
+     "series": 7
+    }
+   }
+  },
+  {
+   "id": "tcga_kirc",
+   "name": "TCGA-KIRC",
+   "doi": "10.7937/k9/tcia.2016.v6pbvtdr",
+   "licence": "CC BY 3.0",
+   "reference": "Akin O, Elnajjar P, Heller M, et al. The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma Collection (TCGA-KIRC). The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 7,
+     "series": 4
+    }
+   }
+  },
+  {
+   "id": "tcga_lihc",
+   "name": "TCGA-LIHC",
+   "doi": "10.7937/k9/tcia.2016.immqw8uq",
+   "licence": "CC BY 3.0",
+   "reference": "Erickson BJ, Kirk S, Lee Y, et al. The Cancer Genome Atlas Liver Hepatocellular Carcinoma Collection (TCGA-LIHC). The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 4,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "tcga_luad",
+   "name": "TCGA-LUAD",
+   "doi": "10.7937/k9/tcia.2016.jgnihep5",
+   "licence": "CC BY 3.0",
+   "reference": "Albertina B, Watson M, Holback C, et al. The Cancer Genome Atlas Lung Adenocarcinoma Collection (TCGA-LUAD). The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 16,
+     "series": 2
+    }
+   }
+  },
+  {
+   "id": "tcga_lusc",
+   "name": "TCGA-LUSC",
+   "doi": "10.7937/k9/tcia.2016.tygkkfmq",
+   "licence": "CC BY 3.0",
+   "reference": "Kirk S, Lee Y, Kumar P, et al. The Cancer Genome Atlas Lung Squamous Cell Carcinoma Collection (TCGA-LUSC). The Cancer Imaging Archive; 2016.",
+   "datacite_rights": [
+    "Creative Commons Attribution 3.0 Unported"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 7,
+     "series": 1
+    }
+   }
+  },
+  {
+   "id": "upenn_gbm",
+   "name": "UPENN-GBM",
+   "doi": "10.7937/tcia.709x-dn49",
+   "licence": "CC BY 4.0",
+   "reference": "Bakas S, Sako C, Akbari H, et al. Multi-parametric magnetic resonance imaging (mpMRI) scans for de novo Glioblastoma (GBM) patients from the University of Pennsylvania Health System (UPENN-GBM). The Cancer Imaging Archive; 2021.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "ctmr": {
+     "images": 64,
+     "series": 8
+    }
+   }
+  },
+  {
+   "id": "varepop_apollo",
+   "name": "VAREPOP-APOLLO",
+   "doi": "10.7937/ghkn-md15",
+   "licence": "CC BY 4.0",
+   "reference": "The Research for Precision Oncology Program and the Applied Proteogenomics Organizational Learning and Outcomes (APOLLO) Research Network. VA Research Precision Oncology Program - APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive; 2024.",
+   "datacite_rights": [
+    "Creative Commons Attribution 4.0 International"
+   ],
+   "local_images": 0,
+   "sets": {
+    "markers": {
+     "images": 4,
+     "series": 4
+    },
+    "us": {
+     "images": 86,
+     "series": 2
+    }
+   }
+  }
+ ],
+ "unknown": {},
+ "midib": {
+  "name": "MIDI-B",
+  "licence": "CC BY 4.0",
+  "doi": "10.7937/cf2p-aw56",
+  "reference": "Rutherford MW, Nolan T, Pei L, et al. Data in Support of the MIDI-B Challenge (MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation, MIDI-B-Synthetic-Test, MIDI-B-Curated-Test), Version 1. The Cancer Imaging Archive; 2025."
+ },
+ "kaggle": [
+  {
+   "kaggle": "kelkalot/the-hyper-kvasir-dataset",
+   "name": "HyperKvasir",
+   "licence": "CC BY 4.0",
+   "reference": "Borgli H, Thambawita V, Smedsrud PH, et al. HyperKvasir, a comprehensive multi-class image and video dataset for gastrointestinal endoscopy. Sci Data. 2020;7:283.",
+   "doi": "10.1038/s41597-020-00622-y",
+   "note": "Terms of use: research and education; commercial use requires permission.",
+   "images": 371
+  },
+  {
+   "kaggle": "orvile/gastrovision-gastrointestinal-disease-detection",
+   "name": "GastroVision",
+   "licence": "CC BY 4.0",
+   "reference": "Jha D, Sharma V, Riegler M, Halvorsen P, Bagci U. GastroVision. Open Science Framework; 2023. osf.io/84e7f.",
+   "doi": null,
+   "note": "Re-upload of the OSF release.",
+   "images": 250
+  },
+  {
+   "kaggle": "nisarahmedrana/capsule-endoscopy-dataset-kauhc",
+   "name": "KAUHC capsule endoscopy",
+   "licence": "Apache-2.0",
+   "reference": "Ghandorh H, Bali HH, Yafooz WMS, Boulila W, Alsahafi M. King Abdulaziz University Hospital Capsule dataset: a novel small-bowel endoscopic image repository from Saudi Arabia. Data Brief. 2024;57:111093.",
+   "doi": "10.1016/j.dib.2024.111093",
+   "note": "",
+   "images": 150
+  },
+  {
+   "kaggle": "capsuleyolo/kyucapsule",
+   "name": "SEE-AI capsule endoscopy",
+   "licence": "CC BY 4.0",
+   "reference": "Yokote A, Umeno J, Kawasaki K, et al. Small bowel capsule endoscopy examination and open access database with artificial intelligence: the SEE-artificial intelligence project. DEN Open. 2024;4(1):e258.",
+   "doi": "10.1002/deo2.258",
+   "note": "",
+   "images": 100
+  },
+  {
+   "kaggle": "lokisilvres/dental-disease-panoramic-detection-dataset",
+   "name": "Dental panoramic radiographs",
+   "licence": "Apache-2.0",
+   "reference": "No publication listed; source given on Kaggle: Roboflow.",
+   "doi": null,
+   "note": "Origin and original licence not documented.",
+   "images": 125
+  },
+  {
+   "kaggle": "aryashah2k/breast-ultrasound-images-dataset",
+   "name": "BUSI",
+   "licence": "CC0-1.0",
+   "reference": "Al-Dhabyani W, Gomaa M, Khaled H, Fahmy A. Dataset of breast ultrasound images. Data Brief. 2020;28:104863.",
+   "doi": "10.1016/j.dib.2019.104863",
+   "note": "Re-upload; licence as listed on Kaggle.",
+   "images": 160
+  },
+  {
+   "kaggle": "orvile/bus-uclm-breast-ultrasound-dataset",
+   "name": "BUS-UCLM",
+   "licence": "CC BY 4.0",
+   "reference": "Vallez N, Bueno G, Deniz O, Rienda MA, Pastor C. BUS-UCLM: breast ultrasound lesion segmentation dataset. Mendeley Data, V1; 2024.",
+   "doi": "10.17632/7fvgj4jsp7.1",
+   "note": "Re-upload of the Mendeley Data release.",
+   "images": 175
+  },
+  {
+   "kaggle": "orvile/ultrasound-fetus-dataset",
+   "name": "Ultrasound Fetus Dataset",
+   "licence": "CC BY 4.0",
+   "reference": "Anitha A. Ultrasound Fetus Dataset. Mendeley Data, V1; 2024.",
+   "doi": "10.17632/yrzzw9m6kk.1",
+   "note": "Re-upload of the Mendeley Data release.",
+   "images": 177
+  }
+ ],
+ "general": [
+  {
+   "reference": "Clark K, Vendt B, Smith K, et al. The Cancer Imaging Archive (TCIA): maintaining and operating a public information repository. J Digit Imaging. 2013;26(6):1045–1057.",
+   "doi": "10.1007/s10278-013-9622-7"
+  },
+  {
+   "reference": "Fedorov A, Longabaugh WJR, Pot D, et al. National Cancer Institute Imaging Data Commons: toward transparency, reproducibility, and scalability in imaging artificial intelligence. RadioGraphics. 2023;43(12):e230180.",
+   "doi": "10.1148/rg.230180"
+  }
+ ]
+}

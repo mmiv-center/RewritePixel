@@ -1,0 +1,8 @@
+{
+ "markers": [
+  {"file": "CR/neg_cr_00089.dcm",
+   "original": "T7data: t7/CR/20d2c1ce-b41c-4a7c-b951-afa98be08853_20d__00048.dcm",
+   "reason": "source not documented (not in IDC; T7data has no provenance record); excluded 2026-12-06",
+   "removed_from": ["gt_markers.json", "rep/new_markers.json", "rep/base_markers.json", "rep/base06_markers.json"]}
+ ]
+}
