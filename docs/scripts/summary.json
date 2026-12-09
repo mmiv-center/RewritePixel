@@ -78,6 +78,15 @@
      "text_boxes": 0,
      "images_with_text": 0
     },
+    "DBT": {
+     "images": 20,
+     "frames": 1282,
+     "derived": 20,
+     "multiframe": 20,
+     "scored_images": 20,
+     "text_boxes": 0,
+     "images_with_text": 0
+    },
     "DX": {
      "images": 34,
      "frames": 34,
@@ -88,11 +97,11 @@
      "images_with_text": 18
     },
     "MG": {
-     "images": 31,
-     "frames": 1293,
-     "derived": 29,
-     "multiframe": 20,
-     "scored_images": 31,
+     "images": 11,
+     "frames": 11,
+     "derived": 9,
+     "multiframe": 0,
+     "scored_images": 11,
      "text_boxes": 5,
      "images_with_text": 3
     },
@@ -197,6 +206,42 @@
       "area_outside_pct": 0.01
      }
     },
+    "DBT": {
+     "old": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 20,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 0,
+      "false_mask_pct": 0.0,
+      "images_without_text": 20,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 0.0
+     },
+     "new": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 20,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 3,
+      "false_mask_pct": 15.0,
+      "images_without_text": 20,
+      "notext_false_mask": 3,
+      "notext_false_mask_pct": 15.0,
+      "area_outside_pct": 0.0
+     }
+    },
     "DX": {
      "old": {
       "text_boxes": 22,
@@ -240,16 +285,16 @@
       "removed": 1,
       "found_pct": 80.0,
       "removed_pct": 20.0,
-      "images": 31,
+      "images": 11,
       "images_with_text": 3,
       "images_clean": 0,
       "clean_pct": 0.0,
       "images_false_mask": 11,
-      "false_mask_pct": 35.48,
-      "images_without_text": 28,
+      "false_mask_pct": 100.0,
+      "images_without_text": 8,
       "notext_false_mask": 8,
-      "notext_false_mask_pct": 28.57,
-      "area_outside_pct": 1.89
+      "notext_false_mask_pct": 100.0,
+      "area_outside_pct": 5.33
      },
      "new": {
       "text_boxes": 5,
@@ -257,16 +302,16 @@
       "removed": 5,
       "found_pct": 100.0,
       "removed_pct": 100.0,
-      "images": 31,
+      "images": 11,
       "images_with_text": 3,
       "images_clean": 3,
       "clean_pct": 100.0,
-      "images_false_mask": 5,
-      "false_mask_pct": 16.13,
-      "images_without_text": 28,
-      "notext_false_mask": 3,
-      "notext_false_mask_pct": 10.71,
-      "area_outside_pct": 0.13
+      "images_false_mask": 2,
+      "false_mask_pct": 18.18,
+      "images_without_text": 8,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 0.38
      }
     },
     "MR": {
@@ -621,6 +666,59 @@
       "area_outside_pct": 0.37
      }
     }
+   },
+   "notrain": {
+    "old": {
+     "text_boxes": 19,
+     "found": 9,
+     "removed": 5,
+     "found_pct": 47.37,
+     "removed_pct": 26.32,
+     "images": 10,
+     "images_with_text": 10,
+     "images_clean": 2,
+     "clean_pct": 20.0,
+     "images_false_mask": 7,
+     "false_mask_pct": 70.0,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 12.41
+    },
+    "new": {
+     "text_boxes": 19,
+     "found": 19,
+     "removed": 19,
+     "found_pct": 100.0,
+     "removed_pct": 100.0,
+     "images": 10,
+     "images_with_text": 10,
+     "images_clean": 10,
+     "clean_pct": 100.0,
+     "images_false_mask": 1,
+     "false_mask_pct": 10.0,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 0.58
+    },
+    "base": {
+     "text_boxes": 19,
+     "found": 16,
+     "removed": 13,
+     "found_pct": 84.21,
+     "removed_pct": 68.42,
+     "images": 10,
+     "images_with_text": 10,
+     "images_clean": 4,
+     "clean_pct": 40.0,
+     "images_false_mask": 4,
+     "false_mask_pct": 40.0,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 2.16
+    }
    }
   },
   {
@@ -819,6 +917,59 @@
       "notext_false_mask_pct": null,
       "area_outside_pct": 0.9
      }
+    }
+   },
+   "notrain": {
+    "old": {
+     "text_boxes": 3930,
+     "found": 222,
+     "removed": 61,
+     "found_pct": 5.65,
+     "removed_pct": 1.55,
+     "images": 227,
+     "images_with_text": 212,
+     "images_clean": 28,
+     "clean_pct": 13.21,
+     "images_false_mask": 215,
+     "false_mask_pct": 94.71,
+     "images_without_text": 15,
+     "notext_false_mask": 15,
+     "notext_false_mask_pct": 100.0,
+     "area_outside_pct": 17.32
+    },
+    "new": {
+     "text_boxes": 3930,
+     "found": 3930,
+     "removed": 3769,
+     "found_pct": 100.0,
+     "removed_pct": 95.9,
+     "images": 227,
+     "images_with_text": 212,
+     "images_clean": 206,
+     "clean_pct": 97.17,
+     "images_false_mask": 27,
+     "false_mask_pct": 11.89,
+     "images_without_text": 15,
+     "notext_false_mask": 2,
+     "notext_false_mask_pct": 13.33,
+     "area_outside_pct": 0.92
+    },
+    "base": {
+     "text_boxes": 3930,
+     "found": 3855,
+     "removed": 3312,
+     "found_pct": 98.09,
+     "removed_pct": 84.27,
+     "images": 227,
+     "images_with_text": 212,
+     "images_clean": 124,
+     "clean_pct": 58.49,
+     "images_false_mask": 85,
+     "false_mask_pct": 37.44,
+     "images_without_text": 15,
+     "notext_false_mask": 15,
+     "notext_false_mask_pct": 100.0,
+     "area_outside_pct": 5.03
     }
    }
   },
@@ -1789,24 +1940,72 @@
     "kaggle"
    ]
   },
+  "DBT": {
+   "name": "Breast tomosynthesis (3D)",
+   "old": {
+    "text_boxes": 0,
+    "found": 0,
+    "removed": 0,
+    "found_pct": null,
+    "removed_pct": null,
+    "images": 20,
+    "images_with_text": 0,
+    "images_clean": 0,
+    "clean_pct": null,
+    "images_false_mask": 0,
+    "false_mask_pct": 0.0,
+    "images_without_text": 20,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 0.0
+   },
+   "new": {
+    "text_boxes": 0,
+    "found": 0,
+    "removed": 0,
+    "found_pct": null,
+    "removed_pct": null,
+    "images": 20,
+    "images_with_text": 0,
+    "images_clean": 0,
+    "clean_pct": null,
+    "images_false_mask": 3,
+    "false_mask_pct": 15.0,
+    "images_without_text": 20,
+    "notext_false_mask": 3,
+    "notext_false_mask_pct": 15.0,
+    "area_outside_pct": 0.0
+   },
+   "composition": {
+    "images": 20,
+    "frames": 1282,
+    "text_boxes": 0,
+    "images_with_text": 0,
+    "derived": 20,
+    "multiframe": 20
+   },
+   "in_sets": [
+    "midib"
+   ]
+  },
   "MG": {
-   "name": "Mammography",
+   "name": "Mammography (2D)",
    "old": {
     "text_boxes": 6,
     "found": 5,
     "removed": 1,
     "found_pct": 83.33,
     "removed_pct": 16.67,
-    "images": 32,
+    "images": 12,
     "images_with_text": 4,
     "images_clean": 0,
     "clean_pct": 0.0,
     "images_false_mask": 12,
-    "false_mask_pct": 37.5,
-    "images_without_text": 28,
+    "false_mask_pct": 100.0,
+    "images_without_text": 8,
     "notext_false_mask": 8,
-    "notext_false_mask_pct": 28.57,
-    "area_outside_pct": 2.08
+    "notext_false_mask_pct": 100.0,
+    "area_outside_pct": 5.55
    },
    "new": {
     "text_boxes": 6,
@@ -1814,24 +2013,24 @@
     "removed": 6,
     "found_pct": 100.0,
     "removed_pct": 100.0,
-    "images": 32,
+    "images": 12,
     "images_with_text": 4,
     "images_clean": 4,
     "clean_pct": 100.0,
-    "images_false_mask": 5,
-    "false_mask_pct": 15.62,
-    "images_without_text": 28,
-    "notext_false_mask": 3,
-    "notext_false_mask_pct": 10.71,
-    "area_outside_pct": 0.16
+    "images_false_mask": 2,
+    "false_mask_pct": 16.67,
+    "images_without_text": 8,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 0.42
    },
    "composition": {
-    "images": 32,
-    "frames": 1294,
+    "images": 12,
+    "frames": 12,
     "text_boxes": 6,
     "images_with_text": 4,
-    "derived": 30,
-    "multiframe": 20
+    "derived": 10,
+    "multiframe": 0
    },
    "in_sets": [
     "midib",

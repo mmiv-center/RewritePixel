@@ -1,0 +1,812 @@
+{
+ "markers": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 140,
+    "found": 139,
+    "removed": 138,
+    "images": 84,
+    "fp_images": 6,
+    "removed_share": 0.9857142857142858,
+    "found_share": 0.9928571428571429,
+    "fp_share": 0.07142857142857142
+   },
+   {
+    "fold": 1,
+    "boxes": 140,
+    "found": 138,
+    "removed": 137,
+    "images": 70,
+    "fp_images": 5,
+    "removed_share": 0.9785714285714285,
+    "found_share": 0.9857142857142858,
+    "fp_share": 0.07142857142857142
+   },
+   {
+    "fold": 2,
+    "boxes": 140,
+    "found": 137,
+    "removed": 130,
+    "images": 72,
+    "fp_images": 6,
+    "removed_share": 0.9285714285714286,
+    "found_share": 0.9785714285714285,
+    "fp_share": 0.08333333333333333
+   },
+   {
+    "fold": 3,
+    "boxes": 140,
+    "found": 140,
+    "removed": 138,
+    "images": 84,
+    "fp_images": 10,
+    "removed_share": 0.9857142857142858,
+    "found_share": 1.0,
+    "fp_share": 0.11904761904761904
+   },
+   {
+    "fold": 4,
+    "boxes": 140,
+    "found": 140,
+    "removed": 139,
+    "images": 77,
+    "fp_images": 6,
+    "removed_share": 0.9928571428571429,
+    "found_share": 1.0,
+    "fp_share": 0.07792207792207792
+   }
+  ],
+  "removed": {
+   "mean": 0.9742857142857143,
+   "sd": 0.026049403612586383,
+   "min": 0.9285714285714286,
+   "max": 0.9928571428571429,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9914285714285714,
+   "sd": 0.009313146293146645,
+   "min": 0.9785714285714285,
+   "max": 1.0,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.08463203463203463,
+   "sd": 0.01987338343054204,
+   "min": 0.07142857142857142,
+   "max": 0.11904761904761904,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 700,
+   "found": 694,
+   "removed": 682,
+   "images": 387,
+   "fp_images": 33,
+   "removed_share": 0.9742857142857143,
+   "found_share": 0.9914285714285714,
+   "fp_share": 0.08527131782945736
+  }
+ },
+ "us": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 3140,
+    "found": 3136,
+    "removed": 3127,
+    "images": 122,
+    "fp_images": 5,
+    "removed_share": 0.9958598726114649,
+    "found_share": 0.9987261146496815,
+    "fp_share": 0.040983606557377046
+   },
+   {
+    "fold": 1,
+    "boxes": 2425,
+    "found": 2423,
+    "removed": 2412,
+    "images": 86,
+    "fp_images": 39,
+    "removed_share": 0.9946391752577319,
+    "found_share": 0.9991752577319588,
+    "fp_share": 0.45348837209302323
+   },
+   {
+    "fold": 2,
+    "boxes": 2134,
+    "found": 2134,
+    "removed": 2106,
+    "images": 122,
+    "fp_images": 75,
+    "removed_share": 0.9868791002811621,
+    "found_share": 1.0,
+    "fp_share": 0.6147540983606558
+   },
+   {
+    "fold": 3,
+    "boxes": 2125,
+    "found": 2125,
+    "removed": 2115,
+    "images": 201,
+    "fp_images": 50,
+    "removed_share": 0.9952941176470588,
+    "found_share": 1.0,
+    "fp_share": 0.24875621890547264
+   },
+   {
+    "fold": 4,
+    "boxes": 2129,
+    "found": 2124,
+    "removed": 2107,
+    "images": 173,
+    "fp_images": 62,
+    "removed_share": 0.9896665100986378,
+    "found_share": 0.9976514795678723,
+    "fp_share": 0.3583815028901734
+   }
+  ],
+  "removed": {
+   "mean": 0.9924677551792112,
+   "sd": 0.00397774710741472,
+   "min": 0.9868791002811621,
+   "max": 0.9958598726114649,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9991105703899025,
+   "sd": 0.0009827393802504859,
+   "min": 0.9976514795678723,
+   "max": 1.0,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.3432727597613404,
+   "sd": 0.21586452995361763,
+   "min": 0.040983606557377046,
+   "max": 0.6147540983606558,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 11953,
+   "found": 11942,
+   "removed": 11867,
+   "images": 704,
+   "fp_images": 231,
+   "removed_share": 0.9928051535179453,
+   "found_share": 0.9990797289383418,
+   "fp_share": 0.328125
+  }
+ },
+ "us2": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 18753,
+    "found": 17685,
+    "removed": 17567,
+    "images": 937,
+    "fp_images": 14,
+    "removed_share": 0.9367567855809737,
+    "found_share": 0.9430491121420572,
+    "fp_share": 0.014941302027748132
+   },
+   {
+    "fold": 1,
+    "boxes": 4869,
+    "found": 4868,
+    "removed": 4805,
+    "images": 336,
+    "fp_images": 199,
+    "removed_share": 0.98685561716985,
+    "found_share": 0.9997946190182789,
+    "fp_share": 0.5922619047619048
+   },
+   {
+    "fold": 2,
+    "boxes": 2701,
+    "found": 2700,
+    "removed": 2697,
+    "images": 375,
+    "fp_images": 372,
+    "removed_share": 0.9985190670122177,
+    "found_share": 0.9996297667530544,
+    "fp_share": 0.992
+   },
+   {
+    "fold": 3,
+    "boxes": 1992,
+    "found": 1990,
+    "removed": 1989,
+    "images": 74,
+    "fp_images": 7,
+    "removed_share": 0.9984939759036144,
+    "found_share": 0.998995983935743,
+    "fp_share": 0.0945945945945946
+   },
+   {
+    "fold": 4,
+    "boxes": 1119,
+    "found": 1112,
+    "removed": 1111,
+    "images": 53,
+    "fp_images": 13,
+    "removed_share": 0.9928507596067918,
+    "found_share": 0.9937444146559428,
+    "fp_share": 0.24528301886792453
+   }
+  ],
+  "removed": {
+   "mean": 0.9826952410546895,
+   "sd": 0.026128425462286452,
+   "min": 0.9367567855809737,
+   "max": 0.9985190670122177,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9870427793010152,
+   "sd": 0.02471980702218287,
+   "min": 0.9430491121420572,
+   "max": 0.9997946190182789,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.3878161640504344,
+   "sd": 0.4037841061495595,
+   "min": 0.014941302027748132,
+   "max": 0.992,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 29434,
+   "found": 28355,
+   "removed": 28169,
+   "images": 1775,
+   "fp_images": 605,
+   "removed_share": 0.9570224909968064,
+   "found_share": 0.9633417136644696,
+   "fp_share": 0.3408450704225352
+  }
+ },
+ "kaggle": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 3107,
+    "found": 3087,
+    "removed": 3045,
+    "images": 775,
+    "fp_images": 61,
+    "removed_share": 0.9800450595429675,
+    "found_share": 0.9935629224332153,
+    "fp_share": 0.07870967741935483
+   },
+   {
+    "fold": 1,
+    "boxes": 3199,
+    "found": 3175,
+    "removed": 3120,
+    "images": 794,
+    "fp_images": 157,
+    "removed_share": 0.9753047827446076,
+    "found_share": 0.9924976555173491,
+    "fp_share": 0.1977329974811083
+   },
+   {
+    "fold": 2,
+    "boxes": 3175,
+    "found": 3162,
+    "removed": 3127,
+    "images": 761,
+    "fp_images": 132,
+    "removed_share": 0.9848818897637795,
+    "found_share": 0.9959055118110236,
+    "fp_share": 0.17345597897503284
+   },
+   {
+    "fold": 3,
+    "boxes": 3209,
+    "found": 3197,
+    "removed": 3162,
+    "images": 808,
+    "fp_images": 149,
+    "removed_share": 0.9853536927391711,
+    "found_share": 0.9962605172951076,
+    "fp_share": 0.1844059405940594
+   },
+   {
+    "fold": 4,
+    "boxes": 3214,
+    "found": 3199,
+    "removed": 3163,
+    "images": 809,
+    "fp_images": 143,
+    "removed_share": 0.9841319228375855,
+    "found_share": 0.9953329184816428,
+    "fp_share": 0.17676143386897405
+   }
+  ],
+  "removed": {
+   "mean": 0.9819434695256223,
+   "sd": 0.004264076289172841,
+   "min": 0.9753047827446076,
+   "max": 0.9853536927391711,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9947119051076677,
+   "sd": 0.0016149006714390422,
+   "min": 0.9924976555173491,
+   "max": 0.9962605172951076,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.1622132056677059,
+   "sd": 0.0476053127795053,
+   "min": 0.07870967741935483,
+   "max": 0.1977329974811083,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 15904,
+   "found": 15820,
+   "removed": 15617,
+   "images": 3947,
+   "fp_images": 642,
+   "removed_share": 0.9819542253521126,
+   "found_share": 0.9947183098591549,
+   "fp_share": 0.1626551811502407
+  }
+ },
+ "dental": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 102,
+    "found": 102,
+    "removed": 100,
+    "images": 93,
+    "fp_images": 6,
+    "removed_share": 0.9803921568627451,
+    "found_share": 1.0,
+    "fp_share": 0.06451612903225806
+   },
+   {
+    "fold": 1,
+    "boxes": 99,
+    "found": 99,
+    "removed": 91,
+    "images": 88,
+    "fp_images": 6,
+    "removed_share": 0.9191919191919192,
+    "found_share": 1.0,
+    "fp_share": 0.06818181818181818
+   },
+   {
+    "fold": 2,
+    "boxes": 95,
+    "found": 95,
+    "removed": 89,
+    "images": 88,
+    "fp_images": 5,
+    "removed_share": 0.9368421052631579,
+    "found_share": 1.0,
+    "fp_share": 0.056818181818181816
+   },
+   {
+    "fold": 3,
+    "boxes": 103,
+    "found": 102,
+    "removed": 91,
+    "images": 90,
+    "fp_images": 8,
+    "removed_share": 0.883495145631068,
+    "found_share": 0.9902912621359223,
+    "fp_share": 0.08888888888888889
+   },
+   {
+    "fold": 4,
+    "boxes": 98,
+    "found": 98,
+    "removed": 94,
+    "images": 89,
+    "fp_images": 7,
+    "removed_share": 0.9591836734693877,
+    "found_share": 1.0,
+    "fp_share": 0.07865168539325842
+   }
+  ],
+  "removed": {
+   "mean": 0.9358210000836555,
+   "sd": 0.03724233664675011,
+   "min": 0.883495145631068,
+   "max": 0.9803921568627451,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9980582524271845,
+   "sd": 0.004341879567960755,
+   "min": 0.9902912621359223,
+   "max": 1.0,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.07141134066288107,
+   "sd": 0.012538155045305966,
+   "min": 0.056818181818181816,
+   "max": 0.08888888888888889,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 497,
+   "found": 496,
+   "removed": 465,
+   "images": 448,
+   "fp_images": 32,
+   "removed_share": 0.9356136820925554,
+   "found_share": 0.9979879275653923,
+   "fp_share": 0.07142857142857142
+  }
+ },
+ "xr": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 320,
+    "found": 320,
+    "removed": 318,
+    "images": 218,
+    "fp_images": 17,
+    "removed_share": 0.99375,
+    "found_share": 1.0,
+    "fp_share": 0.0779816513761468
+   },
+   {
+    "fold": 1,
+    "boxes": 319,
+    "found": 319,
+    "removed": 316,
+    "images": 207,
+    "fp_images": 14,
+    "removed_share": 0.9905956112852664,
+    "found_share": 1.0,
+    "fp_share": 0.06763285024154589
+   },
+   {
+    "fold": 2,
+    "boxes": 318,
+    "found": 317,
+    "removed": 313,
+    "images": 210,
+    "fp_images": 19,
+    "removed_share": 0.9842767295597484,
+    "found_share": 0.9968553459119497,
+    "fp_share": 0.09047619047619047
+   },
+   {
+    "fold": 3,
+    "boxes": 318,
+    "found": 315,
+    "removed": 309,
+    "images": 211,
+    "fp_images": 16,
+    "removed_share": 0.9716981132075472,
+    "found_share": 0.9905660377358491,
+    "fp_share": 0.07582938388625593
+   },
+   {
+    "fold": 4,
+    "boxes": 314,
+    "found": 313,
+    "removed": 307,
+    "images": 206,
+    "fp_images": 17,
+    "removed_share": 0.9777070063694268,
+    "found_share": 0.9968152866242038,
+    "fp_share": 0.0825242718446602
+   }
+  ],
+  "removed": {
+   "mean": 0.9836054920843977,
+   "sd": 0.009066437730539062,
+   "min": 0.9716981132075472,
+   "max": 0.99375,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9968473340544005,
+   "sd": 0.003851440633002704,
+   "min": 0.9905660377358491,
+   "max": 1.0,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.07888886956495986,
+   "sd": 0.008431542327837611,
+   "min": 0.06763285024154589,
+   "max": 0.09047619047619047,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 1589,
+   "found": 1584,
+   "removed": 1563,
+   "images": 1052,
+   "fp_images": 83,
+   "removed_share": 0.9836375078665828,
+   "found_share": 0.9968533668974198,
+   "fp_share": 0.07889733840304182
+  }
+ },
+ "liver": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 2865,
+    "found": 2865,
+    "removed": 2865,
+    "images": 483,
+    "fp_images": 0,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.0
+   },
+   {
+    "fold": 1,
+    "boxes": 2824,
+    "found": 2824,
+    "removed": 2824,
+    "images": 459,
+    "fp_images": 0,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.0
+   },
+   {
+    "fold": 2,
+    "boxes": 2829,
+    "found": 2829,
+    "removed": 2797,
+    "images": 473,
+    "fp_images": 4,
+    "removed_share": 0.9886885825379993,
+    "found_share": 1.0,
+    "fp_share": 0.008456659619450317
+   },
+   {
+    "fold": 3,
+    "boxes": 2815,
+    "found": 2815,
+    "removed": 2673,
+    "images": 369,
+    "fp_images": 84,
+    "removed_share": 0.9495559502664298,
+    "found_share": 1.0,
+    "fp_share": 0.22764227642276422
+   },
+   {
+    "fold": 4,
+    "boxes": 2817,
+    "found": 2817,
+    "removed": 2783,
+    "images": 354,
+    "fp_images": 102,
+    "removed_share": 0.9879304224352148,
+    "found_share": 1.0,
+    "fp_share": 0.288135593220339
+   }
+  ],
+  "removed": {
+   "mean": 0.9852349910479288,
+   "sd": 0.020785797881854376,
+   "min": 0.9495559502664298,
+   "max": 1.0,
+   "n": 5
+  },
+  "found": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "min": 1.0,
+   "max": 1.0,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.1048469058525107,
+   "sd": 0.14137739640150038,
+   "min": 0.0,
+   "max": 0.288135593220339,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 14150,
+   "found": 14150,
+   "removed": 13942,
+   "images": 2138,
+   "fp_images": 190,
+   "removed_share": 0.9853003533568905,
+   "found_share": 1.0,
+   "fp_share": 0.08886810102899906
+  }
+ },
+ "midib_s": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 2,
+    "found": 2,
+    "removed": 2,
+    "images": 1500,
+    "fp_images": 30,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.02
+   },
+   {
+    "fold": 1,
+    "boxes": 2,
+    "found": 2,
+    "removed": 2,
+    "images": 1500,
+    "fp_images": 35,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.023333333333333334
+   },
+   {
+    "fold": 2,
+    "boxes": 2,
+    "found": 2,
+    "removed": 2,
+    "images": 1500,
+    "fp_images": 36,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.024
+   },
+   {
+    "fold": 3,
+    "boxes": 2,
+    "found": 2,
+    "removed": 2,
+    "images": 1500,
+    "fp_images": 35,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.023333333333333334
+   },
+   {
+    "fold": 4,
+    "boxes": 2,
+    "found": 2,
+    "removed": 2,
+    "images": 1500,
+    "fp_images": 41,
+    "removed_share": 1.0,
+    "found_share": 1.0,
+    "fp_share": 0.027333333333333334
+   }
+  ],
+  "removed": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "min": 1.0,
+   "max": 1.0,
+   "n": 5
+  },
+  "found": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "min": 1.0,
+   "max": 1.0,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.0236,
+   "sd": 0.0026076809620810596,
+   "min": 0.02,
+   "max": 0.027333333333333334,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 10,
+   "found": 10,
+   "removed": 10,
+   "images": 7500,
+   "fp_images": 177,
+   "removed_share": 1.0,
+   "found_share": 1.0,
+   "fp_share": 0.0236
+  }
+ },
+ "ctmr": {
+  "folds": [
+   {
+    "fold": 0,
+    "boxes": 1710,
+    "found": 1640,
+    "removed": 1575,
+    "images": 585,
+    "fp_images": 75,
+    "removed_share": 0.9210526315789473,
+    "found_share": 0.9590643274853801,
+    "fp_share": 0.1282051282051282
+   },
+   {
+    "fold": 1,
+    "boxes": 1710,
+    "found": 1644,
+    "removed": 1583,
+    "images": 585,
+    "fp_images": 63,
+    "removed_share": 0.9257309941520467,
+    "found_share": 0.9614035087719298,
+    "fp_share": 0.1076923076923077
+   },
+   {
+    "fold": 2,
+    "boxes": 1710,
+    "found": 1648,
+    "removed": 1592,
+    "images": 585,
+    "fp_images": 50,
+    "removed_share": 0.9309941520467836,
+    "found_share": 0.9637426900584796,
+    "fp_share": 0.08547008547008547
+   },
+   {
+    "fold": 3,
+    "boxes": 1710,
+    "found": 1639,
+    "removed": 1587,
+    "images": 585,
+    "fp_images": 81,
+    "removed_share": 0.9280701754385965,
+    "found_share": 0.9584795321637427,
+    "fp_share": 0.13846153846153847
+   },
+   {
+    "fold": 4,
+    "boxes": 1710,
+    "found": 1632,
+    "removed": 1585,
+    "images": 585,
+    "fp_images": 56,
+    "removed_share": 0.9269005847953217,
+    "found_share": 0.9543859649122807,
+    "fp_share": 0.09572649572649573
+   }
+  ],
+  "removed": {
+   "mean": 0.9265497076023391,
+   "sd": 0.0036426693572859533,
+   "min": 0.9210526315789473,
+   "max": 0.9309941520467836,
+   "n": 5
+  },
+  "found": {
+   "mean": 0.9594152046783626,
+   "sd": 0.0034990117664682294,
+   "min": 0.9543859649122807,
+   "max": 0.9637426900584796,
+   "n": 5
+  },
+  "fp": {
+   "mean": 0.11111111111111112,
+   "sd": 0.02205724427446827,
+   "min": 0.08547008547008547,
+   "max": 0.13846153846153847,
+   "n": 5
+  },
+  "pooled": {
+   "boxes": 8550,
+   "found": 8203,
+   "removed": 7922,
+   "images": 2925,
+   "fp_images": 325,
+   "removed_share": 0.9265497076023392,
+   "found_share": 0.9594152046783626,
+   "fp_share": 0.1111111111111111
+  }
+ }
+}

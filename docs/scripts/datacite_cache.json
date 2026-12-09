@@ -1496,5 +1496,576 @@
   "rights": [
    "Creative Commons Attribution 4.0 International"
   ]
+ },
+ "10.7937/k9/tcia.2015.sdnrqxxr": {
+  "title": "Data From BREAST-DIAGNOSIS",
+  "year": 2015,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Bloch",
+    "B. Nicolas"
+   ],
+   [
+    "Jain",
+    "Ashali"
+   ],
+   [
+    "jaffe",
+    "conrade carl"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2016.7o02s9cy": {
+  "title": "Curated Breast Imaging Subset of Digital Database for Screening Mammography (CBIS-DDSM)",
+  "year": 2016,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Sawyer-Lee",
+    "Rebecca"
+   ],
+   [
+    "Gimenez",
+    "Francisco"
+   ],
+   [
+    "Hoogi",
+    "Assaf"
+   ],
+   [
+    "Rubin",
+    "Daniel"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/pcte-6m66": {
+  "title": "Cancer Moonshot Biobank - Acute Myeloid Leukemia (CMB-AML)",
+  "year": 2023,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Cancer Moonshot Biobank",
+    ""
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International",
+   "NIH Controlled Data Access Policy"
+  ]
+ },
+ "10.7937/dx22-8j71": {
+  "title": "Cancer Moonshot Biobank - Invasive Breast Carcinoma Cancer Collection (CMB-BRCA)",
+  "year": 2024,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Cancer Moonshot Biobank",
+    ""
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International"
+  ]
+ },
+ "10.7937/tcia.eqde-4b16": {
+  "title": "The Chinese Mammography Database (CMMD): An online mammography database with biopsy confirmed types for machine diagnosis of breast",
+  "year": 2021,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Cui",
+    "Chunyan"
+   ],
+   [
+    "Li",
+    "Li"
+   ],
+   [
+    "Cai",
+    "Hongmin"
+   ],
+   [
+    "Fan",
+    "Zhihao"
+   ],
+   [
+    "Zhang",
+    "Ling"
+   ],
+   [
+    "Dan",
+    "Tingting"
+   ],
+   [
+    "Li",
+    "Jiao"
+   ],
+   [
+    "Wang",
+    "Jinghua"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International"
+  ]
+ },
+ "10.7937/tcia.2019.b6foe619": {
+  "title": "The Clinical Proteomic Tumor Analysis Consortium Acute Myeloid Leukemia Collection (CPTAC-AML)",
+  "year": 2019,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC)",
+    ""
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International"
+  ]
+ },
+ "10.7937/tcia.2020.rmwvzwix": {
+  "title": "GBM-DSC-MRI-DRO",
+  "year": 2020,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Semmineh",
+    "Natenael B."
+   ],
+   [
+    "Stokes",
+    "Ashley M."
+   ],
+   [
+    "Bell",
+    "Laura C."
+   ],
+   [
+    "Boxerman",
+    "Jerrold L."
+   ],
+   [
+    "Quarles",
+    "C. Chad"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International"
+  ]
+ },
+ "10.7937/tcia.2019.woskq5oo": {
+  "title": "Pelvic Reference Data",
+  "year": 2019,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Yorke",
+    "Afua A."
+   ],
+   [
+    "McDonald",
+    "Gary C."
+   ],
+   [
+    "Solis",
+    "David"
+   ],
+   [
+    "Guerrero",
+    "Thomas"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2016.6046gudv": {
+  "title": "Data From PROSTATE-MRI",
+  "year": 2016,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Choyke",
+    "Peter"
+   ],
+   [
+    "Turkbey",
+    "Baris"
+   ],
+   [
+    "Pinto",
+    "Peter"
+   ],
+   [
+    "Merino",
+    "Maria"
+   ],
+   [
+    "Wood",
+    "Brad"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/tcia.2020.a61ioc1a": {
+  "title": "Prostate MRI and Ultrasound With Pathology and Coordinates of Tracked Biopsy (Prostate-MRI-US-Biopsy)",
+  "year": 2020,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Natarajan",
+    "Shyam"
+   ],
+   [
+    "Priester",
+    "Alan"
+   ],
+   [
+    "Margolis",
+    "Daniel"
+   ],
+   [
+    "Huang",
+    "Jiaoti"
+   ],
+   [
+    "Marks",
+    "Leonard"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International"
+  ]
+ },
+ "10.7937/k9tcia.2017.murs5cl": {
+  "title": "SPIE-AAPM PROSTATEx Challenge Data",
+  "year": 2017,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Litjens",
+    "Geert"
+   ],
+   [
+    "Debats",
+    "Oscar"
+   ],
+   [
+    "Barentsz",
+    "Jelle"
+   ],
+   [
+    "Karssemeijer",
+    "Nico"
+   ],
+   [
+    "Huisman",
+    "Henkjan"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2014.a2n1ixox": {
+  "title": "Variations of dynamic contrast-enhanced magnetic resonance imaging in evaluation of breast cancer therapy response: a multicenter data analysis challenge (QIN Breast DCE-MRI)",
+  "year": 2014,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Huang",
+    "Wei"
+   ],
+   [
+    "Tudorica",
+    "Alina"
+   ],
+   [
+    "Chui",
+    "Stephen"
+   ],
+   [
+    "Kemmer",
+    "Kathleen"
+   ],
+   [
+    "Naik",
+    "Arpana"
+   ],
+   [
+    "Troxell",
+    "Megan"
+   ],
+   [
+    "Oh",
+    "Karen"
+   ],
+   [
+    "Roy",
+    "Nicole"
+   ],
+   [
+    "Afzal",
+    "Aneela"
+   ],
+   [
+    "Holtorf",
+    "Megan"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/m87f-mz83": {
+  "title": "RIDER Pilot",
+  "year": 2023,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Lung Image Database Consortium (LIDC)",
+    ""
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 4.0 International"
+  ]
+ },
+ "10.7937/k9/tcia.2015.7go2gsks": {
+  "title": "A radiomics model from joint FDG-PET and MRI texture features for the prediction of lung metastases in soft-tissue sarcomas of the extremities",
+  "year": 2015,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Vallières",
+    "Martin"
+   ],
+   [
+    "Freeman",
+    "Carolyn R."
+   ],
+   [
+    "Skamene",
+    "Sonia R."
+   ],
+   [
+    "El Naqa",
+    "Issam"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2016.sq4m8yp4": {
+  "title": "The Cancer Genome Atlas Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma Collection (TCGA-CESC)",
+  "year": 2016,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Lucchesi",
+    "Fabiano R."
+   ],
+   [
+    "Aredes",
+    "Natália D."
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2016.yu3rbczn": {
+  "title": "The Cancer Genome Atlas Kidney Chromophobe Collection (TCGA-KICH)",
+  "year": 2016,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Linehan",
+    "Marston W."
+   ],
+   [
+    "Gautam",
+    "Rabindra"
+   ],
+   [
+    "Sadow",
+    "Cheryl A."
+   ],
+   [
+    "Levine",
+    "Seth"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2016.acwogbef": {
+  "title": "The Cancer Genome Atlas Cervical Kidney Renal Papillary Cell Carcinoma Collection (TCGA-KIRP)",
+  "year": 2016,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Linehan",
+    "Marston"
+   ],
+   [
+    "Gautam",
+    "Rabindra"
+   ],
+   [
+    "Kirk",
+    "Shanah"
+   ],
+   [
+    "Lee",
+    "Yueh"
+   ],
+   [
+    "Roche",
+    "Charles"
+   ],
+   [
+    "Bonaccio",
+    "Ermelinda"
+   ],
+   [
+    "Filippini",
+    "Joe"
+   ],
+   [
+    "Rieger-Christ",
+    "Kimberly"
+   ],
+   [
+    "Lemmerman",
+    "John"
+   ],
+   [
+    "Jarosz",
+    "Rose"
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/k9/tcia.2016.ndo1mdfq": {
+  "title": "The Cancer Genome Atlas Ovarian Cancer Collection (TCGA-OV)",
+  "year": 2016,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Holback",
+    "Chandra"
+   ],
+   [
+    "Jarosz",
+    "Rose"
+   ],
+   [
+    "Prior",
+    "Fred"
+   ],
+   [
+    "Mutch",
+    "David G."
+   ],
+   [
+    "Bhosale",
+    "Priya"
+   ],
+   [
+    "Garcia",
+    "Kimberly"
+   ],
+   [
+    "Lee",
+    "Yueh"
+   ],
+   [
+    "Kirk",
+    "Shanah"
+   ],
+   [
+    "Sadow",
+    "Cheryl A."
+   ],
+   [
+    "Levine",
+    "Seth"
+   ],
+   [
+    "Sala",
+    "Evis"
+   ],
+   [
+    "Elnajjar",
+    "Pierre"
+   ],
+   [
+    "Morgan",
+    "Tara"
+   ],
+   [
+    "Erickson",
+    "Bradley J."
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
+ },
+ "10.7937/tcia.2019.ho23nxaw": {
+  "title": "Data from THE VICTRE TRIAL: OPEN-SOURCE, IN-SILICO CLINICAL TRIAL FOR EVALUATING DIGITAL BREAST TOMOSYNTHESIS (VICTRE)",
+  "year": 2019,
+  "publisher": "The Cancer Imaging Archive",
+  "creators": [
+   [
+    "Badano",
+    "Aldo"
+   ],
+   [
+    "Graff",
+    "Christian G."
+   ],
+   [
+    "Badal",
+    "Andreu"
+   ],
+   [
+    "Sharma",
+    "Diksha"
+   ],
+   [
+    "Zeng",
+    "Rongping"
+   ],
+   [
+    "Samuelson",
+    "Frank W."
+   ],
+   [
+    "Glick",
+    "Stephen"
+   ],
+   [
+    "Myers",
+    "Kyle J."
+   ]
+  ],
+  "rights": [
+   "Creative Commons Attribution 3.0 Unported"
+  ]
  }
 }

@@ -1,0 +1,1216 @@
+{
+ "run": "v13_v6s",
+ "base_model": "PP-OCRv6_small_det_onnx",
+ "epochs": 20,
+ "iters_per_epoch": 1000,
+ "batch": 16,
+ "samples_drawn": 320000,
+ "crop": 640,
+ "negative_share": 0.15,
+ "val_share": 0.05,
+ "frames": 15952,
+ "frames_text_sets": 15038,
+ "frames_negatives": 914,
+ "files": 13385,
+ "text_boxes": 232253,
+ "text_boxes_synthetic": 179113,
+ "text_boxes_real": 53140,
+ "ignore_regions": 14999,
+ "backgrounds": {
+  "real": 10378,
+  "phantom": 674,
+  "page": 567,
+  "screen": 566,
+  "rendering": 1200
+ },
+ "sets": [
+  {
+   "id": "gen",
+   "name": "Generated text",
+   "kind": "synthetic",
+   "description": "Text drawn into medical images, screen captures and report pages: about 60 fonts, sizes, colours, outlines and shadows, single lines and blocks at typical overlay positions.",
+   "weight": 1.0,
+   "files": 4003,
+   "frames": 4003,
+   "frames_with_text": 4003,
+   "text_boxes": 132481,
+   "frames_without_text": 0,
+   "sample_share": 16.42,
+   "backgrounds": {
+    "real": 2391,
+    "phantom": 479,
+    "page": 567,
+    "screen": 566
+   },
+   "modalities": {
+    "OT": {
+     "frames": 1234,
+     "text_boxes": 73467,
+     "files": 1234
+    },
+    "DX": {
+     "frames": 676,
+     "text_boxes": 17423,
+     "files": 676
+    },
+    "MR": {
+     "frames": 519,
+     "text_boxes": 8582,
+     "files": 519
+    },
+    "CT": {
+     "frames": 510,
+     "text_boxes": 10143,
+     "files": 510
+    },
+    "PT": {
+     "frames": 407,
+     "text_boxes": 6997,
+     "files": 407
+    },
+    "MG": {
+     "frames": 193,
+     "text_boxes": 4768,
+     "files": 193
+    },
+    "CR": {
+     "frames": 183,
+     "text_boxes": 4805,
+     "files": 183
+    },
+    "XA": {
+     "frames": 114,
+     "text_boxes": 2917,
+     "files": 114
+    },
+    "NM": {
+     "frames": 57,
+     "text_boxes": 1428,
+     "files": 57
+    },
+    "CTPT": {
+     "frames": 54,
+     "text_boxes": 754,
+     "files": 54
+    },
+    "RF": {
+     "frames": 37,
+     "text_boxes": 759,
+     "files": 37
+    },
+    "OP": {
+     "frames": 19,
+     "text_boxes": 438,
+     "files": 19
+    }
+   }
+  },
+  {
+   "id": "tilt",
+   "name": "Generated text, rotated and mirrored",
+   "kind": "synthetic",
+   "description": "As the generated text, with lines rotated by any angle and mirrored, like lead markers and labels on rotated radiographs.",
+   "weight": 1.5,
+   "files": 1125,
+   "frames": 1125,
+   "frames_with_text": 1125,
+   "text_boxes": 23154,
+   "frames_without_text": 0,
+   "sample_share": 6.92,
+   "backgrounds": {
+    "real": 930,
+    "phantom": 195
+   },
+   "modalities": {
+    "DX": {
+     "frames": 276,
+     "text_boxes": 6623,
+     "files": 276
+    },
+    "CT": {
+     "frames": 202,
+     "text_boxes": 4111,
+     "files": 202
+    },
+    "MR": {
+     "frames": 190,
+     "text_boxes": 3107,
+     "files": 190
+    },
+    "PT": {
+     "frames": 154,
+     "text_boxes": 2691,
+     "files": 154
+    },
+    "MG": {
+     "frames": 93,
+     "text_boxes": 2224,
+     "files": 93
+    },
+    "CR": {
+     "frames": 65,
+     "text_boxes": 1473,
+     "files": 65
+    },
+    "XA": {
+     "frames": 39,
+     "text_boxes": 851,
+     "files": 39
+    },
+    "OT": {
+     "frames": 35,
+     "text_boxes": 705,
+     "files": 35
+    },
+    "NM": {
+     "frames": 25,
+     "text_boxes": 582,
+     "files": 25
+    },
+    "CTPT": {
+     "frames": 22,
+     "text_boxes": 278,
+     "files": 22
+    },
+    "RF": {
+     "frames": 19,
+     "text_boxes": 405,
+     "files": 19
+    },
+    "OP": {
+     "frames": 5,
+     "text_boxes": 104,
+     "files": 5
+    }
+   }
+  },
+  {
+   "id": "markers",
+   "name": "X-ray lead markers and initials",
+   "kind": "real",
+   "description": "Lead markers, technologist initials and positioning text on radiographs, mammograms and angiograms, reviewed by hand on contact sheets.",
+   "weight": 2.0,
+   "files": 274,
+   "frames": 274,
+   "frames_with_text": 274,
+   "text_boxes": 500,
+   "frames_without_text": 0,
+   "sample_share": 2.25,
+   "backgrounds": {
+    "real": 274
+   },
+   "modalities": {
+    "DX": {
+     "frames": 167,
+     "text_boxes": 248,
+     "files": 167
+    },
+    "CR": {
+     "frames": 79,
+     "text_boxes": 181,
+     "files": 79
+    },
+    "MG": {
+     "frames": 17,
+     "text_boxes": 25,
+     "files": 17
+    },
+    "XA": {
+     "frames": 9,
+     "text_boxes": 15,
+     "files": 9
+    },
+    "NM": {
+     "frames": 2,
+     "text_boxes": 31,
+     "files": 2
+    }
+   }
+  },
+  {
+   "id": "nq",
+   "name": "Report pages",
+   "kind": "real",
+   "description": "Five report pages of a brain-MRI volumetry product, at 30 to 80 % of their size; labels from the detections at full size.",
+   "weight": 8.0,
+   "files": 24,
+   "frames": 24,
+   "frames_with_text": 24,
+   "text_boxes": 4445,
+   "frames_without_text": 0,
+   "sample_share": 0.79,
+   "backgrounds": {
+    "real": 24
+   },
+   "modalities": {
+    "OT": {
+     "frames": 24,
+     "text_boxes": 4445,
+     "files": 24
+    }
+   }
+  },
+  {
+   "id": "colour",
+   "name": "Colour renderings and viewer graphics",
+   "kind": "synthetic",
+   "description": "Colour volume renderings of procedural 3D phantoms (CBCT-, angiography- and torso-like) and gray images as RGB, with viewer graphics (arrows, rulers, crosshairs, ROI shapes) that are not text; text drawn in viewer colours; 20 % without text.",
+   "weight": 1.5,
+   "files": 1419,
+   "frames": 1419,
+   "frames_with_text": 1131,
+   "text_boxes": 23478,
+   "frames_without_text": 288,
+   "sample_share": 8.73,
+   "backgrounds": {
+    "rendering": 1200,
+    "real": 219
+   },
+   "modalities": {
+    "OT": {
+     "frames": 912,
+     "text_boxes": 19658,
+     "files": 912
+    },
+    "CT": {
+     "frames": 354,
+     "text_boxes": 1268,
+     "files": 354
+    },
+    "MR": {
+     "frames": 81,
+     "text_boxes": 1278,
+     "files": 81
+    },
+    "PT": {
+     "frames": 72,
+     "text_boxes": 1274,
+     "files": 72
+    }
+   }
+  },
+  {
+   "id": "us",
+   "name": "Ultrasound, set 1",
+   "kind": "real",
+   "description": "Ultrasound overlays of five vendors (training series).",
+   "weight": 8.0,
+   "files": 313,
+   "frames": 313,
+   "frames_with_text": 313,
+   "text_boxes": 5791,
+   "frames_without_text": 0,
+   "sample_share": 10.27,
+   "backgrounds": {
+    "real": 313
+   },
+   "modalities": {
+    "US": {
+     "frames": 313,
+     "text_boxes": 5791,
+     "files": 313
+    }
+   }
+  },
+  {
+   "id": "us2",
+   "name": "Ultrasound, set 2",
+   "kind": "real",
+   "description": "Echocardiography, Doppler and gynaecological cine loops (training series; subsampled frames).",
+   "weight": 3.0,
+   "files": 304,
+   "frames": 1269,
+   "frames_with_text": 1269,
+   "text_boxes": 18988,
+   "frames_without_text": 0,
+   "sample_share": 15.62,
+   "backgrounds": {
+    "real": 304
+   },
+   "modalities": {
+    "US": {
+     "frames": 1269,
+     "text_boxes": 18988,
+     "files": 304
+    }
+   }
+  },
+  {
+   "id": "kaggle",
+   "name": "Endoscopy and ultrasound (Kaggle)",
+   "kind": "real",
+   "description": "Colonoscopy and capsule endoscopy overlays, breast and fetal ultrasound (training images).",
+   "weight": 0.5,
+   "files": 3834,
+   "frames": 3834,
+   "frames_with_text": 2817,
+   "text_boxes": 11374,
+   "frames_without_text": 1017,
+   "sample_share": 7.86,
+   "backgrounds": {
+    "real": 3834
+   },
+   "modalities": {
+    "ES": {
+     "frames": 2478,
+     "text_boxes": 9478,
+     "files": 2478
+    },
+    "US": {
+     "frames": 1356,
+     "text_boxes": 1896,
+     "files": 1356
+    }
+   }
+  },
+  {
+   "id": "dental",
+   "name": "Dental panoramic radiographs (Kaggle)",
+   "kind": "real",
+   "description": "Left/right markers and labels on dental panoramic radiographs (training images).",
+   "weight": 2.0,
+   "files": 358,
+   "frames": 358,
+   "frames_with_text": 325,
+   "text_boxes": 365,
+   "frames_without_text": 33,
+   "sample_share": 2.94,
+   "backgrounds": {
+    "real": 358
+   },
+   "modalities": {
+    "PX": {
+     "frames": 358,
+     "text_boxes": 365,
+     "files": 358
+    }
+   }
+  },
+  {
+   "id": "xr",
+   "name": "Radiographs (IDC)",
+   "kind": "real",
+   "description": "Lead markers, initials and labels on CR and DX chest radiographs (training series).",
+   "weight": 2.0,
+   "files": 797,
+   "frames": 797,
+   "frames_with_text": 744,
+   "text_boxes": 1115,
+   "frames_without_text": 53,
+   "sample_share": 6.54,
+   "backgrounds": {
+    "real": 797
+   },
+   "modalities": {
+    "DX": {
+     "frames": 503,
+     "text_boxes": 561,
+     "files": 503
+    },
+    "CR": {
+     "frames": 294,
+     "text_boxes": 554,
+     "files": 294
+    }
+   }
+  },
+  {
+   "id": "liver",
+   "name": "Liver ultrasound cine loops (IDC)",
+   "kind": "real",
+   "description": "Contrast-enhanced liver ultrasound cine loops (training series).",
+   "weight": 1.0,
+   "files": 22,
+   "frames": 1622,
+   "frames_with_text": 1622,
+   "text_boxes": 10562,
+   "frames_without_text": 0,
+   "sample_share": 6.65,
+   "backgrounds": {
+    "real": 22
+   },
+   "modalities": {
+    "US": {
+     "frames": 1622,
+     "text_boxes": 10562,
+     "files": 22
+    }
+   }
+  },
+  {
+   "id": "neg",
+   "name": "Images without text",
+   "kind": "negative",
+   "description": "CT, MR, PET, mammography, nuclear medicine and radiographs without burned-in text (ultrasound left out), sampled at a fixed share of every batch.",
+   "weight": null,
+   "files": 912,
+   "frames": 914,
+   "frames_with_text": 0,
+   "text_boxes": 0,
+   "frames_without_text": 914,
+   "sample_share": 15.0,
+   "backgrounds": {
+    "real": 912
+   },
+   "modalities": {
+    "MR": {
+     "frames": 238,
+     "text_boxes": 0,
+     "files": 238
+    },
+    "PT": {
+     "frames": 233,
+     "text_boxes": 0,
+     "files": 233
+    },
+    "CT": {
+     "frames": 225,
+     "text_boxes": 0,
+     "files": 225
+    },
+    "MG": {
+     "frames": 87,
+     "text_boxes": 0,
+     "files": 87
+    },
+    "CTPT": {
+     "frames": 40,
+     "text_boxes": 0,
+     "files": 40
+    },
+    "NM": {
+     "frames": 29,
+     "text_boxes": 0,
+     "files": 27
+    },
+    "DX": {
+     "frames": 19,
+     "text_boxes": 0,
+     "files": 19
+    },
+    "XA": {
+     "frames": 18,
+     "text_boxes": 0,
+     "files": 18
+    },
+    "CR": {
+     "frames": 12,
+     "text_boxes": 0,
+     "files": 12
+    },
+    "RF": {
+     "frames": 9,
+     "text_boxes": 0,
+     "files": 9
+    },
+    "OP": {
+     "frames": 4,
+     "text_boxes": 0,
+     "files": 4
+    }
+   }
+  }
+ ],
+ "test_overlap": {
+  "midib": {
+   "images": 23899,
+   "same_image": 0,
+   "same_image_text_target": 0,
+   "same_series_other_image": 0,
+   "via": {}
+  },
+  "markers": {
+   "images": 103,
+   "same_image": 93,
+   "same_image_text_target": 43,
+   "same_series_other_image": 5,
+   "via": {
+    "gen+xr": 20,
+    "gen+tilt": 26,
+    "gen": 17,
+    "tilt+xr": 7,
+    "tilt": 6,
+    "gen+tilt+xr": 14,
+    "xr": 3
+   },
+   "notrain_images": 10
+  },
+  "idc6": {
+   "images": 292,
+   "same_image": 65,
+   "same_image_text_target": 52,
+   "same_series_other_image": 17,
+   "via": {
+    "gen+markers": 9,
+    "markers+tilt": 2,
+    "gen+markers+tilt": 10,
+    "markers": 18,
+    "gen+tilt": 16,
+    "gen": 6,
+    "tilt": 4
+   },
+   "notrain_images": 227
+  },
+  "us": {
+   "images": 200,
+   "same_image": 0,
+   "same_image_text_target": 0,
+   "same_series_other_image": 0,
+   "via": {}
+  },
+  "us2": {
+   "images": 122,
+   "same_image": 0,
+   "same_image_text_target": 0,
+   "same_series_other_image": 22,
+   "via": {}
+  },
+  "kaggle": {
+   "images": 1508,
+   "same_image": 0,
+   "same_image_text_target": 0,
+   "same_series_other_image": 0,
+   "via": {}
+  },
+  "ctmr": {
+   "images": 585,
+   "same_image": 0,
+   "same_image_text_target": 0,
+   "same_series_other_image": 0,
+   "via": {}
+  }
+ },
+ "by_modality": {
+  "US": {
+   "frames": 4560,
+   "files": 1995,
+   "text_boxes_real": 37237,
+   "frames_with_text": 4052,
+   "frames_without_text": 508,
+   "frames_real": 4560
+  },
+  "ES": {
+   "frames": 2478,
+   "files": 2478,
+   "text_boxes_real": 9478,
+   "frames_with_text": 1969,
+   "frames_without_text": 509,
+   "frames_real": 2478
+  },
+  "OT": {
+   "frames": 2205,
+   "files": 2205,
+   "text_boxes_synthetic": 93830,
+   "frames_with_text": 2205,
+   "frames_without_text": 0,
+   "frames_synthetic": 2181,
+   "text_boxes_real": 4445,
+   "frames_real": 24
+  },
+  "DX": {
+   "frames": 1641,
+   "files": 1641,
+   "text_boxes_synthetic": 24046,
+   "frames_with_text": 1574,
+   "frames_without_text": 67,
+   "frames_synthetic": 952,
+   "text_boxes_real": 809,
+   "frames_real": 670,
+   "frames_negative": 19
+  },
+  "CT": {
+   "frames": 1291,
+   "files": 1291,
+   "text_boxes_synthetic": 15522,
+   "frames_with_text": 778,
+   "frames_without_text": 513,
+   "frames_synthetic": 1066,
+   "text_boxes_real": 0,
+   "frames_negative": 225
+  },
+  "MR": {
+   "frames": 1028,
+   "files": 1028,
+   "text_boxes_synthetic": 12967,
+   "frames_with_text": 790,
+   "frames_without_text": 238,
+   "frames_synthetic": 790,
+   "text_boxes_real": 0,
+   "frames_negative": 238
+  },
+  "PT": {
+   "frames": 866,
+   "files": 866,
+   "text_boxes_synthetic": 10962,
+   "frames_with_text": 633,
+   "frames_without_text": 233,
+   "frames_synthetic": 633,
+   "text_boxes_real": 0,
+   "frames_negative": 233
+  },
+  "CR": {
+   "frames": 633,
+   "files": 633,
+   "text_boxes_synthetic": 6278,
+   "frames_with_text": 616,
+   "frames_without_text": 17,
+   "frames_synthetic": 248,
+   "text_boxes_real": 735,
+   "frames_real": 373,
+   "frames_negative": 12
+  },
+  "MG": {
+   "frames": 390,
+   "files": 390,
+   "text_boxes_synthetic": 6992,
+   "frames_with_text": 303,
+   "frames_without_text": 87,
+   "frames_synthetic": 286,
+   "text_boxes_real": 25,
+   "frames_real": 17,
+   "frames_negative": 87
+  },
+  "PX": {
+   "frames": 358,
+   "files": 358,
+   "text_boxes_real": 365,
+   "frames_with_text": 325,
+   "frames_without_text": 33,
+   "frames_real": 358
+  },
+  "XA": {
+   "frames": 180,
+   "files": 180,
+   "text_boxes_synthetic": 3768,
+   "frames_with_text": 162,
+   "frames_without_text": 18,
+   "frames_synthetic": 153,
+   "text_boxes_real": 15,
+   "frames_real": 9,
+   "frames_negative": 18
+  },
+  "CTPT": {
+   "frames": 116,
+   "files": 116,
+   "text_boxes_synthetic": 1032,
+   "frames_with_text": 76,
+   "frames_without_text": 40,
+   "frames_synthetic": 76,
+   "text_boxes_real": 0,
+   "frames_negative": 40
+  },
+  "NM": {
+   "frames": 113,
+   "files": 111,
+   "text_boxes_synthetic": 2010,
+   "frames_with_text": 84,
+   "frames_without_text": 29,
+   "frames_synthetic": 82,
+   "text_boxes_real": 31,
+   "frames_real": 2,
+   "frames_negative": 29
+  },
+  "RF": {
+   "frames": 65,
+   "files": 65,
+   "text_boxes_synthetic": 1164,
+   "frames_with_text": 56,
+   "frames_without_text": 9,
+   "frames_synthetic": 56,
+   "text_boxes_real": 0,
+   "frames_negative": 9
+  },
+  "OP": {
+   "frames": 28,
+   "files": 28,
+   "text_boxes_synthetic": 542,
+   "frames_with_text": 24,
+   "frames_without_text": 4,
+   "frames_synthetic": 24,
+   "text_boxes_real": 0,
+   "frames_negative": 4
+  }
+ },
+ "sources": {
+  "idc_version": "v24",
+  "collections": [
+   {
+    "id": "acrin_nsclc_fdg_pet",
+    "name": "ACRIN-NSCLC-FDG-PET",
+    "doi": "10.7937/tcia.2019.30ilqfcl",
+    "licence": "CC BY 3.0",
+    "reference": "Kinahan P, Muzi M, Bialecki B, et al. Positron Emission Tomography Pre- and Post-treatment Assessment for Locally Advanced Nonsmall Cell Lung Carcinoma (ACRIN 6668). The Cancer Imaging Archive; 2019.",
+    "images": 9,
+    "series": 9,
+    "via": {
+     "idc": 9
+    }
+   },
+   {
+    "id": "b_mode_and_ceus_liver",
+    "name": "B-mode-and-CEUS-Liver",
+    "doi": "10.7937/tcia.2021.v4z7-tc39",
+    "licence": "CC BY 4.0",
+    "reference": "Eisenbrey J, Lyshchik A, Wessner C. Ultrasound data of a variety of liver masses. The Cancer Imaging Archive; 2021.",
+    "images": 22,
+    "series": 22,
+    "via": {
+     "idc": 22
+    }
+   },
+   {
+    "id": "breast_diagnosis",
+    "name": "BREAST-DIAGNOSIS",
+    "doi": "10.7937/k9/tcia.2015.sdnrqxxr",
+    "licence": "CC BY 3.0",
+    "reference": "Bloch BN, Jain A, jaffe cc. Data From BREAST-DIAGNOSIS. The Cancer Imaging Archive; 2015.",
+    "images": 7,
+    "series": 7,
+    "via": {
+     "hackathon": 7
+    }
+   },
+   {
+    "id": "cbis_ddsm",
+    "name": "CBIS-DDSM",
+    "doi": "10.7937/k9/tcia.2016.7o02s9cy",
+    "licence": "CC BY 3.0",
+    "reference": "Sawyer-Lee R, Gimenez F, Hoogi A, et al. Curated Breast Imaging Subset of Digital Database for Screening Mammography (CBIS-DDSM). The Cancer Imaging Archive; 2016.",
+    "images": 23,
+    "series": 14,
+    "via": {
+     "idc": 23
+    }
+   },
+   {
+    "id": "cmb_aml",
+    "name": "CMB-AML",
+    "doi": "10.7937/pcte-6m66",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Acute Myeloid Leukemia (CMB-AML). The Cancer Imaging Archive; 2023.",
+    "images": 8,
+    "series": 6,
+    "via": {
+     "idc": 8
+    }
+   },
+   {
+    "id": "cmb_brca",
+    "name": "CMB-BRCA",
+    "doi": "10.7937/dx22-8j71",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Invasive Breast Carcinoma Cancer Collection (CMB-BRCA). The Cancer Imaging Archive; 2024.",
+    "images": 19,
+    "series": 5,
+    "via": {
+     "idc": 19
+    }
+   },
+   {
+    "id": "cmb_crc",
+    "name": "CMB-CRC",
+    "doi": "10.7937/djg7-gz87",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Colorectal Cancer Collection (CMB-CRC). The Cancer Imaging Archive; 2022.",
+    "images": 216,
+    "series": 16,
+    "via": {
+     "idc": 216
+    }
+   },
+   {
+    "id": "cmb_lca",
+    "name": "CMB-LCA",
+    "doi": "10.7937/3cx3-s132",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Lung Cancer Collection (CMB-LCA). The Cancer Imaging Archive; 2022.",
+    "images": 19,
+    "series": 10,
+    "via": {
+     "idc": 19
+    }
+   },
+   {
+    "id": "cmb_mel",
+    "name": "CMB-MEL",
+    "doi": "10.7937/gwsp-wh72",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Melanoma Collection (CMB-MEL). The Cancer Imaging Archive; 2022.",
+    "images": 45,
+    "series": 3,
+    "via": {
+     "idc": 45
+    }
+   },
+   {
+    "id": "cmb_mml",
+    "name": "CMB-MML",
+    "doi": "10.7937/szkb-sw39",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Multiple Myeloma Collection (CMB-MML). The Cancer Imaging Archive; 2022.",
+    "images": 23,
+    "series": 20,
+    "via": {
+     "idc": 23
+    }
+   },
+   {
+    "id": "cmb_pca",
+    "name": "CMB-PCA",
+    "doi": "10.7937/25t7-6y12",
+    "licence": "CC BY 4.0",
+    "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Prostate Cancer Collection (CMB-PCA). The Cancer Imaging Archive; 2022.",
+    "images": 9,
+    "series": 2,
+    "via": {
+     "idc": 9
+    }
+   },
+   {
+    "id": "cmmd",
+    "name": "CMMD",
+    "doi": "10.7937/tcia.eqde-4b16",
+    "licence": "CC BY 4.0",
+    "reference": "Cui C, Li L, Cai H, et al. The Chinese Mammography Database (CMMD): An online mammography database with biopsy confirmed types for machine diagnosis of breast. The Cancer Imaging Archive; 2021.",
+    "images": 52,
+    "series": 19,
+    "via": {
+     "idc": 52
+    }
+   },
+   {
+    "id": "covid_19_ar",
+    "name": "COVID-19-AR",
+    "doi": "10.7937/tcia.2020.py71-5978",
+    "licence": "CC BY 4.0",
+    "reference": "Desai S, Baghal A, Wongsurawat T, et al. Chest Imaging with Clinical and Genomic Correlates Representing a Rural COVID-19 Positive Population. The Cancer Imaging Archive; 2020.",
+    "images": 75,
+    "series": 75,
+    "via": {
+     "idc": 75
+    }
+   },
+   {
+    "id": "covid_19_ny_sbu",
+    "name": "COVID-19-NY-SBU",
+    "doi": "10.7937/tcia.bbag-2923",
+    "licence": "CC BY 4.0",
+    "reference": "Saltz J, Saltz M, Prasanna P, et al. Stony Brook University COVID-19 Positive Cases. The Cancer Imaging Archive; 2021.",
+    "images": 391,
+    "series": 378,
+    "via": {
+     "idc": 391
+    }
+   },
+   {
+    "id": "cptac_aml",
+    "name": "CPTAC-AML",
+    "doi": "10.7937/tcia.2019.b6foe619",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Acute Myeloid Leukemia Collection (CPTAC-AML). The Cancer Imaging Archive; 2019.",
+    "images": 175,
+    "series": 2,
+    "via": {
+     "idc": 175
+    }
+   },
+   {
+    "id": "cptac_pda",
+    "name": "CPTAC-PDA",
+    "doi": "10.7937/k9/tcia.2018.sc20fo18",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA). The Cancer Imaging Archive; 2018.",
+    "images": 83,
+    "series": 2,
+    "via": {
+     "idc": 83
+    }
+   },
+   {
+    "id": "cptac_ucec",
+    "name": "CPTAC-UCEC",
+    "doi": "10.7937/k9/tcia.2018.3r3juisw",
+    "licence": "CC BY 4.0",
+    "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Uterine Corpus Endometrial Carcinoma Collection (CPTAC-UCEC). The Cancer Imaging Archive; 2019.",
+    "images": 87,
+    "series": 2,
+    "via": {
+     "idc": 87
+    }
+   },
+   {
+    "id": "gbm_dsc_mri_dro",
+    "name": "GBM-DSC-MRI-DRO",
+    "doi": "10.7937/tcia.2020.rmwvzwix",
+    "licence": "CC BY 4.0",
+    "reference": "Semmineh NB, Stokes AM, Bell LC, et al. GBM-DSC-MRI-DRO. The Cancer Imaging Archive; 2020.",
+    "images": 9,
+    "series": 9,
+    "via": {
+     "t7": 9
+    }
+   },
+   {
+    "id": "lidc_idri",
+    "name": "LIDC-IDRI",
+    "doi": "10.7937/k9/tcia.2015.lo9ql9sx",
+    "licence": "CC BY 3.0",
+    "reference": "Armato III SG, McLennan G, Bidaut L, et al. Data From LIDC-IDRI. The Cancer Imaging Archive; 2015.",
+    "images": 848,
+    "series": 412,
+    "via": {
+     "t7": 447,
+     "hackathon": 1,
+     "idc": 400
+    }
+   },
+   {
+    "id": "midrc_ricord_1c",
+    "name": "MIDRC-RICORD-1C",
+    "doi": "10.7937/91ah-v663",
+    "licence": "CC BY-NC 4.0",
+    "reference": "Tsai E, Simpson S, Lungren MP, et al. Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID Radiology Database (RICORD) Release 1c - Chest x-ray, Covid+ (MIDRC-RICORD-1C). The Cancer Imaging Archive; 2021.",
+    "images": 26,
+    "series": 25,
+    "via": {
+     "idc": 26
+    }
+   },
+   {
+    "id": "pelvic_reference_data",
+    "name": "Pelvic-Reference-Data",
+    "doi": "10.7937/tcia.2019.woskq5oo",
+    "licence": "CC BY 3.0",
+    "reference": "Yorke AA, McDonald GC, Solis D, et al. Pelvic Reference Data. The Cancer Imaging Archive; 2019.",
+    "images": 35,
+    "series": 35,
+    "via": {
+     "t7": 35
+    }
+   },
+   {
+    "id": "prostate_mri",
+    "name": "PROSTATE-MRI",
+    "doi": "10.7937/k9/tcia.2016.6046gudv",
+    "licence": "CC BY 3.0",
+    "reference": "Choyke P, Turkbey B, Pinto P, et al. Data From PROSTATE-MRI. The Cancer Imaging Archive; 2016.",
+    "images": 1,
+    "series": 1,
+    "via": {
+     "t7": 1
+    }
+   },
+   {
+    "id": "prostate_mri_us_biopsy",
+    "name": "Prostate-MRI-US-Biopsy",
+    "doi": "10.7937/tcia.2020.a61ioc1a",
+    "licence": "CC BY 4.0",
+    "reference": "Natarajan S, Priester A, Margolis D, et al. Prostate MRI and Ultrasound With Pathology and Coordinates of Tracked Biopsy (Prostate-MRI-US-Biopsy). The Cancer Imaging Archive; 2020.",
+    "images": 63,
+    "series": 63,
+    "via": {
+     "t7": 63
+    }
+   },
+   {
+    "id": "prostatex",
+    "name": "PROSTATEx",
+    "doi": "10.7937/k9tcia.2017.murs5cl",
+    "licence": "CC BY 3.0",
+    "reference": "Litjens G, Debats O, Barentsz J, et al. SPIE-AAPM PROSTATEx Challenge Data. The Cancer Imaging Archive; 2017.",
+    "images": 254,
+    "series": 254,
+    "via": {
+     "t7": 254
+    }
+   },
+   {
+    "id": "qin_breast_dce_mri",
+    "name": "QIN Breast DCE-MRI",
+    "doi": "10.7937/k9/tcia.2014.a2n1ixox",
+    "licence": "CC BY 3.0",
+    "reference": "Huang W, Tudorica A, Chui S, et al. Variations of dynamic contrast-enhanced magnetic resonance imaging in evaluation of breast cancer therapy response: a multicenter data analysis challenge (QIN Breast DCE-MRI). The Cancer Imaging Archive; 2014.",
+    "images": 7,
+    "series": 7,
+    "via": {
+     "t7": 7
+    }
+   },
+   {
+    "id": "rider_pilot",
+    "name": "RIDER Pilot",
+    "doi": "10.7937/m87f-mz83",
+    "licence": "CC BY 4.0",
+    "reference": "Lung Image Database Consortium (LIDC). RIDER Pilot. The Cancer Imaging Archive; 2023.",
+    "images": 6,
+    "series": 3,
+    "via": {
+     "idc": 6
+    }
+   },
+   {
+    "id": "soft_tissue_sarcoma",
+    "name": "Soft-tissue-Sarcoma",
+    "doi": "10.7937/k9/tcia.2015.7go2gsks",
+    "licence": "CC BY 3.0",
+    "reference": "Vallières M, Freeman CR, Skamene SR, et al. A radiomics model from joint FDG-PET and MRI texture features for the prediction of lung metastases in soft-tissue sarcomas of the extremities. The Cancer Imaging Archive; 2015.",
+    "images": 3,
+    "series": 3,
+    "via": {
+     "t7": 3
+    }
+   },
+   {
+    "id": "tcga_blca",
+    "name": "TCGA-BLCA",
+    "doi": "10.7937/k9/tcia.2016.8lng8xdr",
+    "licence": "CC BY 3.0",
+    "reference": "Kirk S, Lee Y, Lucchesi FR, et al. The Cancer Genome Atlas Urothelial Bladder Carcinoma Collection (TCGA-BLCA). The Cancer Imaging Archive; 2016.",
+    "images": 16,
+    "series": 14,
+    "via": {
+     "idc": 9,
+     "t7": 7
+    }
+   },
+   {
+    "id": "tcga_brca",
+    "name": "TCGA-BRCA",
+    "doi": "10.7937/k9/tcia.2016.ab2nazrp",
+    "licence": "CC BY 3.0",
+    "reference": "Lingle W, Erickson BJ, Zuley ML, et al. The Cancer Genome Atlas Breast Invasive Carcinoma Collection (TCGA-BRCA). The Cancer Imaging Archive; 2016.",
+    "images": 34,
+    "series": 31,
+    "via": {
+     "t7": 25,
+     "idc": 9
+    }
+   },
+   {
+    "id": "tcga_cesc",
+    "name": "TCGA-CESC",
+    "doi": "10.7937/k9/tcia.2016.sq4m8yp4",
+    "licence": "CC BY 3.0",
+    "reference": "Lucchesi FR, Aredes ND. The Cancer Genome Atlas Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma Collection (TCGA-CESC). The Cancer Imaging Archive; 2016.",
+    "images": 6,
+    "series": 6,
+    "via": {
+     "t7": 6
+    }
+   },
+   {
+    "id": "tcga_kich",
+    "name": "TCGA-KICH",
+    "doi": "10.7937/k9/tcia.2016.yu3rbczn",
+    "licence": "CC BY 3.0",
+    "reference": "Linehan MW, Gautam R, Sadow CA, et al. The Cancer Genome Atlas Kidney Chromophobe Collection (TCGA-KICH). The Cancer Imaging Archive; 2016.",
+    "images": 3,
+    "series": 3,
+    "via": {
+     "t7": 3
+    }
+   },
+   {
+    "id": "tcga_kirc",
+    "name": "TCGA-KIRC",
+    "doi": "10.7937/k9/tcia.2016.v6pbvtdr",
+    "licence": "CC BY 3.0",
+    "reference": "Akin O, Elnajjar P, Heller M, et al. The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma Collection (TCGA-KIRC). The Cancer Imaging Archive; 2016.",
+    "images": 18,
+    "series": 15,
+    "via": {
+     "t7": 18
+    }
+   },
+   {
+    "id": "tcga_kirp",
+    "name": "TCGA-KIRP",
+    "doi": "10.7937/k9/tcia.2016.acwogbef",
+    "licence": "CC BY 3.0",
+    "reference": "Linehan M, Gautam R, Kirk S, et al. The Cancer Genome Atlas Cervical Kidney Renal Papillary Cell Carcinoma Collection (TCGA-KIRP). The Cancer Imaging Archive; 2016.",
+    "images": 7,
+    "series": 6,
+    "via": {
+     "t7": 7
+    }
+   },
+   {
+    "id": "tcga_lihc",
+    "name": "TCGA-LIHC",
+    "doi": "10.7937/k9/tcia.2016.immqw8uq",
+    "licence": "CC BY 3.0",
+    "reference": "Erickson BJ, Kirk S, Lee Y, et al. The Cancer Genome Atlas Liver Hepatocellular Carcinoma Collection (TCGA-LIHC). The Cancer Imaging Archive; 2016.",
+    "images": 10,
+    "series": 10,
+    "via": {
+     "t7": 10
+    }
+   },
+   {
+    "id": "tcga_luad",
+    "name": "TCGA-LUAD",
+    "doi": "10.7937/k9/tcia.2016.jgnihep5",
+    "licence": "CC BY 3.0",
+    "reference": "Albertina B, Watson M, Holback C, et al. The Cancer Genome Atlas Lung Adenocarcinoma Collection (TCGA-LUAD). The Cancer Imaging Archive; 2016.",
+    "images": 72,
+    "series": 19,
+    "via": {
+     "hackathon": 69,
+     "idc": 3
+    }
+   },
+   {
+    "id": "tcga_ov",
+    "name": "TCGA-OV",
+    "doi": "10.7937/k9/tcia.2016.ndo1mdfq",
+    "licence": "CC BY 3.0",
+    "reference": "Holback C, Jarosz R, Prior F, et al. The Cancer Genome Atlas Ovarian Cancer Collection (TCGA-OV). The Cancer Imaging Archive; 2016.",
+    "images": 1,
+    "series": 1,
+    "via": {
+     "t7": 1
+    }
+   },
+   {
+    "id": "varepop_apollo",
+    "name": "VAREPOP-APOLLO",
+    "doi": "10.7937/ghkn-md15",
+    "licence": "CC BY 4.0",
+    "reference": "The Research for Precision Oncology Program and the Applied Proteogenomics Organizational Learning and Outcomes (APOLLO) Research Network. VA Research Precision Oncology Program - APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive; 2024.",
+    "images": 19,
+    "series": 18,
+    "via": {
+     "idc": 19
+    }
+   },
+   {
+    "id": "victre",
+    "name": "VICTRE",
+    "doi": "10.7937/tcia.2019.ho23nxaw",
+    "licence": "CC BY 3.0",
+    "reference": "Badano A, Graff CG, Badal A, et al. Data from THE VICTRE TRIAL: OPEN-SOURCE, IN-SILICO CLINICAL TRIAL FOR EVALUATING DIGITAL BREAST TOMOSYNTHESIS (VICTRE). The Cancer Imaging Archive; 2019.",
+    "images": 34,
+    "series": 2,
+    "via": {
+     "idc": 34
+    }
+   }
+  ],
+  "kaggle": {
+   "aryashah2k/breast-ultrasound-images-dataset": 452,
+   "capsuleyolo/kyucapsule": 283,
+   "kelkalot/the-hyper-kvasir-dataset": 1052,
+   "nisarahmedrana/capsule-endoscopy-dataset-kauhc": 429,
+   "orvile/bus-uclm-breast-ultrasound-dataset": 501,
+   "orvile/gastrovision-gastrointestinal-disease-detection": 714,
+   "orvile/ultrasound-fetus-dataset": 403,
+   "lokisilvres/dental-disease-panoramic-detection-dataset": 358
+  },
+  "local": {
+   "t7": 475,
+   "hackathon": 163,
+   "pages": 5
+  },
+  "real_images": 7570
+ }
+}

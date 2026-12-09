@@ -26,9 +26,21 @@ with pylibjpeg (the `training/.venv` has both).
    **Excluded images** (`excluded.json`): removed from the ground truth and from the `rep/` reports before
    scoring, so they count nowhere (one T7data image of the markers set whose source could not be established).
 5. **Scoring:** `score.py <set> <ground truth> rep/new_<set>.json map/<set>/*.json [--base rep/base_<set>.json]` (both containers, same rules; `--base` adds the published model);
+   results are grouped by DICOM modality, except that MG images with `TOMOSYNTHESIS` in ImageType are scored as `DBT`
+   (breast tomosynthesis volumes) apart from 2D mammograms (`modality_group` in `score.py`, also used by `summarize.py`);
    `verify_up.py <set>` checks the rebuilt old-container boxes against the files it wrote; `robustness.py`.
-6. **Page:** `render.py examples_render.json ex_out`, `summarize.py summary.json`, `sources.py sources.json`
+6. **Training data:** `train_data.py train_data.json` (run in the work directory; `REPO` as for `sources.py`) rebuilds
+   the training items of the default detector from `training/runs/v13_v6s/data.json` exactly as `train_det.py` does
+   (and stops if the counts differ from those the run recorded), counts them per training set and modality, traces the
+   real images, also the backgrounds of generated images, to their series and looks them up in the IDC index. It also
+   counts the test images that occur in the training data (`rep/new_<set>.json`) and writes `gt_<set>_notrain.json`
+   for the sets that have such images; score these as `score.py <set>_notrain gt_<set>_notrain.json ...` (same
+   arguments as the set itself). `summarize.py` adds `score_<set>_notrain.json` to the set, `build.py` reads
+   `train_data.json` next to `summary.json`.
+7. **Page:** `render.py examples_render.json ex_out`, `summarize.py summary.json`, `sources.py sources.json`
    (source collection, licence and citation of every test image: idc-index, DataCite, cached in
    `datacite_cache.json`; needs `REPO` when run outside the repository),
-   `build.py summary.json ex_out examples_text.json <out dir>`. `summarize.py` adds the published model wherever a
+   `build.py summary.json ex_out examples_text.json <out dir>`. `build.py` also reads `cv5_summary.json` and `cv5_folds.json` next to `summary.json`:
+   copies of `training/data/cv5/summary.json` (`training/cv_summary.py`) and `training/data/cv5/folds.json`, for the
+   section "Run-to-run variability" (5-fold cross-validation, see `training/data/cv5/README.md`). `summarize.py` adds the published model wherever a
    set was scored with `--base` (section "Effect of fine-tuning").

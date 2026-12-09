@@ -12,6 +12,8 @@ import os
 import re
 import sys
 
+from score import modality_group
+
 W = os.path.dirname(os.path.abspath(__file__))
 
 SETS = [
@@ -48,7 +50,8 @@ SETS = [
 SHORT = {"midib": "MIDI-B (synthetic PHI)", "markers": "X-ray markers", "idc6": "Radiographs and liver US",
          "us": "Ultrasound, set 1", "us2": "Ultrasound, set 2", "kaggle": "Endoscopy, dental, US",
          "ctmr": "CT and MR captures"}
-MOD_NAMES = {"CT": "CT", "MR": "MR", "PT": "PET", "US": "Ultrasound", "MG": "Mammography", "DX": "Digital X-ray (DX)",
+MOD_NAMES = {"CT": "CT", "MR": "MR", "PT": "PET", "US": "Ultrasound", "MG": "Mammography (2D)",
+             "DBT": "Breast tomosynthesis (3D)", "DX": "Digital X-ray (DX)",
              "CR": "Computed radiography (CR)", "ES": "Endoscopy", "PX": "Dental panoramic", "XA": "Angiography (XA)"}
 
 
@@ -82,7 +85,7 @@ def main():
         derived = collections.Counter()
         multi = collections.Counter()
         for e in rep:
-            m = e.get("modality") or "?"
+            m = modality_group(e)
             files[m] += 1
             frames[m] += int(e.get("frames") or 1)
             derived[m] += "DERIVED" in (e.get("image_type") or "")
@@ -95,6 +98,10 @@ def main():
                                 "images_with_text": st["new"][m].get("text_units", 0)} for m in mods},
              "by_modality": {m: {"old": block(collections.Counter(st["old"][m])),
                                  "new": block(collections.Counter(st["new"][m]))} for m in mods}}
+        nt = f"{W}/score_{sid}_notrain.json"   # the set without its images that also occur in training (train_data.py)
+        if os.path.exists(nt):
+            sn = json.load(open(nt))["stats"]
+            s["notrain"] = {k: block(collections.Counter(sn[k]["all"])) for k in sn}
         out["sets"].append(s)
         for m in mods:
             for k in ("old", "new"):

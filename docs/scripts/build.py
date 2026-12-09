@@ -23,6 +23,13 @@ TB = summary["totals_base"]
 bsets = [sets[i] for i in TB["sets"]]
 held_ids = [i for i in TB["sets"] if i != "ctmr"]
 B6 = summary["base_thresh06"]
+TD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "train_data.json")))
+OV = TD["test_overlap"]
+SNAME = {s["id"]: s["name"] for s in summary["sets"]}
+PHRASE = {"midib": "MIDI-B", "markers": "X-ray marker", "idc6": "IDC radiograph",
+          "us": "ultrasound set 1", "us2": "ultrasound set 2", "kaggle": "Kaggle", "ctmr": "CT/MR capture"}
+ov_sets = [i for i in SNAME if OV.get(i, {}).get("same_image") or OV.get(i, {}).get("same_series_other_image")]
+free_sets = [i for i in SNAME if i in OV and i not in ov_sets]
 h6 = {k: collections.Counter() for k in ("new", "base")}
 for sid, v in B6["sets"].items():
     if sid != "midib":
@@ -59,7 +66,13 @@ def lc(s):
 mod_list = ", ".join(f"{lc(BM[m]['name'])} ({BM[m]['composition']['text_boxes']:,})" for m in text_mods)
 ctmr_imgs = sum(BM[m]["composition"]["images"] for m in ("CT", "MR"))
 ctmr_notext = ctmr_imgs - sum(BM[m]["composition"]["images_with_text"] for m in ("CT", "MR"))
-noname = ", ".join(BM[m]["name"] for m in sorted(notext_mods, key=lambda m: -BM[m]["composition"]["images"]))
+def and_join(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+noname_list = [lc(BM[m]["name"]) for m in sorted(notext_mods, key=lambda m: -BM[m]["composition"]["images"])]
+noname = and_join(noname_list)
+noname_cap = noname[0].upper() + noname[1:]
 factors = [
     {"title": "Intensity conversion that preserves text contrast",
      "text": "The previous method scaled 16-bit pixel data to 8 bit over the full range of the data type, so CT, MR "
@@ -93,8 +106,10 @@ factors = [
              "it was fine-tuned on (a) synthetic text with exact bounding boxes (about 60 fonts; rotated, mirrored "
              "and multi-line text on CT and MR images, analysis screens and report pages) and (b) real text reviewed "
              "by hand: ultrasound overlays from five vendors, lead markers and technologist initials on radiographs, "
-             "and endoscopy and dental images. The same labelling rules were applied to all data. No test image was "
-             "used for training.",
+             "and endoscopy and dental images. The same labelling rules were applied to all data. "
+             f"The {and_join([PHRASE[i] for i in free_sets])} test sets share no image or series with the "
+             f"training data; the {and_join([PHRASE[i] for i in ov_sets])} test sets partly do (see Training data "
+             "and Limitations).",
      "evidence": f"With identical software and settings and only the model weights exchanged, pooled over "
                  f"{len(bsets)} test sets: the pre-trained model removes {p(TB['base']['removed_pct'])}&nbsp;% of "
                  f"the text regions and produces false-positive masks on {p(TB['base']['false_mask_pct'])}&nbsp;% of "
@@ -159,7 +174,8 @@ notes = [
     f"one per process, and the {rb['crashed_batches']} batches that terminated at start-up were repeated. Batches "
     f"contained at most 300 files; an earlier run over {rb['leak_run_files']:,} files had stopped after "
     f"{rb['leak_run_written']:,} output files. In routine operation these failures leave images unprocessed.",
-    "<b>Held-out test sets</b> (series not used for training): only the labelled frames of each file are scored (all "
+    "<b>Held-out test sets</b> (series, or for Kaggle images, held out from the training split of their dataset; "
+    "overlaps with other training sets are listed under Limitations): only the labelled frames of each file are scored (all "
     "frames of short cine loops, sampled frames of long ones). Candidate text regions were taken from the detections "
     "of earlier detector versions, including the pre-trained PP-OCRv6-small, and each was reviewed by hand.",
     f"<b>CT and MR captures</b> ({cm['new']['images']} images, 116 series, 29 collections of the NCI Imaging Data "
@@ -185,7 +201,43 @@ notes = [
     f"false-positive masks.",
 ]
 
+def overlap_text():
+    parts = []
+    for i in ov_sets:
+        o = OV[i]
+        t = []
+        if o["same_image"]:
+            t.append(f"{o['same_image']} of the {o['images']} images also occur in the training data, "
+                     f"{o['same_image_text_target']} of them with their own text labelled there")
+        if o["same_series_other_image"]:
+            t.append(f"{o['same_series_other_image']} {'more ' if o['same_image'] else ''}images belong to a series "
+                     f"whose other images are in the training data")
+        parts.append(f"{sets[i]['name']}: " + "; ".join(t) + ".")
+    return " ".join(parts)
+
+
+nt_txt = []
+for i in ov_sets:
+    s_ = sets[i]
+    if s_.get("notrain"):
+        a_, b_ = s_["notrain"]["new"], s_["new"]
+        if a_["images"] < 30:
+            nt_txt.append(f"The {a_['images']} {PHRASE[i]} test images that were not in training are too few for a "
+                          f"separate estimate (the new method removed {a_['removed']} of their {a_['text_boxes']} text "
+                          f"regions).")
+        else:
+            nt_txt.append(f"On the {a_['images']} {PHRASE[i]} test images that were not in training, the new method "
+                          f"removed {p(a_['removed_pct'])}&nbsp;% of {a_['text_boxes']:,} text regions and masked image "
+                          f"content on {a_['images_false_mask']} images (all {b_['images']} images: "
+                          f"{p(b_['removed_pct'])}&nbsp;% and {b_['images_false_mask']}).")
 limitations = [
+    "<b>Test images that also occur in the training data.</b> The X-ray marker images and the IDC radiographs were "
+    "each split into training and test series on their own, and generated training images use the same pool of "
+    "radiographs as backgrounds; held-out markers are ignore regions in those generated images, but a test image of "
+    "one dataset can be a labelled training image of the other. " + overlap_text() + " "
+    + (" ".join(nt_txt) + " " if nt_txt else "")
+    + (f"Results on the {and_join([sets[i]['name'] for i in ov_sets if OV[i]['same_image'] > OV[i]['images'] / 2])} "
+       "set rest mostly on images that were seen in training." if any(OV[i]["same_image"] > OV[i]["images"] / 2 for i in ov_sets) else ""),
     "<b>Reference labels of the held-out sets</b> were derived from detector output and reviewed by hand. Text that "
     "no detector found may be missing, and detectors whose output was used for labelling, including the pre-trained "
     "PP-OCRv6-small, are favoured on the detection rate. The MIDI-B reference labels were created independently.",
@@ -197,8 +249,11 @@ limitations = [
     "regions are not overlapped by any mask. Most are single letters: S/I/L/F/H orientation letters on 3D "
     "renderings, grey letters of the orientation cube on breast-MR maximum-intensity projections, and small slice "
     "numbers on localizer images.",
-    "Each method was run once (after correction of the batch failures described above); run-to-run variability was "
-    "not estimated.",
+    "The previous method and the pre-trained detector were each run once (after correction of the batch failures "
+    "described above). For the new method, training-run variability was estimated by cross-validation (section "
+    "Run-to-run variability); all other results are those of the single production model. The cross-validation "
+    "held-out folds have few patients for ultrasound set 2 and the liver cine loops, so their standard deviations "
+    "mix training variability with differences between patients.",
 ]
 
 hb = f"{cm['base']['images_half_black']} of {cm['base']['images']}"
@@ -222,7 +277,71 @@ ft_sub = (
     f"and MR captures). Because the held-out labels were partly derived from this model's detections, its detection "
     f"rate is probably overestimated.")
 
+# run-to-run variability: 5-fold cross-validation of the training recipe (training/data/cv5, cv_summary.py)
+SDIR = os.path.dirname(os.path.abspath(sys.argv[1]))
+CVS = json.load(open(f"{SDIR}/cv5_summary.json"))
+CVC = json.load(open(f"{SDIR}/cv5_folds.json"))["counts"]
+nfold = len(CVC)
+CVNAME = {"ctmr": "CT and MR captures", "midib_s": "MIDI-B, random sample", "markers": "X-ray lead markers and initials",
+          "us": "Ultrasound, set 1", "us2": "Ultrasound, set 2", "kaggle": "Endoscopy and US (Kaggle)",
+          "dental": "Dental panoramic radiographs", "xr": "Radiographs (IDC)", "liver": "Liver ultrasound cine loops"}
+prod = {"ctmr": cm["new"], "midib_s": B6["sets"]["midib"]["new"]}   # production model on the same images
+cv_rows = []
+for sid in ["ctmr", "midib_s", "markers", "us", "us2", "kaggle", "dental", "xr", "liver"]:
+    v = CVS[sid]
+    fixed = sid in prod
+    files = [CVC[str(k)].get(f"test_{sid}_files") for k in range(nfold)]
+    row = {"id": sid, "name": CVNAME[sid], "fixed": fixed,
+           "folds": [{"removed": 100 * f["removed_share"] if f["boxes"] else None, "found": 100 * f["found_share"] if f["boxes"] else None,
+                      "fp": 100 * f["fp_share"], "boxes": f["boxes"], "images": f["images"], "fp_images": f["fp_images"],
+                      "files": files[i]} for i, f in enumerate(v["folds"])],
+           **{k: {kk: (100 * v[k][kk] if kk != "n" and v[k][kk] is not None else v[k][kk]) for kk in v[k]} for k in ("removed", "found", "fp")},
+           "pooled": v["pooled"]}
+    if fixed:
+        row["sub"] = f"same {v['folds'][0]['images']:,} images in every fold · {v['folds'][0]['boxes']:,} text regions"
+        row["prod"] = {"removed": prod[sid]["removed_pct"], "found": prod[sid]["found_pct"], "fp": prod[sid]["false_mask_pct"]}
+    else:
+        row["sub"] = (f"{min(files)}–{max(files)} files per fold · {v['pooled']['boxes']:,} text regions")
+    cv_rows.append(row)
+CR = {r["id"]: r for r in cv_rows}
+c_ = CR["ctmr"]
+held = [r for r in cv_rows if not r["fixed"]]
+cv_sub = (
+    f"The production model is the result of one training run. To estimate how much the results depend on that run, "
+    f"the training recipe of the production model (same data sets, weights and settings) was repeated {nfold} times in "
+    f"a {nfold}-fold cross-validation. All labelled real images of the training and held-out parts of the "
+    f"{len(held)} real training sets were pooled and split into {nfold} folds by patient. Each fold trained a new model "
+    f"on the other {nfold - 1} folds and was tested on its own fold, so that every labelled image was tested exactly once. "
+    f"All {nfold} models were also run in the production container on two fixed test sets, the CT and MR captures and "
+    f"a random sample of {CR['midib_s']['folds'][0]['images']:,} MIDI-B images. "
+    f"<b>On the fixed sets, where only the training run differs, the spread was small:</b> on the CT and MR captures "
+    f"the models removed {p(c_['removed']['mean'])}&nbsp;±&nbsp;{p(c_['removed']['sd'])}&nbsp;% of the text regions "
+    f"(mean&nbsp;±&nbsp;SD; range {p(c_['removed']['min'])}–{p(c_['removed']['max'])}&nbsp;%) and masked image content "
+    f"on {p(c_['fp']['mean'])}&nbsp;±&nbsp;{p(c_['fp']['sd'])}&nbsp;% of the images "
+    f"(range {p(c_['fp']['min'])}–{p(c_['fp']['max'])}&nbsp;%). The production model did "
+    f"{'slightly better than all ' + str(nfold) + ' fold models' if c_['prod']['removed'] > c_['removed']['max'] and c_['prod']['fp'] < c_['fp']['min'] else 'about as well as the fold models'} "
+    f"there ({p(c_['prod']['removed'])}&nbsp;% and {p(c_['prod']['fp'])}&nbsp;%): it removed "
+    f"{p(c_['prod']['removed'] - c_['removed']['mean'])} percentage points more text than the mean fold model. Part of "
+    f"this difference may come from the training data, since each fold model was trained on a different selection "
+    f"of images. On the MIDI-B sample the production model's rate of false-positive masks "
+    f"({p(CR['midib_s']['prod']['fp'])}&nbsp;%) lies within the range of the fold models "
+    f"({p(CR['midib_s']['fp']['min'])}–{p(CR['midib_s']['fp']['max'])}&nbsp;%). "
+    f"On the held-out folds the spread also reflects which patients a fold received. It is large for false-positive "
+    f"masks on the ultrasound sets and the liver cine loops, which have few patients or loops per fold.")
+cv_note = (
+    f"<b>Cross-validation</b> (section Run-to-run variability): {nfold} folds by patient (an IDC patient, looked up by "
+    "SeriesInstanceUID; a group of near-duplicate Kaggle images), assigned per set so that the folds hold similar numbers "
+    "of text regions; a patient is in one fold for all sets. Generated training images and negatives whose background "
+    "image belongs to the test fold were left out of that fold's training. Each fold used the recipe of the production "
+    "model with its own random seed. The held-out folds were scored on their labelled frames with the training "
+    "evaluation (same model, same pre- and post-processing as the container: mean padding, box threshold 0.2; removed "
+    "at 95&nbsp;% coverage; a false-positive frame has a mask outside labelled text and ignore regions); the fixed sets "
+    "with the exported model in the production container and the scoring used for the test sets. The held-out folds "
+    "include images of the test sets above as well as training images, so these numbers are not directly comparable "
+    "with the test-set results; the CT and MR captures and the MIDI-B sample are the same images.")
+
 data = dict(summary)
+data["cv"] = {"sub": cv_sub, "rows": cv_rows, "nfold": nfold}
 src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "sources.json")))
 SETNAME = {s["id"]: s["name"] for s in summary["sets"]}
 for st in data["sets"]:
@@ -236,6 +355,66 @@ for st in data["sets"]:
     unk = src["unknown"].get(st["id"], 0)
     st["source"] = f"IDC: {txt} ({lic})" + (f"; {unk} image of undocumented origin" if unk else "")
 lidc = next(c for c in src["collections"] if c["id"] == "lidc_idri")
+for st in data["sets"]:   # overlap with the training data, after "Held-out series."
+    o = OV.get(st["id"], {})
+    if o.get("same_image"):
+        st["description"] += (f" {o['same_image']} of the {o['images']} images also occur in the training data "
+                              f"({o['same_image_text_target']} with their text labelled there; see Limitations).")
+    elif o.get("same_series_other_image"):
+        st["description"] += (f" {o['same_series_other_image']} images belong to a series whose other images are in "
+                              f"the training data (one series split by file; see Limitations).")
+
+# training data section
+KAG = {k["kaggle"]: k for k in src["kaggle"]}
+TMOD = {"OT": "Secondary capture / other (OT)", "NM": "Nuclear medicine (NM)", "CTPT": "CTPT (as in the header)",
+        "RF": "Fluoroscopy (RF)", "OP": "Ophthalmic photography (OP)"}
+tr = {k: TD[k] for k in ("run", "base_model", "epochs", "iters_per_epoch", "batch", "samples_drawn", "crop",
+                         "negative_share", "val_share", "frames", "frames_text_sets", "frames_negatives", "files",
+                         "text_boxes", "text_boxes_synthetic", "text_boxes_real", "backgrounds")}
+KORDER = {"synthetic": 0, "real": 1, "negative": 2}
+tr["sets"] = sorted((dict(x) for x in TD["sets"]), key=lambda x: KORDER[x["kind"]])
+for x in tr["sets"]:
+    x["modality_keys"] = [{"PT": "PET", "ES": "Endoscopy", "PX": "Dental panoramic"}.get(m, m) for m in x["modalities"]]
+tr["by_modality"] = [{"key": m, "name": BM[m]["name"] if m in BM else TMOD.get(m, m), **v}
+                     for m, v in TD["by_modality"].items()]
+S_ = TD["sources"]
+VIA = {"idc": "IDC", "t7": "local collection", "hackathon": "SIIM hackathon"}
+tr["sources"] = {
+    "collections": [{**c, "via": VIA.get(next(iter(c["via"])), "") if len(c["via"]) == 1 else
+                     ", ".join(f"{VIA.get(k, k)} {n:,}" for k, n in sorted(c["via"].items(), key=lambda kv: -kv[1]))}
+                    for c in S_["collections"]],
+    "kaggle": [{"kaggle": k, "name": KAG[k]["name"] if k in KAG else k, "licence": KAG[k]["licence"] if k in KAG else "",
+                "images": n} for k, n in sorted(S_["kaggle"].items(), key=lambda kv: -kv[1])],
+    "other": [{"name": "Local image collection, series not found in IDC", "images": S_["local"].get("t7", 0),
+               "licence": "not documented", "chip": "licence not documented"},
+              {"name": "SIIM hackathon dataset, series not found in IDC", "images": S_["local"].get("hackathon", 0),
+               "licence": "MIT; images taken from TCIA keep their TCIA licence", "chip": "SIIM hackathon (MIT / TCIA)"},
+              {"name": "Report pages of a brain-MRI volumetry product (sample reports)", "images": S_["local"].get("pages", 0),
+               "licence": "not documented", "chip": "licence not documented"}],
+    "real_images": S_["real_images"], "idc_version": S_["idc_version"]}
+nq_boxes = sum(x["text_boxes"] for x in TD["sets"] if x["id"] == "nq")
+frames_notext = sum(x["frames_without_text"] for x in TD["sets"] if x["kind"] != "negative")
+bg = TD["backgrounds"]
+tr["sub"] = (
+    f"The detector is {TD['base_model'].replace('_det_onnx', '').replace('_', '-')} as published by PaddleOCR, "
+    f"fine-tuned for {TD['epochs']} epochs on {TD['samples_drawn']:,} crops of {TD['crop']}&nbsp;×&nbsp;{TD['crop']} "
+    f"pixels, drawn at random from {TD['frames']:,} frames of {TD['files']:,} images in {len(TD['sets'])} training sets. "
+    f"They contain {TD['text_boxes']:,} labelled text regions: {TD['text_boxes_synthetic']:,} drawn by a text generator "
+    f"into real images, phantoms, screen captures, report pages and colour renderings, and {TD['text_boxes_real']:,} "
+    f"real text regions, reviewed by hand except the {nq_boxes:,} regions of the report pages, whose labels come from "
+    f"detections at full page size. Frames without text teach the detector what is not text: "
+    f"{TD['frames_negatives']:,} images of the negative set ({100 * TD['negative_share']:.0f}&nbsp;% of every batch) "
+    f"and {frames_notext:,} frames of the other sets. Small sets are sampled more often (sampling weight). MIDI-B is not "
+    f"used for training: images of patients or series that also occur in MIDI-B were removed by pixel fingerprint. "
+    f"{100 * TD['val_share']:.0f}&nbsp;% of the images (by file name) were kept for validation during training and "
+    f"are not counted here.")
+tr["src_sub"] = (
+    f"The {S_['real_images']:,} real images behind the training data (including the backgrounds of generated "
+    f"images) by source. Series were looked up in the IDC index ({S_['idc_version']}) by SeriesInstanceUID, also for "
+    f"images taken from a local image collection and from the SIIM hackathon dataset (column 'Obtained from'). Synthetic backgrounds made for "
+    f"this work: {bg.get('phantom', 0):,} phantom images, {bg.get('screen', 0):,} screen captures, "
+    f"{bg.get('page', 0):,} report pages and {bg.get('rendering', 0):,} colour renderings.")
+data["training"] = tr
 src["routes"] = [
     "<b>NCI Imaging Data Commons (IDC):</b> DICOM files were downloaded from the public cloud buckets of IDC with "
     "the Python package <code>idc-index</code>, selected by SeriesInstanceUID (IDC data release v23 for ultrasound "
@@ -255,7 +434,7 @@ src["routes"] = [
 src["set_names"] = SETNAME
 data["examples"] = examples
 data["factors"] = factors
-data["notes"] = notes
+data["notes"] = notes + [cv_note]
 data["limitations"] = limitations
 data["sources"] = src
 data["meta"] = {"line": "New method: RewritePixel 2 (rewritepixel v13; detector v13_v6s, box threshold 0.2). Previous "
@@ -267,9 +446,12 @@ data["meta"] = {"line": "New method: RewritePixel 2 (rewritepixel v13; detector 
                 "scope_chart": "CT and MR text comes from the set of CT and MR captures (dose reports, measurement "
                                "labels, 3D renderings, breast-MR maximum-intensity projections, localizer images). "
                                "MIDI-B images contain text only where synthetic patient data was burned in.",
-                "mod_note": f"{noname} has no row in the left chart because none of its test images contains "
-                            f"burned-in text.",
+                "mod_note": f"{noname_cap} {'has' if len(noname_list) == 1 else 'have'} no row in the left chart because "
+                            f"none of {'its' if len(noname_list) == 1 else 'their'} test images contains burned-in text.",
                 "ft_sub": ft_sub,
+                "data_train_note": f"The {and_join([PHRASE[i] for i in free_sets])} test sets share no image "
+                                   f"or series with the training data; part of the "
+                                   f"{and_join([PHRASE[i] for i in ov_sets])} test sets does (see Limitations).",
                 "data_note": f"MIDI-B contributes the {noname} images and most CT and MR images, nearly all without "
                              f"burned-in text; the set of CT and MR captures adds {cm['new']['images']} CT and MR "
                              f"images, {cm['new']['images_with_text']} of them with text."}

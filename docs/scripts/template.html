@@ -39,6 +39,9 @@ section { margin-top: 40px; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .sw.old { background: var(--old); } .sw.new { background: var(--new); } .sw.base { background: var(--base); }
 .sw.ring { background: transparent; border: 3px solid; border-radius: 2px; }
+.sw.dot { border-radius: 50%; background: var(--new); width: 10px; height: 10px; }
+.sw.sd { background: var(--new); opacity: .22; width: 22px; height: 10px; border-radius: 5px; }
+.sw.prod { border-radius: 50%; background: transparent; border: 2px solid var(--text); width: 10px; height: 10px; }
 
 /* hero */
 .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
@@ -178,6 +181,16 @@ code { white-space: nowrap; font: 12px ui-monospace, SFMono-Regular, Menlo, mono
 </section>
 
 <section>
+  <h2>Run-to-run variability</h2>
+  <p class="sub" id="cvSub"></p>
+  <div class="charts">
+    <div class="card"><h3>Text regions removed</h3><p class="sub" style="margin:0 0 4px;font-size:13px">Higher is better. Note the axis starts at 80&nbsp;%.</p><div class="legend" id="cvLegend1"></div><div id="chCvRemoved"></div></div>
+    <div class="card"><h3>Images with false-positive masks</h3><p class="sub" style="margin:0 0 4px;font-size:13px">Lower is better. Held-out folds: share of labelled frames.</p><div class="legend" id="cvLegend2"></div><div id="chCvFalse"></div></div>
+  </div>
+  <details class="card" style="margin-top:12px"><summary>Table of the cross-validation</summary><div id="tblCv"></div></details>
+</section>
+
+<section>
   <h2>Test data</h2>
   <p class="sub" id="dataSub"></p>
   <div class="card">
@@ -186,6 +199,25 @@ code { white-space: nowrap; font: 12px ui-monospace, SFMono-Regular, Menlo, mono
     <div id="tblData"></div>
   </div>
   <div class="sets" id="sets"></div>
+</section>
+
+<section>
+  <h2>Training data</h2>
+  <p class="sub" id="trainSub"></p>
+  <div class="card">
+    <h3>Share of training samples by training set</h3>
+    <div class="comp" id="trainComp"></div>
+    <div class="legend" id="trainLegend" style="margin-bottom:8px"></div>
+    <div id="tblTrain"></div>
+  </div>
+  <details class="card" style="margin-top:12px"><summary>Training data by modality</summary><div id="tblTrainMod"></div></details>
+  <details class="card" style="margin-top:12px"><summary>Sources of the real training images</summary>
+    <p class="sub" id="trainSrcSub" style="margin-top:8px"></p>
+    <div class="chips" id="trainLic"></div>
+    <h3 style="margin-top:12px">Collections published by TCIA</h3><div id="tblTrainTcia"></div>
+    <h3 style="margin-top:12px">Datasets obtained from Kaggle</h3><div id="tblTrainKaggle"></div>
+    <h3 style="margin-top:12px">Other sources</h3><div id="tblTrainOther"></div>
+  </details>
 </section>
 
 <section>
@@ -317,7 +349,7 @@ function dumbbell(target, rows, key, opts) {
   });
   $(target).appendChild(svg);
 }
-$("modSub").innerHTML = `All test sets pooled by the DICOM modality of the image. Each row connects the previous method (orange) and the new method (blue). ${DATA.meta.mod_note}`;
+$("modSub").innerHTML = `All test sets pooled by the DICOM modality of the image; mammography is split into 2D views and tomosynthesis volumes. Each row connects the previous method (orange) and the new method (blue). ${DATA.meta.mod_note}`;
 const modText = mods.filter(m => m.new.text_boxes > 0);
 dumbbell("chModRemoved", modText, "removed_pct", { aria: "Text removed by modality",
   detail: (r) => `${n(r.new.text_boxes)} text regions in ${n(r.new.images_with_text)} images<br>removed: previous ${n(r.old.removed)}, new ${n(r.new.removed)}` });
@@ -339,6 +371,58 @@ groupedBars("chFtFalse", ftRows.map(r => ({ ...r, sub: `${n(r.new.images)} image
 table("tblFt", ["Test set", "Text regions", "Detected, pre-trained", "Detected, fine-tuned", "Removed, pre-trained", "Removed, fine-tuned", "False-positive images, pre-trained", "False-positive images, fine-tuned", "Area masked outside text, pre-trained", "Area masked outside text, fine-tuned"],
   ftSets.map(s => [s.name, n(s.new.text_boxes), fmt(s.base.found_pct) + "%", fmt(s.new.found_pct) + "%", fmt(s.base.removed_pct) + "%", fmt(s.new.removed_pct) + "%",
     `${n(s.base.images_false_mask)}/${n(s.base.images)}`, `${n(s.new.images_false_mask)}/${n(s.new.images)}`, fmt(s.base.area_outside_pct, 2) + "%", fmt(s.new.area_outside_pct, 2) + "%"]));
+
+// run-to-run variability (cross-validation)
+const CV = DATA.cv;
+$("cvSub").innerHTML = CV.sub;
+const cvLeg = `<span><i class="sw dot"></i>One model per fold</span><span><i class="sw sd"></i>Mean ± SD</span><span><i class="sw prod"></i>Production model (same images)</span>`;
+$("cvLegend1").innerHTML = cvLeg; $("cvLegend2").innerHTML = cvLeg;
+function strip(target, rows, key, opts) {
+  const W = 560, rowH = 40, headH = 26, left = 190, right = 92, lo = opts.lo, hi = opts.hi;
+  const items = []; let y = 4, grp = null;
+  rows.forEach(r => { const g = r.fixed ? "Fixed test sets" : "Held-out folds";
+    if (g !== grp) { items.push({ head: g, y: y + 16 }); y += headH; grp = g; } items.push({ r, y: y + 16 }); y += rowH; });
+  const H = y + 26, x = (v) => left + (W - left - right) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria });
+  for (let t = lo; t <= hi; t += opts.step) { el("line", { x1: x(t), x2: x(t), y1: 4, y2: H - 22, class: "grid" }, svg);
+    const tx = el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, svg); tx.textContent = t + "%"; }
+  const blue = css("--new");
+  items.forEach(it => {
+    if (it.head) { const h = el("text", { x: 0, y: it.y, class: "rowsub", "font-weight": 600 }, svg); h.textContent = it.head.toUpperCase(); return; }
+    const r = it.r, st = r[key], yc = it.y;
+    const l = el("text", { x: 0, y: yc - 2, class: "rowlabel" }, svg); l.textContent = r.name;
+    const s = el("text", { x: 0, y: yc + 13, class: "rowsub" }, svg); s.textContent = opts.sub ? opts.sub(r) : r.sub;
+    if (!st || st.mean == null) { const na = el("text", { x: left, y: yc + 4, class: "rowsub" }, svg); na.textContent = opts.na || "–"; return; }
+    const sd = st.sd || 0;
+    el("rect", { x: x(st.mean - sd), y: yc - 7, width: Math.max(4, x(st.mean + sd) - x(st.mean - sd)), height: 14, rx: 7, fill: blue, opacity: .22 }, svg);
+    el("line", { x1: x(st.mean), x2: x(st.mean), y1: yc - 9, y2: yc + 9, stroke: blue, "stroke-width": 2.5 }, svg);
+    r.folds.forEach(f => { const v = f[key]; if (v == null) return;
+      el("circle", { cx: x(v), cy: yc, r: 4.5, fill: blue, stroke: css("--surface"), "stroke-width": 1.5, opacity: .9 }, svg); });
+    if (r.prod && r.prod[key] != null) el("circle", { cx: x(r.prod[key]), cy: yc, r: 7, fill: "none", stroke: css("--text"), "stroke-width": 2 }, svg);
+    const vt = el("text", { x: W - right + 10, y: yc + 4, class: "val" }, svg); vt.textContent = `${fmt(st.mean)} ± ${fmt(sd)}%`;
+    if (st.min < lo) { const cl = el("text", { x: left + 2, y: yc - 10, class: "rowsub" }, svg); cl.textContent = `◂ min ${fmt(st.min)}%`; }
+    const hit = el("rect", { x: 0, y: yc - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    const html = `<b>${r.name}</b><br>${opts.label}: mean <b>${fmt(st.mean)}%</b> ± ${fmt(sd)} (range ${fmt(st.min)}–${fmt(st.max)}%)<br>` +
+      r.folds.map((f, i) => `Fold ${i + 1}: ${fmt(f[key])}% · ${opts.detail(f, r)}`).join("<br>") +
+      (r.prod && r.prod[key] != null ? `<br>Production model: <b>${fmt(r.prod[key])}%</b>` : "");
+    hit.addEventListener("mousemove", (ev) => showTip(ev, html)); hit.addEventListener("mouseleave", hideTip);
+  });
+  $(target).appendChild(svg);
+}
+const cvText = CV.rows.filter(r => r.pooled.boxes >= 100);
+strip("chCvRemoved", cvText, "removed", { lo: 80, hi: 100, step: 5, aria: "Text regions removed per fold model", label: "Removed",
+  detail: (f, r) => `${n(f.boxes)} text regions${r.fixed ? "" : `, ${n(f.files)} files`}` });
+strip("chCvFalse", CV.rows, "fp", { lo: 0, hi: 100, step: 25,
+  sub: (r) => r.fixed ? `same ${n(r.folds[0].images)} images every fold` : `${Math.min(...r.folds.map(f => f.files))}–${Math.max(...r.folds.map(f => f.files))} files per fold`, aria: "Images with false-positive masks per fold model", label: "With false-positive masks",
+  detail: (f, r) => `${n(f.fp_images)} of ${n(f.images)} ${r.fixed ? "images" : "frames"}` });
+const ms = (s) => s && s.mean != null ? `${fmt(s.mean)} ± ${fmt(s.sd || 0)}%` : "–";
+const rg = (s) => s && s.mean != null ? `${fmt(s.min)}–${fmt(s.max)}%` : "–";
+table("tblCv", ["Test set", "Folds", "Test files per fold", "Text regions (all folds)", "Removed, mean ± SD", "Removed, range", "Detected, mean ± SD", "False-positive images, mean ± SD", "False-positive images, range", "Production model: removed / false-positive"],
+  CV.rows.map(r => [r.name, CV.nfold, r.fixed ? `${n(r.folds[0].images)} (same)` : `${Math.min(...r.folds.map(f => f.files))}–${Math.max(...r.folds.map(f => f.files))}`,
+    n(r.pooled.boxes), ms(r.removed), rg(r.removed), ms(r.found), ms(r.fp), rg(r.fp),
+    r.prod ? `${fmt(r.prod.removed)}% / ${fmt(r.prod.fp)}%` : "–"]));
+const cvSmall = CV.rows.filter(r => r.pooled.boxes < 100).map(r => r.name);
+if (cvSmall.length) $("chCvRemoved").insertAdjacentHTML("beforeend", `<p class="sub" style="margin:6px 0 0;font-size:12px">Not shown: ${cvSmall.join(", ")} (${CV.rows.filter(r => r.pooled.boxes < 100).map(r => n(r.pooled.boxes)).join(", ")} text regions over all folds; all removed).</p>`);
 
 // examples
 const capt = (x, m) => {
@@ -368,12 +452,32 @@ const segs = [...big.map((c, i) => ({ ...c, color: palette[i] })), ...(rest.leng
 $("comp").innerHTML = segs.map(s => `<div style="flex:${s.images};background:${s.color}" title="${s.name}: ${n(s.images)} images"></div>`).join("");
 $("compLegend").innerHTML = segs.map(s => `<span><i class="sw" style="background:${s.color}"></i>${s.name} ${fmt(100 * s.images / compTot)}%</span>`).join("");
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-$("dataSub").innerHTML = `${n(compTot)} DICOM images in ${words[sets.length] || sets.length} test sets. None of these images was used to train the detector. Images, frames and labelled text regions per modality are listed below. ${DATA.meta.data_note}`;
+$("dataSub").innerHTML = `${n(compTot)} DICOM images in ${words[sets.length] || sets.length} test sets. ${DATA.meta.data_train_note} Images, frames and labelled text regions per modality are listed below. ${DATA.meta.data_note}`;
 table("tblData", ["Modality", "Images", "Frames", "Multi-frame images", "Derived images", "Images with text", "Text regions", "Test sets"],
   comp.map(c => [c.name, n(c.images), n(c.frames), n(c.multiframe), n(c.derived), n(c.images_with_text), n(c.text_boxes),
     DATA.by_modality[c.key].in_sets.map(id => sets.find(s => s.id === id).name).join(", ")]));
 $("sets").innerHTML = sets.map(s => `<div class="card set"><h3>${s.name}</h3><div class="src">${s.source}</div><p>${s.description}</p>
   <div class="chips">${Object.entries(s.modalities).sort((a, b) => b[1].images - a[1].images).map(([k, v]) => `<span class="chip">${DATA.by_modality[k].name}: ${pl(v.images, "image")}${v.frames > v.images ? `, ${pl(v.frames, "frame")}` : ""}${v.text_boxes ? `, ${pl(v.text_boxes, "text region")}` : ""}</span>`).join("")}</div></div>`).join("");
+// training data
+const TR = DATA.training;
+$("trainSub").innerHTML = TR.sub;
+const KIND = { synthetic: ["Generated text", "#257de0"], real: ["Real text", "#f47230"], negative: ["No text (negative set)", "#8a8f98"] };
+$("trainComp").innerHTML = TR.sets.map(s => `<div style="flex:${s.sample_share};background:${KIND[s.kind][1]}" title="${s.name}: ${fmt(s.sample_share)}% of the samples"></div>`).join("");
+$("trainLegend").innerHTML = Object.entries(KIND).map(([k, [label, c]]) => `<span><i class="sw" style="background:${c}"></i>${label} ${fmt(TR.sets.filter(s => s.kind === k).reduce((a, s) => a + s.sample_share, 0))}%</span>`).join("");
+table("tblTrain", ["Training set", "Text", "Modalities", "Images", "Frames", "Frames without text", "Text regions", "Sampling weight", "Share of samples"],
+  TR.sets.map(s => [`<b>${s.name}</b><br><span style="color:var(--text-3);font-size:12px">${s.description}</span>`, KIND[s.kind][0],
+    s.modality_keys.join(", "), n(s.files), n(s.frames), n(s.frames_without_text), n(s.text_boxes),
+    s.weight == null ? "–" : fmt(s.weight, 1), fmt(s.sample_share) + "%"]));
+table("tblTrainMod", ["Modality", "Images", "Frames", "Frames without text", "Text regions, generated", "Text regions, real"],
+  TR.by_modality.map(m => [m.name, n(m.files), n(m.frames), n(m.frames_without_text), n(m.text_boxes_synthetic || 0), n(m.text_boxes_real || 0)]));
+$("trainSrcSub").innerHTML = TR.src_sub;
+const tlic = {};
+[...TR.sources.collections, ...TR.sources.kaggle].forEach(c => { tlic[c.licence] = (tlic[c.licence] || 0) + c.images; });
+TR.sources.other.forEach(c => { if (c.images) tlic[c.chip] = (tlic[c.chip] || 0) + c.images; });
+$("trainLic").innerHTML = Object.entries(tlic).sort((a, b) => b[1] - a[1]).map(([l, v]) => `<span class="chip">${l}: ${n(v)} images</span>`).join("");
+$("tblTrainTcia").innerHTML = `<table class="ref"><thead><tr><th>Collection</th><th class="num">Images</th><th>Obtained from</th><th>Licence</th><th>Data citation</th></tr></thead><tbody>${TR.sources.collections.map(c => `<tr><td>${c.name}</td><td class="num">${n(c.images)}</td><td>${c.via}</td><td>${c.licence}</td><td>${c.reference || ""}${c.doi ? ` doi:<a href="https://doi.org/${c.doi}">${c.doi}</a>` : ""}</td></tr>`).join("")}</tbody></table>`;
+$("tblTrainKaggle").innerHTML = `<table class="ref"><thead><tr><th>Dataset (Kaggle ID)</th><th class="num">Images</th><th>Licence on Kaggle</th></tr></thead><tbody>${TR.sources.kaggle.map(k => `<tr><td>${k.name}<br><span style="color:var(--text-3)">${k.kaggle}</span></td><td class="num">${n(k.images)}</td><td>${k.licence}</td></tr>`).join("")}</tbody></table>`;
+$("tblTrainOther").innerHTML = `<table class="ref"><thead><tr><th>Source</th><th class="num">Images</th><th>Licence</th></tr></thead><tbody>${TR.sources.other.map(o => `<tr><td>${o.name}</td><td class="num">${n(o.images)}</td><td>${o.licence}</td></tr>`).join("")}</tbody></table>`;
 // data sources
 const SRC = DATA.sources;
 const doiLink = (d) => d ? ` doi:<a href="https://doi.org/${d}">${d}</a>` : "";

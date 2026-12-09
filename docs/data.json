@@ -78,6 +78,15 @@
      "text_boxes": 0,
      "images_with_text": 0
     },
+    "DBT": {
+     "images": 20,
+     "frames": 1282,
+     "derived": 20,
+     "multiframe": 20,
+     "scored_images": 20,
+     "text_boxes": 0,
+     "images_with_text": 0
+    },
     "DX": {
      "images": 34,
      "frames": 34,
@@ -88,11 +97,11 @@
      "images_with_text": 18
     },
     "MG": {
-     "images": 31,
-     "frames": 1293,
-     "derived": 29,
-     "multiframe": 20,
-     "scored_images": 31,
+     "images": 11,
+     "frames": 11,
+     "derived": 9,
+     "multiframe": 0,
+     "scored_images": 11,
      "text_boxes": 5,
      "images_with_text": 3
     },
@@ -197,6 +206,42 @@
       "area_outside_pct": 0.01
      }
     },
+    "DBT": {
+     "old": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 20,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 0,
+      "false_mask_pct": 0.0,
+      "images_without_text": 20,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 0.0
+     },
+     "new": {
+      "text_boxes": 0,
+      "found": 0,
+      "removed": 0,
+      "found_pct": null,
+      "removed_pct": null,
+      "images": 20,
+      "images_with_text": 0,
+      "images_clean": 0,
+      "clean_pct": null,
+      "images_false_mask": 3,
+      "false_mask_pct": 15.0,
+      "images_without_text": 20,
+      "notext_false_mask": 3,
+      "notext_false_mask_pct": 15.0,
+      "area_outside_pct": 0.0
+     }
+    },
     "DX": {
      "old": {
       "text_boxes": 22,
@@ -240,16 +285,16 @@
       "removed": 1,
       "found_pct": 80.0,
       "removed_pct": 20.0,
-      "images": 31,
+      "images": 11,
       "images_with_text": 3,
       "images_clean": 0,
       "clean_pct": 0.0,
       "images_false_mask": 11,
-      "false_mask_pct": 35.48,
-      "images_without_text": 28,
+      "false_mask_pct": 100.0,
+      "images_without_text": 8,
       "notext_false_mask": 8,
-      "notext_false_mask_pct": 28.57,
-      "area_outside_pct": 1.89
+      "notext_false_mask_pct": 100.0,
+      "area_outside_pct": 5.33
      },
      "new": {
       "text_boxes": 5,
@@ -257,16 +302,16 @@
       "removed": 5,
       "found_pct": 100.0,
       "removed_pct": 100.0,
-      "images": 31,
+      "images": 11,
       "images_with_text": 3,
       "images_clean": 3,
       "clean_pct": 100.0,
-      "images_false_mask": 5,
-      "false_mask_pct": 16.13,
-      "images_without_text": 28,
-      "notext_false_mask": 3,
-      "notext_false_mask_pct": 10.71,
-      "area_outside_pct": 0.13
+      "images_false_mask": 2,
+      "false_mask_pct": 18.18,
+      "images_without_text": 8,
+      "notext_false_mask": 0,
+      "notext_false_mask_pct": 0.0,
+      "area_outside_pct": 0.38
      }
     },
     "MR": {
@@ -383,7 +428,7 @@
    "id": "markers",
    "name": "X-ray lead markers and initials",
    "short": "X-ray markers",
-   "description": "Computed and digital radiographs (CR/DX) with lead markers, technologist initials and positioning text, labelled by hand. Held-out series.",
+   "description": "Computed and digital radiographs (CR/DX) with lead markers, technologist initials and positioning text, labelled by hand. Held-out series. 93 of the 103 images also occur in the training data (43 with their text labelled there; see Limitations).",
    "source": "IDC: 11 collections, e.g. LIDC-IDRI, COVID-19-NY-SBU, MIDRC-RICORD-1C, COVID-19-AR, VAREPOP-APOLLO (CC BY 3.0 / CC BY 4.0 / CC BY-NC 4.0)",
    "old": {
     "text_boxes": 181,
@@ -621,13 +666,66 @@
       "area_outside_pct": 0.37
      }
     }
+   },
+   "notrain": {
+    "old": {
+     "text_boxes": 19,
+     "found": 9,
+     "removed": 5,
+     "found_pct": 47.37,
+     "removed_pct": 26.32,
+     "images": 10,
+     "images_with_text": 10,
+     "images_clean": 2,
+     "clean_pct": 20.0,
+     "images_false_mask": 7,
+     "false_mask_pct": 70.0,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 12.41
+    },
+    "new": {
+     "text_boxes": 19,
+     "found": 19,
+     "removed": 19,
+     "found_pct": 100.0,
+     "removed_pct": 100.0,
+     "images": 10,
+     "images_with_text": 10,
+     "images_clean": 10,
+     "clean_pct": 100.0,
+     "images_false_mask": 1,
+     "false_mask_pct": 10.0,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 0.58
+    },
+    "base": {
+     "text_boxes": 19,
+     "found": 16,
+     "removed": 13,
+     "found_pct": 84.21,
+     "removed_pct": 68.42,
+     "images": 10,
+     "images_with_text": 10,
+     "images_clean": 4,
+     "clean_pct": 40.0,
+     "images_false_mask": 4,
+     "false_mask_pct": 40.0,
+     "images_without_text": 0,
+     "notext_false_mask": 0,
+     "notext_false_mask_pct": null,
+     "area_outside_pct": 2.16
+    }
    }
   },
   {
    "id": "idc6",
    "name": "Radiographs and liver ultrasound",
    "short": "Radiographs and liver US",
-   "description": "CR/DX radiographs and liver ultrasound cine loops from IDC, labelled according to the common labelling rules. Held-out series.",
+   "description": "CR/DX radiographs and liver ultrasound cine loops from IDC, labelled according to the common labelling rules. Held-out series. 65 of the 292 images also occur in the training data (52 with their text labelled there; see Limitations).",
    "source": "IDC: LIDC-IDRI, COVID-19-NY-SBU, COVID-19-AR, B-mode-and-CEUS-Liver (CC BY 3.0 / CC BY 4.0)",
    "old": {
     "text_boxes": 4000,
@@ -820,6 +918,59 @@
       "area_outside_pct": 0.9
      }
     }
+   },
+   "notrain": {
+    "old": {
+     "text_boxes": 3930,
+     "found": 222,
+     "removed": 61,
+     "found_pct": 5.65,
+     "removed_pct": 1.55,
+     "images": 227,
+     "images_with_text": 212,
+     "images_clean": 28,
+     "clean_pct": 13.21,
+     "images_false_mask": 215,
+     "false_mask_pct": 94.71,
+     "images_without_text": 15,
+     "notext_false_mask": 15,
+     "notext_false_mask_pct": 100.0,
+     "area_outside_pct": 17.32
+    },
+    "new": {
+     "text_boxes": 3930,
+     "found": 3930,
+     "removed": 3769,
+     "found_pct": 100.0,
+     "removed_pct": 95.9,
+     "images": 227,
+     "images_with_text": 212,
+     "images_clean": 206,
+     "clean_pct": 97.17,
+     "images_false_mask": 27,
+     "false_mask_pct": 11.89,
+     "images_without_text": 15,
+     "notext_false_mask": 2,
+     "notext_false_mask_pct": 13.33,
+     "area_outside_pct": 0.92
+    },
+    "base": {
+     "text_boxes": 3930,
+     "found": 3855,
+     "removed": 3312,
+     "found_pct": 98.09,
+     "removed_pct": 84.27,
+     "images": 227,
+     "images_with_text": 212,
+     "images_clean": 124,
+     "clean_pct": 58.49,
+     "images_false_mask": 85,
+     "false_mask_pct": 37.44,
+     "images_without_text": 15,
+     "notext_false_mask": 15,
+     "notext_false_mask_pct": 100.0,
+     "area_outside_pct": 5.03
+    }
    }
   },
   {
@@ -935,7 +1086,7 @@
    "id": "us2",
    "name": "Ultrasound, set 2",
    "short": "Ultrasound, set 2",
-   "description": "Echocardiography with Doppler, venous duplex and gynaecological cine loops; text on many frames of each loop. Held-out series.",
+   "description": "Echocardiography with Doppler, venous duplex and gynaecological cine loops; text on many frames of each loop. Held-out series. 22 images belong to a series whose other images are in the training data (one series split by file; see Limitations).",
    "source": "IDC: CPTAC-STAD, CMB-MEL, CMB-CRC (CC BY 4.0)",
    "old": {
     "text_boxes": 10073,
@@ -1789,24 +1940,72 @@
     "kaggle"
    ]
   },
+  "DBT": {
+   "name": "Breast tomosynthesis (3D)",
+   "old": {
+    "text_boxes": 0,
+    "found": 0,
+    "removed": 0,
+    "found_pct": null,
+    "removed_pct": null,
+    "images": 20,
+    "images_with_text": 0,
+    "images_clean": 0,
+    "clean_pct": null,
+    "images_false_mask": 0,
+    "false_mask_pct": 0.0,
+    "images_without_text": 20,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 0.0
+   },
+   "new": {
+    "text_boxes": 0,
+    "found": 0,
+    "removed": 0,
+    "found_pct": null,
+    "removed_pct": null,
+    "images": 20,
+    "images_with_text": 0,
+    "images_clean": 0,
+    "clean_pct": null,
+    "images_false_mask": 3,
+    "false_mask_pct": 15.0,
+    "images_without_text": 20,
+    "notext_false_mask": 3,
+    "notext_false_mask_pct": 15.0,
+    "area_outside_pct": 0.0
+   },
+   "composition": {
+    "images": 20,
+    "frames": 1282,
+    "text_boxes": 0,
+    "images_with_text": 0,
+    "derived": 20,
+    "multiframe": 20
+   },
+   "in_sets": [
+    "midib"
+   ]
+  },
   "MG": {
-   "name": "Mammography",
+   "name": "Mammography (2D)",
    "old": {
     "text_boxes": 6,
     "found": 5,
     "removed": 1,
     "found_pct": 83.33,
     "removed_pct": 16.67,
-    "images": 32,
+    "images": 12,
     "images_with_text": 4,
     "images_clean": 0,
     "clean_pct": 0.0,
     "images_false_mask": 12,
-    "false_mask_pct": 37.5,
-    "images_without_text": 28,
+    "false_mask_pct": 100.0,
+    "images_without_text": 8,
     "notext_false_mask": 8,
-    "notext_false_mask_pct": 28.57,
-    "area_outside_pct": 2.08
+    "notext_false_mask_pct": 100.0,
+    "area_outside_pct": 5.55
    },
    "new": {
     "text_boxes": 6,
@@ -1814,24 +2013,24 @@
     "removed": 6,
     "found_pct": 100.0,
     "removed_pct": 100.0,
-    "images": 32,
+    "images": 12,
     "images_with_text": 4,
     "images_clean": 4,
     "clean_pct": 100.0,
-    "images_false_mask": 5,
-    "false_mask_pct": 15.62,
-    "images_without_text": 28,
-    "notext_false_mask": 3,
-    "notext_false_mask_pct": 10.71,
-    "area_outside_pct": 0.16
+    "images_false_mask": 2,
+    "false_mask_pct": 16.67,
+    "images_without_text": 8,
+    "notext_false_mask": 0,
+    "notext_false_mask_pct": 0.0,
+    "area_outside_pct": 0.42
    },
    "composition": {
-    "images": 32,
-    "frames": 1294,
+    "images": 12,
+    "frames": 12,
     "text_boxes": 6,
     "images_with_text": 4,
-    "derived": 30,
-    "multiframe": 20
+    "derived": 10,
+    "multiframe": 0
    },
    "in_sets": [
     "midib",
@@ -2347,6 +2546,2007 @@
    "area_outside_pct": 77.62
   }
  },
+ "cv": {
+  "sub": "The production model is the result of one training run. To estimate how much the results depend on that run, the training recipe of the production model (same data sets, weights and settings) was repeated 5 times in a 5-fold cross-validation. All labelled real images of the training and held-out parts of the 7 real training sets were pooled and split into 5 folds by patient. Each fold trained a new model on the other 4 folds and was tested on its own fold, so that every labelled image was tested exactly once. All 5 models were also run in the production container on two fixed test sets, the CT and MR captures and a random sample of 1,500 MIDI-B images. <b>On the fixed sets, where only the training run differs, the spread was small:</b> on the CT and MR captures the models removed 92.7&nbsp;±&nbsp;0.4&nbsp;% of the text regions (mean&nbsp;±&nbsp;SD; range 92.1–93.1&nbsp;%) and masked image content on 11.1&nbsp;±&nbsp;2.2&nbsp;% of the images (range 8.5–13.8&nbsp;%). The production model did slightly better than all 5 fold models there (93.8&nbsp;% and 8.0&nbsp;%): it removed 1.1 percentage points more text than the mean fold model. Part of this difference may come from the training data, since each fold model was trained on a different selection of images. On the MIDI-B sample the production model's rate of false-positive masks (2.6&nbsp;%) lies within the range of the fold models (2.0–2.7&nbsp;%). On the held-out folds the spread also reflects which patients a fold received. It is large for false-positive masks on the ultrasound sets and the liver cine loops, which have few patients or loops per fold.",
+  "rows": [
+   {
+    "id": "ctmr",
+    "name": "CT and MR captures",
+    "fixed": true,
+    "folds": [
+     {
+      "removed": 92.10526315789474,
+      "found": 95.90643274853801,
+      "fp": 12.82051282051282,
+      "boxes": 1710,
+      "images": 585,
+      "fp_images": 75,
+      "files": null
+     },
+     {
+      "removed": 92.57309941520468,
+      "found": 96.14035087719299,
+      "fp": 10.76923076923077,
+      "boxes": 1710,
+      "images": 585,
+      "fp_images": 63,
+      "files": null
+     },
+     {
+      "removed": 93.09941520467837,
+      "found": 96.37426900584796,
+      "fp": 8.547008547008547,
+      "boxes": 1710,
+      "images": 585,
+      "fp_images": 50,
+      "files": null
+     },
+     {
+      "removed": 92.80701754385964,
+      "found": 95.84795321637426,
+      "fp": 13.846153846153847,
+      "boxes": 1710,
+      "images": 585,
+      "fp_images": 81,
+      "files": null
+     },
+     {
+      "removed": 92.69005847953217,
+      "found": 95.43859649122807,
+      "fp": 9.572649572649574,
+      "boxes": 1710,
+      "images": 585,
+      "fp_images": 56,
+      "files": null
+     }
+    ],
+    "removed": {
+     "mean": 92.65497076023391,
+     "sd": 0.3642669357285953,
+     "min": 92.10526315789474,
+     "max": 93.09941520467837,
+     "n": 5
+    },
+    "found": {
+     "mean": 95.94152046783626,
+     "sd": 0.34990117664682296,
+     "min": 95.43859649122807,
+     "max": 96.37426900584796,
+     "n": 5
+    },
+    "fp": {
+     "mean": 11.111111111111112,
+     "sd": 2.2057244274468273,
+     "min": 8.547008547008547,
+     "max": 13.846153846153847,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 8550,
+     "found": 8203,
+     "removed": 7922,
+     "images": 2925,
+     "fp_images": 325,
+     "removed_share": 0.9265497076023392,
+     "found_share": 0.9594152046783626,
+     "fp_share": 0.1111111111111111
+    },
+    "sub": "same 585 images in every fold · 1,710 text regions",
+    "prod": {
+     "removed": 93.8,
+     "found": 95.56,
+     "fp": 8.03
+    }
+   },
+   {
+    "id": "midib_s",
+    "name": "MIDI-B, random sample",
+    "fixed": true,
+    "folds": [
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 2.0,
+      "boxes": 2,
+      "images": 1500,
+      "fp_images": 30,
+      "files": null
+     },
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 2.3333333333333335,
+      "boxes": 2,
+      "images": 1500,
+      "fp_images": 35,
+      "files": null
+     },
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 2.4,
+      "boxes": 2,
+      "images": 1500,
+      "fp_images": 36,
+      "files": null
+     },
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 2.3333333333333335,
+      "boxes": 2,
+      "images": 1500,
+      "fp_images": 35,
+      "files": null
+     },
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 2.7333333333333334,
+      "boxes": 2,
+      "images": 1500,
+      "fp_images": 41,
+      "files": null
+     }
+    ],
+    "removed": {
+     "mean": 100.0,
+     "sd": 0.0,
+     "min": 100.0,
+     "max": 100.0,
+     "n": 5
+    },
+    "found": {
+     "mean": 100.0,
+     "sd": 0.0,
+     "min": 100.0,
+     "max": 100.0,
+     "n": 5
+    },
+    "fp": {
+     "mean": 2.36,
+     "sd": 0.260768096208106,
+     "min": 2.0,
+     "max": 2.7333333333333334,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 10,
+     "found": 10,
+     "removed": 10,
+     "images": 7500,
+     "fp_images": 177,
+     "removed_share": 1.0,
+     "found_share": 1.0,
+     "fp_share": 0.0236
+    },
+    "sub": "same 1,500 images in every fold · 2 text regions",
+    "prod": {
+     "removed": 100.0,
+     "found": 100.0,
+     "fp": 2.6
+    }
+   },
+   {
+    "id": "markers",
+    "name": "X-ray lead markers and initials",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 98.57142857142858,
+      "found": 99.28571428571429,
+      "fp": 7.142857142857142,
+      "boxes": 140,
+      "images": 84,
+      "fp_images": 6,
+      "files": 84
+     },
+     {
+      "removed": 97.85714285714285,
+      "found": 98.57142857142858,
+      "fp": 7.142857142857142,
+      "boxes": 140,
+      "images": 70,
+      "fp_images": 5,
+      "files": 70
+     },
+     {
+      "removed": 92.85714285714286,
+      "found": 97.85714285714285,
+      "fp": 8.333333333333332,
+      "boxes": 140,
+      "images": 72,
+      "fp_images": 6,
+      "files": 72
+     },
+     {
+      "removed": 98.57142857142858,
+      "found": 100.0,
+      "fp": 11.904761904761903,
+      "boxes": 140,
+      "images": 84,
+      "fp_images": 10,
+      "files": 84
+     },
+     {
+      "removed": 99.28571428571429,
+      "found": 100.0,
+      "fp": 7.792207792207792,
+      "boxes": 140,
+      "images": 77,
+      "fp_images": 6,
+      "files": 77
+     }
+    ],
+    "removed": {
+     "mean": 97.42857142857143,
+     "sd": 2.604940361258638,
+     "min": 92.85714285714286,
+     "max": 99.28571428571429,
+     "n": 5
+    },
+    "found": {
+     "mean": 99.14285714285714,
+     "sd": 0.9313146293146646,
+     "min": 97.85714285714285,
+     "max": 100.0,
+     "n": 5
+    },
+    "fp": {
+     "mean": 8.463203463203463,
+     "sd": 1.987338343054204,
+     "min": 7.142857142857142,
+     "max": 11.904761904761903,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 700,
+     "found": 694,
+     "removed": 682,
+     "images": 387,
+     "fp_images": 33,
+     "removed_share": 0.9742857142857143,
+     "found_share": 0.9914285714285714,
+     "fp_share": 0.08527131782945736
+    },
+    "sub": "70–84 files per fold · 700 text regions"
+   },
+   {
+    "id": "us",
+    "name": "Ultrasound, set 1",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 99.58598726114649,
+      "found": 99.87261146496816,
+      "fp": 4.098360655737705,
+      "boxes": 3140,
+      "images": 122,
+      "fp_images": 5,
+      "files": 122
+     },
+     {
+      "removed": 99.4639175257732,
+      "found": 99.91752577319588,
+      "fp": 45.348837209302324,
+      "boxes": 2425,
+      "images": 86,
+      "fp_images": 39,
+      "files": 86
+     },
+     {
+      "removed": 98.6879100281162,
+      "found": 100.0,
+      "fp": 61.47540983606557,
+      "boxes": 2134,
+      "images": 122,
+      "fp_images": 75,
+      "files": 122
+     },
+     {
+      "removed": 99.52941176470588,
+      "found": 100.0,
+      "fp": 24.875621890547265,
+      "boxes": 2125,
+      "images": 201,
+      "fp_images": 50,
+      "files": 90
+     },
+     {
+      "removed": 98.96665100986378,
+      "found": 99.76514795678723,
+      "fp": 35.83815028901734,
+      "boxes": 2129,
+      "images": 173,
+      "fp_images": 62,
+      "files": 106
+     }
+    ],
+    "removed": {
+     "mean": 99.24677551792112,
+     "sd": 0.39777471074147197,
+     "min": 98.6879100281162,
+     "max": 99.58598726114649,
+     "n": 5
+    },
+    "found": {
+     "mean": 99.91105703899025,
+     "sd": 0.0982739380250486,
+     "min": 99.76514795678723,
+     "max": 100.0,
+     "n": 5
+    },
+    "fp": {
+     "mean": 34.32727597613404,
+     "sd": 21.586452995361764,
+     "min": 4.098360655737705,
+     "max": 61.47540983606557,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 11953,
+     "found": 11942,
+     "removed": 11867,
+     "images": 704,
+     "fp_images": 231,
+     "removed_share": 0.9928051535179453,
+     "found_share": 0.9990797289383418,
+     "fp_share": 0.328125
+    },
+    "sub": "86–122 files per fold · 11,953 text regions"
+   },
+   {
+    "id": "us2",
+    "name": "Ultrasound, set 2",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 93.67567855809737,
+      "found": 94.30491121420572,
+      "fp": 1.4941302027748131,
+      "boxes": 18753,
+      "images": 937,
+      "fp_images": 14,
+      "files": 236
+     },
+     {
+      "removed": 98.685561716985,
+      "found": 99.97946190182789,
+      "fp": 59.226190476190474,
+      "boxes": 4869,
+      "images": 336,
+      "fp_images": 199,
+      "files": 59
+     },
+     {
+      "removed": 99.85190670122176,
+      "found": 99.96297667530544,
+      "fp": 99.2,
+      "boxes": 2701,
+      "images": 375,
+      "fp_images": 372,
+      "files": 21
+     },
+     {
+      "removed": 99.84939759036145,
+      "found": 99.8995983935743,
+      "fp": 9.45945945945946,
+      "boxes": 1992,
+      "images": 74,
+      "fp_images": 7,
+      "files": 74
+     },
+     {
+      "removed": 99.28507596067918,
+      "found": 99.37444146559427,
+      "fp": 24.528301886792452,
+      "boxes": 1119,
+      "images": 53,
+      "fp_images": 13,
+      "files": 53
+     }
+    ],
+    "removed": {
+     "mean": 98.26952410546895,
+     "sd": 2.612842546228645,
+     "min": 93.67567855809737,
+     "max": 99.85190670122176,
+     "n": 5
+    },
+    "found": {
+     "mean": 98.70427793010153,
+     "sd": 2.471980702218287,
+     "min": 94.30491121420572,
+     "max": 99.97946190182789,
+     "n": 5
+    },
+    "fp": {
+     "mean": 38.78161640504344,
+     "sd": 40.37841061495595,
+     "min": 1.4941302027748131,
+     "max": 99.2,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 29434,
+     "found": 28355,
+     "removed": 28169,
+     "images": 1775,
+     "fp_images": 605,
+     "removed_share": 0.9570224909968064,
+     "found_share": 0.9633417136644696,
+     "fp_share": 0.3408450704225352
+    },
+    "sub": "21–236 files per fold · 29,434 text regions"
+   },
+   {
+    "id": "kaggle",
+    "name": "Endoscopy and US (Kaggle)",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 98.00450595429675,
+      "found": 99.35629224332153,
+      "fp": 7.870967741935483,
+      "boxes": 3107,
+      "images": 775,
+      "fp_images": 61,
+      "files": 1144
+     },
+     {
+      "removed": 97.53047827446076,
+      "found": 99.24976555173491,
+      "fp": 19.77329974811083,
+      "boxes": 3199,
+      "images": 794,
+      "fp_images": 157,
+      "files": 1071
+     },
+     {
+      "removed": 98.48818897637796,
+      "found": 99.59055118110236,
+      "fp": 17.345597897503286,
+      "boxes": 3175,
+      "images": 761,
+      "fp_images": 132,
+      "files": 1062
+     },
+     {
+      "removed": 98.53536927391711,
+      "found": 99.62605172951075,
+      "fp": 18.44059405940594,
+      "boxes": 3209,
+      "images": 808,
+      "fp_images": 149,
+      "files": 1075
+     },
+     {
+      "removed": 98.41319228375855,
+      "found": 99.53329184816428,
+      "fp": 17.676143386897404,
+      "boxes": 3214,
+      "images": 809,
+      "fp_images": 143,
+      "files": 1071
+     }
+    ],
+    "removed": {
+     "mean": 98.19434695256223,
+     "sd": 0.4264076289172841,
+     "min": 97.53047827446076,
+     "max": 98.53536927391711,
+     "n": 5
+    },
+    "found": {
+     "mean": 99.47119051076677,
+     "sd": 0.16149006714390424,
+     "min": 99.24976555173491,
+     "max": 99.62605172951075,
+     "n": 5
+    },
+    "fp": {
+     "mean": 16.22132056677059,
+     "sd": 4.7605312779505295,
+     "min": 7.870967741935483,
+     "max": 19.77329974811083,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 15904,
+     "found": 15820,
+     "removed": 15617,
+     "images": 3947,
+     "fp_images": 642,
+     "removed_share": 0.9819542253521126,
+     "found_share": 0.9947183098591549,
+     "fp_share": 0.1626551811502407
+    },
+    "sub": "1062–1144 files per fold · 15,904 text regions"
+   },
+   {
+    "id": "dental",
+    "name": "Dental panoramic radiographs",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 98.0392156862745,
+      "found": 100.0,
+      "fp": 6.451612903225806,
+      "boxes": 102,
+      "images": 93,
+      "fp_images": 6,
+      "files": 101
+     },
+     {
+      "removed": 91.91919191919192,
+      "found": 100.0,
+      "fp": 6.8181818181818175,
+      "boxes": 99,
+      "images": 88,
+      "fp_images": 6,
+      "files": 99
+     },
+     {
+      "removed": 93.6842105263158,
+      "found": 100.0,
+      "fp": 5.681818181818182,
+      "boxes": 95,
+      "images": 88,
+      "fp_images": 5,
+      "files": 103
+     },
+     {
+      "removed": 88.3495145631068,
+      "found": 99.02912621359224,
+      "fp": 8.88888888888889,
+      "boxes": 103,
+      "images": 90,
+      "fp_images": 8,
+      "files": 97
+     },
+     {
+      "removed": 95.91836734693877,
+      "found": 100.0,
+      "fp": 7.865168539325842,
+      "boxes": 98,
+      "images": 89,
+      "fp_images": 7,
+      "files": 100
+     }
+    ],
+    "removed": {
+     "mean": 93.58210000836556,
+     "sd": 3.7242336646750114,
+     "min": 88.3495145631068,
+     "max": 98.0392156862745,
+     "n": 5
+    },
+    "found": {
+     "mean": 99.80582524271846,
+     "sd": 0.43418795679607547,
+     "min": 99.02912621359224,
+     "max": 100.0,
+     "n": 5
+    },
+    "fp": {
+     "mean": 7.1411340662881075,
+     "sd": 1.2538155045305965,
+     "min": 5.681818181818182,
+     "max": 8.88888888888889,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 497,
+     "found": 496,
+     "removed": 465,
+     "images": 448,
+     "fp_images": 32,
+     "removed_share": 0.9356136820925554,
+     "found_share": 0.9979879275653923,
+     "fp_share": 0.07142857142857142
+    },
+    "sub": "97–103 files per fold · 497 text regions"
+   },
+   {
+    "id": "xr",
+    "name": "Radiographs (IDC)",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 99.375,
+      "found": 100.0,
+      "fp": 7.79816513761468,
+      "boxes": 320,
+      "images": 218,
+      "fp_images": 17,
+      "files": 230
+     },
+     {
+      "removed": 99.05956112852664,
+      "found": 100.0,
+      "fp": 6.763285024154589,
+      "boxes": 319,
+      "images": 207,
+      "fp_images": 14,
+      "files": 220
+     },
+     {
+      "removed": 98.42767295597484,
+      "found": 99.68553459119497,
+      "fp": 9.047619047619047,
+      "boxes": 318,
+      "images": 210,
+      "fp_images": 19,
+      "files": 224
+     },
+     {
+      "removed": 97.16981132075472,
+      "found": 99.05660377358491,
+      "fp": 7.5829383886255926,
+      "boxes": 318,
+      "images": 211,
+      "fp_images": 16,
+      "files": 224
+     },
+     {
+      "removed": 97.77070063694268,
+      "found": 99.68152866242038,
+      "fp": 8.25242718446602,
+      "boxes": 314,
+      "images": 206,
+      "fp_images": 17,
+      "files": 223
+     }
+    ],
+    "removed": {
+     "mean": 98.36054920843978,
+     "sd": 0.9066437730539062,
+     "min": 97.16981132075472,
+     "max": 99.375,
+     "n": 5
+    },
+    "found": {
+     "mean": 99.68473340544006,
+     "sd": 0.3851440633002704,
+     "min": 99.05660377358491,
+     "max": 100.0,
+     "n": 5
+    },
+    "fp": {
+     "mean": 7.888886956495986,
+     "sd": 0.8431542327837611,
+     "min": 6.763285024154589,
+     "max": 9.047619047619047,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 1589,
+     "found": 1584,
+     "removed": 1563,
+     "images": 1052,
+     "fp_images": 83,
+     "removed_share": 0.9836375078665828,
+     "found_share": 0.9968533668974198,
+     "fp_share": 0.07889733840304182
+    },
+    "sub": "220–230 files per fold · 1,589 text regions"
+   },
+   {
+    "id": "liver",
+    "name": "Liver ultrasound cine loops",
+    "fixed": false,
+    "folds": [
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 0.0,
+      "boxes": 2865,
+      "images": 483,
+      "fp_images": 0,
+      "files": 2
+     },
+     {
+      "removed": 100.0,
+      "found": 100.0,
+      "fp": 0.0,
+      "boxes": 2824,
+      "images": 459,
+      "fp_images": 0,
+      "files": 6
+     },
+     {
+      "removed": 98.86885825379993,
+      "found": 100.0,
+      "fp": 0.8456659619450317,
+      "boxes": 2829,
+      "images": 473,
+      "fp_images": 4,
+      "files": 7
+     },
+     {
+      "removed": 94.95559502664298,
+      "found": 100.0,
+      "fp": 22.76422764227642,
+      "boxes": 2815,
+      "images": 369,
+      "fp_images": 84,
+      "files": 6
+     },
+     {
+      "removed": 98.79304224352148,
+      "found": 100.0,
+      "fp": 28.8135593220339,
+      "boxes": 2817,
+      "images": 354,
+      "fp_images": 102,
+      "files": 9
+     }
+    ],
+    "removed": {
+     "mean": 98.52349910479288,
+     "sd": 2.0785797881854378,
+     "min": 94.95559502664298,
+     "max": 100.0,
+     "n": 5
+    },
+    "found": {
+     "mean": 100.0,
+     "sd": 0.0,
+     "min": 100.0,
+     "max": 100.0,
+     "n": 5
+    },
+    "fp": {
+     "mean": 10.484690585251071,
+     "sd": 14.137739640150038,
+     "min": 0.0,
+     "max": 28.8135593220339,
+     "n": 5
+    },
+    "pooled": {
+     "boxes": 14150,
+     "found": 14150,
+     "removed": 13942,
+     "images": 2138,
+     "fp_images": 190,
+     "removed_share": 0.9853003533568905,
+     "found_share": 1.0,
+     "fp_share": 0.08886810102899906
+    },
+    "sub": "2–9 files per fold · 14,150 text regions"
+   }
+  ],
+  "nfold": 5
+ },
+ "training": {
+  "run": "v13_v6s",
+  "base_model": "PP-OCRv6_small_det_onnx",
+  "epochs": 20,
+  "iters_per_epoch": 1000,
+  "batch": 16,
+  "samples_drawn": 320000,
+  "crop": 640,
+  "negative_share": 0.15,
+  "val_share": 0.05,
+  "frames": 15952,
+  "frames_text_sets": 15038,
+  "frames_negatives": 914,
+  "files": 13385,
+  "text_boxes": 232253,
+  "text_boxes_synthetic": 179113,
+  "text_boxes_real": 53140,
+  "backgrounds": {
+   "real": 10378,
+   "phantom": 674,
+   "page": 567,
+   "screen": 566,
+   "rendering": 1200
+  },
+  "sets": [
+   {
+    "id": "gen",
+    "name": "Generated text",
+    "kind": "synthetic",
+    "description": "Text drawn into medical images, screen captures and report pages: about 60 fonts, sizes, colours, outlines and shadows, single lines and blocks at typical overlay positions.",
+    "weight": 1.0,
+    "files": 4003,
+    "frames": 4003,
+    "frames_with_text": 4003,
+    "text_boxes": 132481,
+    "frames_without_text": 0,
+    "sample_share": 16.42,
+    "backgrounds": {
+     "real": 2391,
+     "phantom": 479,
+     "page": 567,
+     "screen": 566
+    },
+    "modalities": {
+     "OT": {
+      "frames": 1234,
+      "text_boxes": 73467,
+      "files": 1234
+     },
+     "DX": {
+      "frames": 676,
+      "text_boxes": 17423,
+      "files": 676
+     },
+     "MR": {
+      "frames": 519,
+      "text_boxes": 8582,
+      "files": 519
+     },
+     "CT": {
+      "frames": 510,
+      "text_boxes": 10143,
+      "files": 510
+     },
+     "PT": {
+      "frames": 407,
+      "text_boxes": 6997,
+      "files": 407
+     },
+     "MG": {
+      "frames": 193,
+      "text_boxes": 4768,
+      "files": 193
+     },
+     "CR": {
+      "frames": 183,
+      "text_boxes": 4805,
+      "files": 183
+     },
+     "XA": {
+      "frames": 114,
+      "text_boxes": 2917,
+      "files": 114
+     },
+     "NM": {
+      "frames": 57,
+      "text_boxes": 1428,
+      "files": 57
+     },
+     "CTPT": {
+      "frames": 54,
+      "text_boxes": 754,
+      "files": 54
+     },
+     "RF": {
+      "frames": 37,
+      "text_boxes": 759,
+      "files": 37
+     },
+     "OP": {
+      "frames": 19,
+      "text_boxes": 438,
+      "files": 19
+     }
+    },
+    "modality_keys": [
+     "OT",
+     "DX",
+     "MR",
+     "CT",
+     "PET",
+     "MG",
+     "CR",
+     "XA",
+     "NM",
+     "CTPT",
+     "RF",
+     "OP"
+    ]
+   },
+   {
+    "id": "tilt",
+    "name": "Generated text, rotated and mirrored",
+    "kind": "synthetic",
+    "description": "As the generated text, with lines rotated by any angle and mirrored, like lead markers and labels on rotated radiographs.",
+    "weight": 1.5,
+    "files": 1125,
+    "frames": 1125,
+    "frames_with_text": 1125,
+    "text_boxes": 23154,
+    "frames_without_text": 0,
+    "sample_share": 6.92,
+    "backgrounds": {
+     "real": 930,
+     "phantom": 195
+    },
+    "modalities": {
+     "DX": {
+      "frames": 276,
+      "text_boxes": 6623,
+      "files": 276
+     },
+     "CT": {
+      "frames": 202,
+      "text_boxes": 4111,
+      "files": 202
+     },
+     "MR": {
+      "frames": 190,
+      "text_boxes": 3107,
+      "files": 190
+     },
+     "PT": {
+      "frames": 154,
+      "text_boxes": 2691,
+      "files": 154
+     },
+     "MG": {
+      "frames": 93,
+      "text_boxes": 2224,
+      "files": 93
+     },
+     "CR": {
+      "frames": 65,
+      "text_boxes": 1473,
+      "files": 65
+     },
+     "XA": {
+      "frames": 39,
+      "text_boxes": 851,
+      "files": 39
+     },
+     "OT": {
+      "frames": 35,
+      "text_boxes": 705,
+      "files": 35
+     },
+     "NM": {
+      "frames": 25,
+      "text_boxes": 582,
+      "files": 25
+     },
+     "CTPT": {
+      "frames": 22,
+      "text_boxes": 278,
+      "files": 22
+     },
+     "RF": {
+      "frames": 19,
+      "text_boxes": 405,
+      "files": 19
+     },
+     "OP": {
+      "frames": 5,
+      "text_boxes": 104,
+      "files": 5
+     }
+    },
+    "modality_keys": [
+     "DX",
+     "CT",
+     "MR",
+     "PET",
+     "MG",
+     "CR",
+     "XA",
+     "OT",
+     "NM",
+     "CTPT",
+     "RF",
+     "OP"
+    ]
+   },
+   {
+    "id": "colour",
+    "name": "Colour renderings and viewer graphics",
+    "kind": "synthetic",
+    "description": "Colour volume renderings of procedural 3D phantoms (CBCT-, angiography- and torso-like) and gray images as RGB, with viewer graphics (arrows, rulers, crosshairs, ROI shapes) that are not text; text drawn in viewer colours; 20 % without text.",
+    "weight": 1.5,
+    "files": 1419,
+    "frames": 1419,
+    "frames_with_text": 1131,
+    "text_boxes": 23478,
+    "frames_without_text": 288,
+    "sample_share": 8.73,
+    "backgrounds": {
+     "rendering": 1200,
+     "real": 219
+    },
+    "modalities": {
+     "OT": {
+      "frames": 912,
+      "text_boxes": 19658,
+      "files": 912
+     },
+     "CT": {
+      "frames": 354,
+      "text_boxes": 1268,
+      "files": 354
+     },
+     "MR": {
+      "frames": 81,
+      "text_boxes": 1278,
+      "files": 81
+     },
+     "PT": {
+      "frames": 72,
+      "text_boxes": 1274,
+      "files": 72
+     }
+    },
+    "modality_keys": [
+     "OT",
+     "CT",
+     "MR",
+     "PET"
+    ]
+   },
+   {
+    "id": "markers",
+    "name": "X-ray lead markers and initials",
+    "kind": "real",
+    "description": "Lead markers, technologist initials and positioning text on radiographs, mammograms and angiograms, reviewed by hand on contact sheets.",
+    "weight": 2.0,
+    "files": 274,
+    "frames": 274,
+    "frames_with_text": 274,
+    "text_boxes": 500,
+    "frames_without_text": 0,
+    "sample_share": 2.25,
+    "backgrounds": {
+     "real": 274
+    },
+    "modalities": {
+     "DX": {
+      "frames": 167,
+      "text_boxes": 248,
+      "files": 167
+     },
+     "CR": {
+      "frames": 79,
+      "text_boxes": 181,
+      "files": 79
+     },
+     "MG": {
+      "frames": 17,
+      "text_boxes": 25,
+      "files": 17
+     },
+     "XA": {
+      "frames": 9,
+      "text_boxes": 15,
+      "files": 9
+     },
+     "NM": {
+      "frames": 2,
+      "text_boxes": 31,
+      "files": 2
+     }
+    },
+    "modality_keys": [
+     "DX",
+     "CR",
+     "MG",
+     "XA",
+     "NM"
+    ]
+   },
+   {
+    "id": "nq",
+    "name": "Report pages",
+    "kind": "real",
+    "description": "Five report pages of a brain-MRI volumetry product, at 30 to 80 % of their size; labels from the detections at full size.",
+    "weight": 8.0,
+    "files": 24,
+    "frames": 24,
+    "frames_with_text": 24,
+    "text_boxes": 4445,
+    "frames_without_text": 0,
+    "sample_share": 0.79,
+    "backgrounds": {
+     "real": 24
+    },
+    "modalities": {
+     "OT": {
+      "frames": 24,
+      "text_boxes": 4445,
+      "files": 24
+     }
+    },
+    "modality_keys": [
+     "OT"
+    ]
+   },
+   {
+    "id": "us",
+    "name": "Ultrasound, set 1",
+    "kind": "real",
+    "description": "Ultrasound overlays of five vendors (training series).",
+    "weight": 8.0,
+    "files": 313,
+    "frames": 313,
+    "frames_with_text": 313,
+    "text_boxes": 5791,
+    "frames_without_text": 0,
+    "sample_share": 10.27,
+    "backgrounds": {
+     "real": 313
+    },
+    "modalities": {
+     "US": {
+      "frames": 313,
+      "text_boxes": 5791,
+      "files": 313
+     }
+    },
+    "modality_keys": [
+     "US"
+    ]
+   },
+   {
+    "id": "us2",
+    "name": "Ultrasound, set 2",
+    "kind": "real",
+    "description": "Echocardiography, Doppler and gynaecological cine loops (training series; subsampled frames).",
+    "weight": 3.0,
+    "files": 304,
+    "frames": 1269,
+    "frames_with_text": 1269,
+    "text_boxes": 18988,
+    "frames_without_text": 0,
+    "sample_share": 15.62,
+    "backgrounds": {
+     "real": 304
+    },
+    "modalities": {
+     "US": {
+      "frames": 1269,
+      "text_boxes": 18988,
+      "files": 304
+     }
+    },
+    "modality_keys": [
+     "US"
+    ]
+   },
+   {
+    "id": "kaggle",
+    "name": "Endoscopy and ultrasound (Kaggle)",
+    "kind": "real",
+    "description": "Colonoscopy and capsule endoscopy overlays, breast and fetal ultrasound (training images).",
+    "weight": 0.5,
+    "files": 3834,
+    "frames": 3834,
+    "frames_with_text": 2817,
+    "text_boxes": 11374,
+    "frames_without_text": 1017,
+    "sample_share": 7.86,
+    "backgrounds": {
+     "real": 3834
+    },
+    "modalities": {
+     "ES": {
+      "frames": 2478,
+      "text_boxes": 9478,
+      "files": 2478
+     },
+     "US": {
+      "frames": 1356,
+      "text_boxes": 1896,
+      "files": 1356
+     }
+    },
+    "modality_keys": [
+     "Endoscopy",
+     "US"
+    ]
+   },
+   {
+    "id": "dental",
+    "name": "Dental panoramic radiographs (Kaggle)",
+    "kind": "real",
+    "description": "Left/right markers and labels on dental panoramic radiographs (training images).",
+    "weight": 2.0,
+    "files": 358,
+    "frames": 358,
+    "frames_with_text": 325,
+    "text_boxes": 365,
+    "frames_without_text": 33,
+    "sample_share": 2.94,
+    "backgrounds": {
+     "real": 358
+    },
+    "modalities": {
+     "PX": {
+      "frames": 358,
+      "text_boxes": 365,
+      "files": 358
+     }
+    },
+    "modality_keys": [
+     "Dental panoramic"
+    ]
+   },
+   {
+    "id": "xr",
+    "name": "Radiographs (IDC)",
+    "kind": "real",
+    "description": "Lead markers, initials and labels on CR and DX chest radiographs (training series).",
+    "weight": 2.0,
+    "files": 797,
+    "frames": 797,
+    "frames_with_text": 744,
+    "text_boxes": 1115,
+    "frames_without_text": 53,
+    "sample_share": 6.54,
+    "backgrounds": {
+     "real": 797
+    },
+    "modalities": {
+     "DX": {
+      "frames": 503,
+      "text_boxes": 561,
+      "files": 503
+     },
+     "CR": {
+      "frames": 294,
+      "text_boxes": 554,
+      "files": 294
+     }
+    },
+    "modality_keys": [
+     "DX",
+     "CR"
+    ]
+   },
+   {
+    "id": "liver",
+    "name": "Liver ultrasound cine loops (IDC)",
+    "kind": "real",
+    "description": "Contrast-enhanced liver ultrasound cine loops (training series).",
+    "weight": 1.0,
+    "files": 22,
+    "frames": 1622,
+    "frames_with_text": 1622,
+    "text_boxes": 10562,
+    "frames_without_text": 0,
+    "sample_share": 6.65,
+    "backgrounds": {
+     "real": 22
+    },
+    "modalities": {
+     "US": {
+      "frames": 1622,
+      "text_boxes": 10562,
+      "files": 22
+     }
+    },
+    "modality_keys": [
+     "US"
+    ]
+   },
+   {
+    "id": "neg",
+    "name": "Images without text",
+    "kind": "negative",
+    "description": "CT, MR, PET, mammography, nuclear medicine and radiographs without burned-in text (ultrasound left out), sampled at a fixed share of every batch.",
+    "weight": null,
+    "files": 912,
+    "frames": 914,
+    "frames_with_text": 0,
+    "text_boxes": 0,
+    "frames_without_text": 914,
+    "sample_share": 15.0,
+    "backgrounds": {
+     "real": 912
+    },
+    "modalities": {
+     "MR": {
+      "frames": 238,
+      "text_boxes": 0,
+      "files": 238
+     },
+     "PT": {
+      "frames": 233,
+      "text_boxes": 0,
+      "files": 233
+     },
+     "CT": {
+      "frames": 225,
+      "text_boxes": 0,
+      "files": 225
+     },
+     "MG": {
+      "frames": 87,
+      "text_boxes": 0,
+      "files": 87
+     },
+     "CTPT": {
+      "frames": 40,
+      "text_boxes": 0,
+      "files": 40
+     },
+     "NM": {
+      "frames": 29,
+      "text_boxes": 0,
+      "files": 27
+     },
+     "DX": {
+      "frames": 19,
+      "text_boxes": 0,
+      "files": 19
+     },
+     "XA": {
+      "frames": 18,
+      "text_boxes": 0,
+      "files": 18
+     },
+     "CR": {
+      "frames": 12,
+      "text_boxes": 0,
+      "files": 12
+     },
+     "RF": {
+      "frames": 9,
+      "text_boxes": 0,
+      "files": 9
+     },
+     "OP": {
+      "frames": 4,
+      "text_boxes": 0,
+      "files": 4
+     }
+    },
+    "modality_keys": [
+     "MR",
+     "PET",
+     "CT",
+     "MG",
+     "CTPT",
+     "NM",
+     "DX",
+     "XA",
+     "CR",
+     "RF",
+     "OP"
+    ]
+   }
+  ],
+  "by_modality": [
+   {
+    "key": "US",
+    "name": "Ultrasound",
+    "frames": 4560,
+    "files": 1995,
+    "text_boxes_real": 37237,
+    "frames_with_text": 4052,
+    "frames_without_text": 508,
+    "frames_real": 4560
+   },
+   {
+    "key": "ES",
+    "name": "Endoscopy",
+    "frames": 2478,
+    "files": 2478,
+    "text_boxes_real": 9478,
+    "frames_with_text": 1969,
+    "frames_without_text": 509,
+    "frames_real": 2478
+   },
+   {
+    "key": "OT",
+    "name": "Secondary capture / other (OT)",
+    "frames": 2205,
+    "files": 2205,
+    "text_boxes_synthetic": 93830,
+    "frames_with_text": 2205,
+    "frames_without_text": 0,
+    "frames_synthetic": 2181,
+    "text_boxes_real": 4445,
+    "frames_real": 24
+   },
+   {
+    "key": "DX",
+    "name": "Digital X-ray (DX)",
+    "frames": 1641,
+    "files": 1641,
+    "text_boxes_synthetic": 24046,
+    "frames_with_text": 1574,
+    "frames_without_text": 67,
+    "frames_synthetic": 952,
+    "text_boxes_real": 809,
+    "frames_real": 670,
+    "frames_negative": 19
+   },
+   {
+    "key": "CT",
+    "name": "CT",
+    "frames": 1291,
+    "files": 1291,
+    "text_boxes_synthetic": 15522,
+    "frames_with_text": 778,
+    "frames_without_text": 513,
+    "frames_synthetic": 1066,
+    "text_boxes_real": 0,
+    "frames_negative": 225
+   },
+   {
+    "key": "MR",
+    "name": "MR",
+    "frames": 1028,
+    "files": 1028,
+    "text_boxes_synthetic": 12967,
+    "frames_with_text": 790,
+    "frames_without_text": 238,
+    "frames_synthetic": 790,
+    "text_boxes_real": 0,
+    "frames_negative": 238
+   },
+   {
+    "key": "PT",
+    "name": "PET",
+    "frames": 866,
+    "files": 866,
+    "text_boxes_synthetic": 10962,
+    "frames_with_text": 633,
+    "frames_without_text": 233,
+    "frames_synthetic": 633,
+    "text_boxes_real": 0,
+    "frames_negative": 233
+   },
+   {
+    "key": "CR",
+    "name": "Computed radiography (CR)",
+    "frames": 633,
+    "files": 633,
+    "text_boxes_synthetic": 6278,
+    "frames_with_text": 616,
+    "frames_without_text": 17,
+    "frames_synthetic": 248,
+    "text_boxes_real": 735,
+    "frames_real": 373,
+    "frames_negative": 12
+   },
+   {
+    "key": "MG",
+    "name": "Mammography (2D)",
+    "frames": 390,
+    "files": 390,
+    "text_boxes_synthetic": 6992,
+    "frames_with_text": 303,
+    "frames_without_text": 87,
+    "frames_synthetic": 286,
+    "text_boxes_real": 25,
+    "frames_real": 17,
+    "frames_negative": 87
+   },
+   {
+    "key": "PX",
+    "name": "Dental panoramic",
+    "frames": 358,
+    "files": 358,
+    "text_boxes_real": 365,
+    "frames_with_text": 325,
+    "frames_without_text": 33,
+    "frames_real": 358
+   },
+   {
+    "key": "XA",
+    "name": "Angiography (XA)",
+    "frames": 180,
+    "files": 180,
+    "text_boxes_synthetic": 3768,
+    "frames_with_text": 162,
+    "frames_without_text": 18,
+    "frames_synthetic": 153,
+    "text_boxes_real": 15,
+    "frames_real": 9,
+    "frames_negative": 18
+   },
+   {
+    "key": "CTPT",
+    "name": "CTPT (as in the header)",
+    "frames": 116,
+    "files": 116,
+    "text_boxes_synthetic": 1032,
+    "frames_with_text": 76,
+    "frames_without_text": 40,
+    "frames_synthetic": 76,
+    "text_boxes_real": 0,
+    "frames_negative": 40
+   },
+   {
+    "key": "NM",
+    "name": "Nuclear medicine (NM)",
+    "frames": 113,
+    "files": 111,
+    "text_boxes_synthetic": 2010,
+    "frames_with_text": 84,
+    "frames_without_text": 29,
+    "frames_synthetic": 82,
+    "text_boxes_real": 31,
+    "frames_real": 2,
+    "frames_negative": 29
+   },
+   {
+    "key": "RF",
+    "name": "Fluoroscopy (RF)",
+    "frames": 65,
+    "files": 65,
+    "text_boxes_synthetic": 1164,
+    "frames_with_text": 56,
+    "frames_without_text": 9,
+    "frames_synthetic": 56,
+    "text_boxes_real": 0,
+    "frames_negative": 9
+   },
+   {
+    "key": "OP",
+    "name": "Ophthalmic photography (OP)",
+    "frames": 28,
+    "files": 28,
+    "text_boxes_synthetic": 542,
+    "frames_with_text": 24,
+    "frames_without_text": 4,
+    "frames_synthetic": 24,
+    "text_boxes_real": 0,
+    "frames_negative": 4
+   }
+  ],
+  "sources": {
+   "collections": [
+    {
+     "id": "acrin_nsclc_fdg_pet",
+     "name": "ACRIN-NSCLC-FDG-PET",
+     "doi": "10.7937/tcia.2019.30ilqfcl",
+     "licence": "CC BY 3.0",
+     "reference": "Kinahan P, Muzi M, Bialecki B, et al. Positron Emission Tomography Pre- and Post-treatment Assessment for Locally Advanced Nonsmall Cell Lung Carcinoma (ACRIN 6668). The Cancer Imaging Archive; 2019.",
+     "images": 9,
+     "series": 9,
+     "via": "IDC"
+    },
+    {
+     "id": "b_mode_and_ceus_liver",
+     "name": "B-mode-and-CEUS-Liver",
+     "doi": "10.7937/tcia.2021.v4z7-tc39",
+     "licence": "CC BY 4.0",
+     "reference": "Eisenbrey J, Lyshchik A, Wessner C. Ultrasound data of a variety of liver masses. The Cancer Imaging Archive; 2021.",
+     "images": 22,
+     "series": 22,
+     "via": "IDC"
+    },
+    {
+     "id": "breast_diagnosis",
+     "name": "BREAST-DIAGNOSIS",
+     "doi": "10.7937/k9/tcia.2015.sdnrqxxr",
+     "licence": "CC BY 3.0",
+     "reference": "Bloch BN, Jain A, jaffe cc. Data From BREAST-DIAGNOSIS. The Cancer Imaging Archive; 2015.",
+     "images": 7,
+     "series": 7,
+     "via": "SIIM hackathon"
+    },
+    {
+     "id": "cbis_ddsm",
+     "name": "CBIS-DDSM",
+     "doi": "10.7937/k9/tcia.2016.7o02s9cy",
+     "licence": "CC BY 3.0",
+     "reference": "Sawyer-Lee R, Gimenez F, Hoogi A, et al. Curated Breast Imaging Subset of Digital Database for Screening Mammography (CBIS-DDSM). The Cancer Imaging Archive; 2016.",
+     "images": 23,
+     "series": 14,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_aml",
+     "name": "CMB-AML",
+     "doi": "10.7937/pcte-6m66",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Acute Myeloid Leukemia (CMB-AML). The Cancer Imaging Archive; 2023.",
+     "images": 8,
+     "series": 6,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_brca",
+     "name": "CMB-BRCA",
+     "doi": "10.7937/dx22-8j71",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Invasive Breast Carcinoma Cancer Collection (CMB-BRCA). The Cancer Imaging Archive; 2024.",
+     "images": 19,
+     "series": 5,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_crc",
+     "name": "CMB-CRC",
+     "doi": "10.7937/djg7-gz87",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Colorectal Cancer Collection (CMB-CRC). The Cancer Imaging Archive; 2022.",
+     "images": 216,
+     "series": 16,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_lca",
+     "name": "CMB-LCA",
+     "doi": "10.7937/3cx3-s132",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Lung Cancer Collection (CMB-LCA). The Cancer Imaging Archive; 2022.",
+     "images": 19,
+     "series": 10,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_mel",
+     "name": "CMB-MEL",
+     "doi": "10.7937/gwsp-wh72",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Melanoma Collection (CMB-MEL). The Cancer Imaging Archive; 2022.",
+     "images": 45,
+     "series": 3,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_mml",
+     "name": "CMB-MML",
+     "doi": "10.7937/szkb-sw39",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Multiple Myeloma Collection (CMB-MML). The Cancer Imaging Archive; 2022.",
+     "images": 23,
+     "series": 20,
+     "via": "IDC"
+    },
+    {
+     "id": "cmb_pca",
+     "name": "CMB-PCA",
+     "doi": "10.7937/25t7-6y12",
+     "licence": "CC BY 4.0",
+     "reference": "Cancer Moonshot Biobank. Cancer Moonshot Biobank - Prostate Cancer Collection (CMB-PCA). The Cancer Imaging Archive; 2022.",
+     "images": 9,
+     "series": 2,
+     "via": "IDC"
+    },
+    {
+     "id": "cmmd",
+     "name": "CMMD",
+     "doi": "10.7937/tcia.eqde-4b16",
+     "licence": "CC BY 4.0",
+     "reference": "Cui C, Li L, Cai H, et al. The Chinese Mammography Database (CMMD): An online mammography database with biopsy confirmed types for machine diagnosis of breast. The Cancer Imaging Archive; 2021.",
+     "images": 52,
+     "series": 19,
+     "via": "IDC"
+    },
+    {
+     "id": "covid_19_ar",
+     "name": "COVID-19-AR",
+     "doi": "10.7937/tcia.2020.py71-5978",
+     "licence": "CC BY 4.0",
+     "reference": "Desai S, Baghal A, Wongsurawat T, et al. Chest Imaging with Clinical and Genomic Correlates Representing a Rural COVID-19 Positive Population. The Cancer Imaging Archive; 2020.",
+     "images": 75,
+     "series": 75,
+     "via": "IDC"
+    },
+    {
+     "id": "covid_19_ny_sbu",
+     "name": "COVID-19-NY-SBU",
+     "doi": "10.7937/tcia.bbag-2923",
+     "licence": "CC BY 4.0",
+     "reference": "Saltz J, Saltz M, Prasanna P, et al. Stony Brook University COVID-19 Positive Cases. The Cancer Imaging Archive; 2021.",
+     "images": 391,
+     "series": 378,
+     "via": "IDC"
+    },
+    {
+     "id": "cptac_aml",
+     "name": "CPTAC-AML",
+     "doi": "10.7937/tcia.2019.b6foe619",
+     "licence": "CC BY 4.0",
+     "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Acute Myeloid Leukemia Collection (CPTAC-AML). The Cancer Imaging Archive; 2019.",
+     "images": 175,
+     "series": 2,
+     "via": "IDC"
+    },
+    {
+     "id": "cptac_pda",
+     "name": "CPTAC-PDA",
+     "doi": "10.7937/k9/tcia.2018.sc20fo18",
+     "licence": "CC BY 4.0",
+     "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection (CPTAC-PDA). The Cancer Imaging Archive; 2018.",
+     "images": 83,
+     "series": 2,
+     "via": "IDC"
+    },
+    {
+     "id": "cptac_ucec",
+     "name": "CPTAC-UCEC",
+     "doi": "10.7937/k9/tcia.2018.3r3juisw",
+     "licence": "CC BY 4.0",
+     "reference": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). The Clinical Proteomic Tumor Analysis Consortium Uterine Corpus Endometrial Carcinoma Collection (CPTAC-UCEC). The Cancer Imaging Archive; 2019.",
+     "images": 87,
+     "series": 2,
+     "via": "IDC"
+    },
+    {
+     "id": "gbm_dsc_mri_dro",
+     "name": "GBM-DSC-MRI-DRO",
+     "doi": "10.7937/tcia.2020.rmwvzwix",
+     "licence": "CC BY 4.0",
+     "reference": "Semmineh NB, Stokes AM, Bell LC, et al. GBM-DSC-MRI-DRO. The Cancer Imaging Archive; 2020.",
+     "images": 9,
+     "series": 9,
+     "via": "local collection"
+    },
+    {
+     "id": "lidc_idri",
+     "name": "LIDC-IDRI",
+     "doi": "10.7937/k9/tcia.2015.lo9ql9sx",
+     "licence": "CC BY 3.0",
+     "reference": "Armato III SG, McLennan G, Bidaut L, et al. Data From LIDC-IDRI. The Cancer Imaging Archive; 2015.",
+     "images": 848,
+     "series": 412,
+     "via": "local collection 447, IDC 400, SIIM hackathon 1"
+    },
+    {
+     "id": "midrc_ricord_1c",
+     "name": "MIDRC-RICORD-1C",
+     "doi": "10.7937/91ah-v663",
+     "licence": "CC BY-NC 4.0",
+     "reference": "Tsai E, Simpson S, Lungren MP, et al. Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID Radiology Database (RICORD) Release 1c - Chest x-ray, Covid+ (MIDRC-RICORD-1C). The Cancer Imaging Archive; 2021.",
+     "images": 26,
+     "series": 25,
+     "via": "IDC"
+    },
+    {
+     "id": "pelvic_reference_data",
+     "name": "Pelvic-Reference-Data",
+     "doi": "10.7937/tcia.2019.woskq5oo",
+     "licence": "CC BY 3.0",
+     "reference": "Yorke AA, McDonald GC, Solis D, et al. Pelvic Reference Data. The Cancer Imaging Archive; 2019.",
+     "images": 35,
+     "series": 35,
+     "via": "local collection"
+    },
+    {
+     "id": "prostate_mri",
+     "name": "PROSTATE-MRI",
+     "doi": "10.7937/k9/tcia.2016.6046gudv",
+     "licence": "CC BY 3.0",
+     "reference": "Choyke P, Turkbey B, Pinto P, et al. Data From PROSTATE-MRI. The Cancer Imaging Archive; 2016.",
+     "images": 1,
+     "series": 1,
+     "via": "local collection"
+    },
+    {
+     "id": "prostate_mri_us_biopsy",
+     "name": "Prostate-MRI-US-Biopsy",
+     "doi": "10.7937/tcia.2020.a61ioc1a",
+     "licence": "CC BY 4.0",
+     "reference": "Natarajan S, Priester A, Margolis D, et al. Prostate MRI and Ultrasound With Pathology and Coordinates of Tracked Biopsy (Prostate-MRI-US-Biopsy). The Cancer Imaging Archive; 2020.",
+     "images": 63,
+     "series": 63,
+     "via": "local collection"
+    },
+    {
+     "id": "prostatex",
+     "name": "PROSTATEx",
+     "doi": "10.7937/k9tcia.2017.murs5cl",
+     "licence": "CC BY 3.0",
+     "reference": "Litjens G, Debats O, Barentsz J, et al. SPIE-AAPM PROSTATEx Challenge Data. The Cancer Imaging Archive; 2017.",
+     "images": 254,
+     "series": 254,
+     "via": "local collection"
+    },
+    {
+     "id": "qin_breast_dce_mri",
+     "name": "QIN Breast DCE-MRI",
+     "doi": "10.7937/k9/tcia.2014.a2n1ixox",
+     "licence": "CC BY 3.0",
+     "reference": "Huang W, Tudorica A, Chui S, et al. Variations of dynamic contrast-enhanced magnetic resonance imaging in evaluation of breast cancer therapy response: a multicenter data analysis challenge (QIN Breast DCE-MRI). The Cancer Imaging Archive; 2014.",
+     "images": 7,
+     "series": 7,
+     "via": "local collection"
+    },
+    {
+     "id": "rider_pilot",
+     "name": "RIDER Pilot",
+     "doi": "10.7937/m87f-mz83",
+     "licence": "CC BY 4.0",
+     "reference": "Lung Image Database Consortium (LIDC). RIDER Pilot. The Cancer Imaging Archive; 2023.",
+     "images": 6,
+     "series": 3,
+     "via": "IDC"
+    },
+    {
+     "id": "soft_tissue_sarcoma",
+     "name": "Soft-tissue-Sarcoma",
+     "doi": "10.7937/k9/tcia.2015.7go2gsks",
+     "licence": "CC BY 3.0",
+     "reference": "Vallières M, Freeman CR, Skamene SR, et al. A radiomics model from joint FDG-PET and MRI texture features for the prediction of lung metastases in soft-tissue sarcomas of the extremities. The Cancer Imaging Archive; 2015.",
+     "images": 3,
+     "series": 3,
+     "via": "local collection"
+    },
+    {
+     "id": "tcga_blca",
+     "name": "TCGA-BLCA",
+     "doi": "10.7937/k9/tcia.2016.8lng8xdr",
+     "licence": "CC BY 3.0",
+     "reference": "Kirk S, Lee Y, Lucchesi FR, et al. The Cancer Genome Atlas Urothelial Bladder Carcinoma Collection (TCGA-BLCA). The Cancer Imaging Archive; 2016.",
+     "images": 16,
+     "series": 14,
+     "via": "IDC 9, local collection 7"
+    },
+    {
+     "id": "tcga_brca",
+     "name": "TCGA-BRCA",
+     "doi": "10.7937/k9/tcia.2016.ab2nazrp",
+     "licence": "CC BY 3.0",
+     "reference": "Lingle W, Erickson BJ, Zuley ML, et al. The Cancer Genome Atlas Breast Invasive Carcinoma Collection (TCGA-BRCA). The Cancer Imaging Archive; 2016.",
+     "images": 34,
+     "series": 31,
+     "via": "local collection 25, IDC 9"
+    },
+    {
+     "id": "tcga_cesc",
+     "name": "TCGA-CESC",
+     "doi": "10.7937/k9/tcia.2016.sq4m8yp4",
+     "licence": "CC BY 3.0",
+     "reference": "Lucchesi FR, Aredes ND. The Cancer Genome Atlas Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma Collection (TCGA-CESC). The Cancer Imaging Archive; 2016.",
+     "images": 6,
+     "series": 6,
+     "via": "local collection"
+    },
+    {
+     "id": "tcga_kich",
+     "name": "TCGA-KICH",
+     "doi": "10.7937/k9/tcia.2016.yu3rbczn",
+     "licence": "CC BY 3.0",
+     "reference": "Linehan MW, Gautam R, Sadow CA, et al. The Cancer Genome Atlas Kidney Chromophobe Collection (TCGA-KICH). The Cancer Imaging Archive; 2016.",
+     "images": 3,
+     "series": 3,
+     "via": "local collection"
+    },
+    {
+     "id": "tcga_kirc",
+     "name": "TCGA-KIRC",
+     "doi": "10.7937/k9/tcia.2016.v6pbvtdr",
+     "licence": "CC BY 3.0",
+     "reference": "Akin O, Elnajjar P, Heller M, et al. The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma Collection (TCGA-KIRC). The Cancer Imaging Archive; 2016.",
+     "images": 18,
+     "series": 15,
+     "via": "local collection"
+    },
+    {
+     "id": "tcga_kirp",
+     "name": "TCGA-KIRP",
+     "doi": "10.7937/k9/tcia.2016.acwogbef",
+     "licence": "CC BY 3.0",
+     "reference": "Linehan M, Gautam R, Kirk S, et al. The Cancer Genome Atlas Cervical Kidney Renal Papillary Cell Carcinoma Collection (TCGA-KIRP). The Cancer Imaging Archive; 2016.",
+     "images": 7,
+     "series": 6,
+     "via": "local collection"
+    },
+    {
+     "id": "tcga_lihc",
+     "name": "TCGA-LIHC",
+     "doi": "10.7937/k9/tcia.2016.immqw8uq",
+     "licence": "CC BY 3.0",
+     "reference": "Erickson BJ, Kirk S, Lee Y, et al. The Cancer Genome Atlas Liver Hepatocellular Carcinoma Collection (TCGA-LIHC). The Cancer Imaging Archive; 2016.",
+     "images": 10,
+     "series": 10,
+     "via": "local collection"
+    },
+    {
+     "id": "tcga_luad",
+     "name": "TCGA-LUAD",
+     "doi": "10.7937/k9/tcia.2016.jgnihep5",
+     "licence": "CC BY 3.0",
+     "reference": "Albertina B, Watson M, Holback C, et al. The Cancer Genome Atlas Lung Adenocarcinoma Collection (TCGA-LUAD). The Cancer Imaging Archive; 2016.",
+     "images": 72,
+     "series": 19,
+     "via": "SIIM hackathon 69, IDC 3"
+    },
+    {
+     "id": "tcga_ov",
+     "name": "TCGA-OV",
+     "doi": "10.7937/k9/tcia.2016.ndo1mdfq",
+     "licence": "CC BY 3.0",
+     "reference": "Holback C, Jarosz R, Prior F, et al. The Cancer Genome Atlas Ovarian Cancer Collection (TCGA-OV). The Cancer Imaging Archive; 2016.",
+     "images": 1,
+     "series": 1,
+     "via": "local collection"
+    },
+    {
+     "id": "varepop_apollo",
+     "name": "VAREPOP-APOLLO",
+     "doi": "10.7937/ghkn-md15",
+     "licence": "CC BY 4.0",
+     "reference": "The Research for Precision Oncology Program and the Applied Proteogenomics Organizational Learning and Outcomes (APOLLO) Research Network. VA Research Precision Oncology Program - APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive; 2024.",
+     "images": 19,
+     "series": 18,
+     "via": "IDC"
+    },
+    {
+     "id": "victre",
+     "name": "VICTRE",
+     "doi": "10.7937/tcia.2019.ho23nxaw",
+     "licence": "CC BY 3.0",
+     "reference": "Badano A, Graff CG, Badal A, et al. Data from THE VICTRE TRIAL: OPEN-SOURCE, IN-SILICO CLINICAL TRIAL FOR EVALUATING DIGITAL BREAST TOMOSYNTHESIS (VICTRE). The Cancer Imaging Archive; 2019.",
+     "images": 34,
+     "series": 2,
+     "via": "IDC"
+    }
+   ],
+   "kaggle": [
+    {
+     "kaggle": "kelkalot/the-hyper-kvasir-dataset",
+     "name": "HyperKvasir",
+     "licence": "CC BY 4.0",
+     "images": 1052
+    },
+    {
+     "kaggle": "orvile/gastrovision-gastrointestinal-disease-detection",
+     "name": "GastroVision",
+     "licence": "CC BY 4.0",
+     "images": 714
+    },
+    {
+     "kaggle": "orvile/bus-uclm-breast-ultrasound-dataset",
+     "name": "BUS-UCLM",
+     "licence": "CC BY 4.0",
+     "images": 501
+    },
+    {
+     "kaggle": "aryashah2k/breast-ultrasound-images-dataset",
+     "name": "BUSI",
+     "licence": "CC0-1.0",
+     "images": 452
+    },
+    {
+     "kaggle": "nisarahmedrana/capsule-endoscopy-dataset-kauhc",
+     "name": "KAUHC capsule endoscopy",
+     "licence": "Apache-2.0",
+     "images": 429
+    },
+    {
+     "kaggle": "orvile/ultrasound-fetus-dataset",
+     "name": "Ultrasound Fetus Dataset",
+     "licence": "CC BY 4.0",
+     "images": 403
+    },
+    {
+     "kaggle": "lokisilvres/dental-disease-panoramic-detection-dataset",
+     "name": "Dental panoramic radiographs",
+     "licence": "Apache-2.0",
+     "images": 358
+    },
+    {
+     "kaggle": "capsuleyolo/kyucapsule",
+     "name": "SEE-AI capsule endoscopy",
+     "licence": "CC BY 4.0",
+     "images": 283
+    }
+   ],
+   "other": [
+    {
+     "name": "Local image collection, series not found in IDC",
+     "images": 475,
+     "licence": "not documented",
+     "chip": "licence not documented"
+    },
+    {
+     "name": "SIIM hackathon dataset, series not found in IDC",
+     "images": 163,
+     "licence": "MIT; images taken from TCIA keep their TCIA licence",
+     "chip": "SIIM hackathon (MIT / TCIA)"
+    },
+    {
+     "name": "Report pages of a brain-MRI volumetry product (sample reports)",
+     "images": 5,
+     "licence": "not documented",
+     "chip": "licence not documented"
+    }
+   ],
+   "real_images": 7570,
+   "idc_version": "v24"
+  },
+  "sub": "The detector is PP-OCRv6-small as published by PaddleOCR, fine-tuned for 20 epochs on 320,000 crops of 640&nbsp;×&nbsp;640 pixels, drawn at random from 15,952 frames of 13,385 images in 12 training sets. They contain 232,253 labelled text regions: 179,113 drawn by a text generator into real images, phantoms, screen captures, report pages and colour renderings, and 53,140 real text regions, reviewed by hand except the 4,445 regions of the report pages, whose labels come from detections at full page size. Frames without text teach the detector what is not text: 914 images of the negative set (15&nbsp;% of every batch) and 1,391 frames of the other sets. Small sets are sampled more often (sampling weight). MIDI-B is not used for training: images of patients or series that also occur in MIDI-B were removed by pixel fingerprint. 5&nbsp;% of the images (by file name) were kept for validation during training and are not counted here.",
+  "src_sub": "The 7,570 real images behind the training data (including the backgrounds of generated images) by source. Series were looked up in the IDC index (v24) by SeriesInstanceUID, also for images taken from a local image collection and from the SIIM hackathon dataset (column 'Obtained from'). Synthetic backgrounds made for this work: 674 phantom images, 566 screen captures, 567 report pages and 1,200 colour renderings."
+ },
  "examples": [
   {
    "title": "Patient name and birth date on a chest radiograph",
@@ -2584,7 +4784,7 @@
   },
   {
    "title": "Fine-tuning on burned-in text in medical images",
-   "text": "As published by PaddleOCR, PP-OCRv6-small is a general-purpose detector for printed, handwritten, rotated and stylised text in documents and natural scenes; it was not trained on medical images. For this work it was fine-tuned on (a) synthetic text with exact bounding boxes (about 60 fonts; rotated, mirrored and multi-line text on CT and MR images, analysis screens and report pages) and (b) real text reviewed by hand: ultrasound overlays from five vendors, lead markers and technologist initials on radiographs, and endoscopy and dental images. The same labelling rules were applied to all data. No test image was used for training.",
+   "text": "As published by PaddleOCR, PP-OCRv6-small is a general-purpose detector for printed, handwritten, rotated and stylised text in documents and natural scenes; it was not trained on medical images. For this work it was fine-tuned on (a) synthetic text with exact bounding boxes (about 60 fonts; rotated, mirrored and multi-line text on CT and MR images, analysis screens and report pages) and (b) real text reviewed by hand: ultrasound overlays from five vendors, lead markers and technologist initials on radiographs, and endoscopy and dental images. The same labelling rules were applied to all data. The MIDI-B, ultrasound set 1, Kaggle and CT/MR capture test sets share no image or series with the training data; the X-ray marker, IDC radiograph and ultrasound set 2 test sets partly do (see Training data and Limitations).",
    "evidence": "With identical software and settings and only the model weights exchanged, pooled over 7 test sets: the pre-trained model removes 92.9&nbsp;% of the text regions and produces false-positive masks on 91.9&nbsp;% of the images; the fine-tuned model 98.2&nbsp;% and 4.0&nbsp;%. See \"Effect of fine-tuning\" below."
   },
   {
@@ -2611,17 +4811,19 @@
   "<b>MIDI-B</b> was scored with refined reference labels: two-line name and birth-date blocks were split into one box per line, giving 45 text regions in 35 images.",
   "<b>Formats the previous method cannot process</b> (MONOCHROME1, YBR_FULL, PALETTE COLOR; 92 images) produce no output file. They are counted as not de-identified: the text is not removed and the image is lost.",
   "<b>Batch failures of the previous method</b> were corrected before scoring, so that its results reflect its detection performance: 44 valid images it failed to read in a batch were processed again one per process, and the 3 batches that terminated at start-up were repeated. Batches contained at most 300 files; an earlier run over 8,603 files had stopped after 5,967 output files. In routine operation these failures leave images unprocessed.",
-  "<b>Held-out test sets</b> (series not used for training): only the labelled frames of each file are scored (all frames of short cine loops, sampled frames of long ones). Candidate text regions were taken from the detections of earlier detector versions, including the pre-trained PP-OCRv6-small, and each was reviewed by hand.",
+  "<b>Held-out test sets</b> (series, or for Kaggle images, held out from the training split of their dataset; overlaps with other training sets are listed under Limitations): only the labelled frames of each file are scored (all frames of short cine loops, sampled frames of long ones). Candidate text regions were taken from the detections of earlier detector versions, including the pre-trained PP-OCRv6-small, and each was reviewed by hand.",
   "<b>CT and MR captures</b> (585 images, 116 series, 29 collections of the NCI Imaging Data Commons, IDC): series were selected from contact sheets of all 1,277 CT and MR secondary-capture and colour series in IDC so as to cover the types of burned-in text found there, together with text-free reformats, fusions and colour maps; up to eight images per series, spread over the series; 30 images that also occur in MIDI-B were excluded. Labelling: every box of five detectors (previous method, fine-tuned and pre-trained PP-OCRv6-small, PP-OCRv6-medium, PP-OCRv4) was reviewed with the same labelling rules, and one complete image per series was then searched for text that no detector had found. Orientation letters, measurement labels and slice numbers count as text. Because every detector's boxes were reviewed, false-positive masks are counted completely for each method.",
   "<b>Pre-trained detector:</b> <code>PP-OCRv6_small_det</code> as released by PaddleOCR (Apache-2.0 licence), exported to ONNX and run with <code>--detector-model</code> in the new software with the same settings (box threshold 0.2, every frame, same padding and fill), on all seven test sets. The detector implementation follows PaddleOCR's own pre- and post-processing (ImageNet normalisation in BGR channel order, image sizes rounded to multiples of 32, probability threshold 0.3, DB unclip). Two control experiments: box threshold 0.6 (PaddleOCR's default) on all held-out sets and on a random sample of 1,500 MIDI-B images; and the same sample without padding of the detector input, where the pre-trained model still masks 78&nbsp;% of the image area outside text.",
-  "<b>Distribution of text:</b> all 25,863 labelled text regions are on ultrasound (20,154), endoscopy (3,244), CT (1,196), MR (514), digital X-ray (361), computed radiography (269), dental panoramic (117), mammography (6), angiography (2); 78&nbsp;% of them are on ultrasound images. The 15,724 PET images and 8,339 of the 8,502 CT and MR images contain no burned-in text and therefore measure only false-positive masks."
+  "<b>Distribution of text:</b> all 25,863 labelled text regions are on ultrasound (20,154), endoscopy (3,244), CT (1,196), MR (514), digital X-ray (361), computed radiography (269), dental panoramic (117), mammography (6), angiography (2); 78&nbsp;% of them are on ultrasound images. The 15,744 PET and breast tomosynthesis images and 8,339 of the 8,502 CT and MR images contain no burned-in text and therefore measure only false-positive masks.",
+  "<b>Cross-validation</b> (section Run-to-run variability): 5 folds by patient (an IDC patient, looked up by SeriesInstanceUID; a group of near-duplicate Kaggle images), assigned per set so that the folds hold similar numbers of text regions; a patient is in one fold for all sets. Generated training images and negatives whose background image belongs to the test fold were left out of that fold's training. Each fold used the recipe of the production model with its own random seed. The held-out folds were scored on their labelled frames with the training evaluation (same model, same pre- and post-processing as the container: mean padding, box threshold 0.2; removed at 95&nbsp;% coverage; a false-positive frame has a mask outside labelled text and ignore regions); the fixed sets with the exported model in the production container and the scoring used for the test sets. The held-out folds include images of the test sets above as well as training images, so these numbers are not directly comparable with the test-set results; the CT and MR captures and the MIDI-B sample are the same images."
  ],
  "limitations": [
+  "<b>Test images that also occur in the training data.</b> The X-ray marker images and the IDC radiographs were each split into training and test series on their own, and generated training images use the same pool of radiographs as backgrounds; held-out markers are ignore regions in those generated images, but a test image of one dataset can be a labelled training image of the other. X-ray lead markers and initials: 93 of the 103 images also occur in the training data, 43 of them with their own text labelled there; 5 more images belong to a series whose other images are in the training data. Radiographs and liver ultrasound: 65 of the 292 images also occur in the training data, 52 of them with their own text labelled there; 17 more images belong to a series whose other images are in the training data. Ultrasound, set 2: 22 images belong to a series whose other images are in the training data. The 10 X-ray marker test images that were not in training are too few for a separate estimate (the new method removed 19 of their 19 text regions). On the 227 IDC radiograph test images that were not in training, the new method removed 95.9&nbsp;% of 3,930 text regions and masked image content on 27 images (all 292 images: 96.0&nbsp;% and 29). Results on the X-ray lead markers and initials set rest mostly on images that were seen in training.",
   "<b>Reference labels of the held-out sets</b> were derived from detector output and reviewed by hand. Text that no detector found may be missing, and detectors whose output was used for labelling, including the pre-trained PP-OCRv6-small, are favoured on the detection rate. The MIDI-B reference labels were created independently.",
   "<b>MIDI-B labels only patient data.</b> Lead markers and other text without patient information on its radiographs count as false-positive masks, so part of the new method's false-positive masks on CR, DX and MG images cover real text that it removes intentionally.",
   "<b>CT and MR captures:</b> text that no detector found was searched for on one image per series only.",
   "<b>Text missed by the new method on CT and MR:</b> 4.4&nbsp;% of the text regions are not overlapped by any mask. Most are single letters: S/I/L/F/H orientation letters on 3D renderings, grey letters of the orientation cube on breast-MR maximum-intensity projections, and small slice numbers on localizer images.",
-  "Each method was run once (after correction of the batch failures described above); run-to-run variability was not estimated."
+  "The previous method and the pre-trained detector were each run once (after correction of the batch failures described above). For the new method, training-run variability was estimated by cross-validation (section Run-to-run variability); all other results are those of the single production model. The cross-validation held-out folds have few patients for ultrasound set 2 and the liver cine loops, so their standard deviations mix training variability with differences between patients."
  ],
  "sources": {
   "idc_version": "v24",
@@ -3419,10 +5621,11 @@
  },
  "meta": {
   "line": "New method: RewritePixel 2 (rewritepixel v13; detector v13_v6s, box threshold 0.2). Previous method: RewritePixel upstream master (Tesseract 4.0). Measured on 5 December 2026.",
-  "scope_lede": "The text is on ultrasound images (78&nbsp;% of all text regions), endoscopy images, CT and MR captures, radiographs, dental panoramic radiographs and mammograms. The 15,724 PET images and most CT and MR images contain no burned-in text; they measure how often each method masks image content by mistake.",
+  "scope_lede": "The text is on ultrasound images (78&nbsp;% of all text regions), endoscopy images, CT and MR captures, radiographs, dental panoramic radiographs and mammograms. The 15,744 PET and breast tomosynthesis images and most CT and MR images contain no burned-in text; they measure how often each method masks image content by mistake.",
   "scope_chart": "CT and MR text comes from the set of CT and MR captures (dose reports, measurement labels, 3D renderings, breast-MR maximum-intensity projections, localizer images). MIDI-B images contain text only where synthetic patient data was burned in.",
-  "mod_note": "PET has no row in the left chart because none of its test images contains burned-in text.",
+  "mod_note": "PET and breast tomosynthesis have no row in the left chart because none of their test images contains burned-in text.",
   "ft_sub": "PP-OCRv6-small is the general-purpose text detector of the PaddleOCR project (Apache-2.0 licence), trained for printed, handwritten, rotated and stylised text in documents and natural scenes. The new method uses it after fine-tuning on burned-in text in medical images. To isolate the effect of fine-tuning, both models were run in the new software with identical settings; only the model weights differed. Without fine-tuning, the detector overlapped a similar share of the labelled text regions (99.3&nbsp;% vs 99.6&nbsp;%) but removed fewer of them (92.9&nbsp;% vs 98.2&nbsp;%), and it masked anatomy, colour maps and icons; on CT, MR and PET slices it frequently returned a single box covering the whole frame. <b>On MIDI-B, 21,021 of 23,899 images were more than half masked</b> (fine-tuned: 0). On the CT and MR captures the pre-trained model removed more text than the fine-tuned model (96.5&nbsp;% vs 93.8&nbsp;%), but 268 of 585 images were more than half masked. A stricter threshold does not resolve this: with PaddleOCR's default box threshold of 0.6 the pre-trained model removed only 77.5&nbsp;% of the text regions of the held-out sets and still masked 66&nbsp;% of the image area outside text in a sample of 1,500 MIDI-B images (29&nbsp;% on the CT and MR captures). Because the held-out labels were partly derived from this model's detections, its detection rate is probably overestimated.",
-  "data_note": "MIDI-B contributes the PET images and most CT and MR images, nearly all without burned-in text; the set of CT and MR captures adds 585 CT and MR images, 163 of them with text."
+  "data_train_note": "The MIDI-B, ultrasound set 1, Kaggle and CT/MR capture test sets share no image or series with the training data; part of the X-ray marker, IDC radiograph and ultrasound set 2 test sets does (see Limitations).",
+  "data_note": "MIDI-B contributes the PET and breast tomosynthesis images and most CT and MR images, nearly all without burned-in text; the set of CT and MR captures adds 585 CT and MR images, 163 of them with text."
  }
 }

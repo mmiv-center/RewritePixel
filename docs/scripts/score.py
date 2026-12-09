@@ -56,6 +56,14 @@ def upstream_masks_pi(e):
     return False
 
 
+def modality_group(e):
+    """Modality key of a report entry; MG is split into 2D views (MG) and tomosynthesis volumes (DBT)."""
+    mod = e.get("modality") or "?"
+    if mod == "MG" and "TOMOSYNTHESIS" in (e.get("image_type") or "").upper():
+        return "DBT"
+    return mod
+
+
 def coverage(b, masked):
     x1, y1, x2, y2 = b
     w, h = max(0, x2 - x1), max(0, y2 - y1)
@@ -100,7 +108,7 @@ def main():
         if t is None or key in seen:
             continue
         seen.add(key)
-        mod = e.get("modality") or "?"
+        mod = modality_group(e)
         W, H, nf = int(e["columns"]), int(e["rows"]), int(e.get("frames") or 1)
         masks = {m: collections.defaultdict(list) for m in methods}
         for m, src in (("new", e), ("base", base.get(rel))):
